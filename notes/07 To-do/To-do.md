@@ -23,6 +23,10 @@ tags: [todo]
 - [x] Security limits: admin password attempts, paid AI calls (live 28 Nov)
 - [ ] Publish the lockout message
 - [ ] Try the camera guide on a phone
+- [ ] Decide: delete the end-to-end test data (2 recordings, Test Practitioner account)?
+- [ ] Sign-up / reset emails still say "AUSCULTA" (Base44 email settings; paid plan)
+- [ ] Should heart recordings suggest exercises (e.g. light jogging) before a practitioner reviews them?
+- [ ] Re-check: heart upload wording, pending-page log-out, Quick Record length, reviewer name, AI text rule
 
 ## Future work
 - [ ] Clinician-labelled Resondi device recordings of Filipino patients

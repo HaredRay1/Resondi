@@ -14,12 +14,14 @@ START-HERE-PROMPTS.md
 .obsidian/daily-notes.json
 .obsidian/graph.json
 .obsidian/templates.json
+.obsidian/workspace.json
 Ahnyccas papers/Resondi-Compiled-RSTF-FINAL.pdf
 Ahnyccas papers/Resondi-IMRaD-Heart-and-Lung-FINAL.docx
 Ahnyccas papers/Resondi-IMRaD-Heart-and-Lung-FINAL.pdf
 Ahnyccas papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.docx
 Ahnyccas papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.pdf
 app-changes/DeviceTransfer.jsx
+app-changes/end-to-end-test-2026-11-28.md
 app-changes/fusion-model-v2-and-device-transfer.md
 app-changes/heart-models-v1.md
 app-changes/HeartAnalysisCard.jsx
@@ -814,6 +816,7 @@ notes/07 To-do/To-do.md
 notes/Attachments/.gitkeep
 notes/Daily/2026-11-28.md
 notes/Inbox/.gitkeep
+notes/Inbox/Untitled.md
 notes/Templates/App change.md
 notes/Templates/Daily note.md
 notes/Templates/Experiment log.md
