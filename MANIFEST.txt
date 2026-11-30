@@ -1,4 +1,4 @@
-Every file in the Resondi folder on 28 November 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
+Every file in the Resondi folder on 30 November 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
 
 .gitignore
 CLAUDE-CHAT-BRIEF.md
@@ -22,6 +22,7 @@ Ahnyccas papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.docx
 Ahnyccas papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.pdf
 app-changes/DeviceTransfer.jsx
 app-changes/end-to-end-test-2026-11-28.md
+app-changes/exercises-rebuild-2026-11-30.md
 app-changes/fusion-model-v2-and-device-transfer.md
 app-changes/heart-models-v1.md
 app-changes/HeartAnalysisCard.jsx
@@ -30,6 +31,17 @@ app-changes/seven-sites.md
 app-changes/tibok-and-signup-2026-11-28.md
 app-changes/unslop-redesign-2026-11-27.md
 app-changes/welcome-and-security-2026-11-28.md
+app-changes/exercises-rebuild-2026-11-30-src/src/components/brand/ExerciseCard.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/BreathingSessionPlayer.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/ExerciseFigure.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/ExerciseGuideline.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/ExercisePlayer.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/components/practitioner/SessionReviewCard.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/lib/exerciseLibrary.js
+app-changes/exercises-rebuild-2026-11-30-src/src/lib/exercises.js
+app-changes/exercises-rebuild-2026-11-30-src/src/lib/exerciseSessions.js
+app-changes/exercises-rebuild-2026-11-30-src/src/pages/patient/SessionDetail.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/ (empty)
 assess/Resondi_Concept_Note_PSC_XI_Assessment.docx
 build/accept/build_guide.py
 build/ai_disclosure/build_ai_disclosure.py
@@ -803,6 +815,7 @@ model-rebuild/work-exp/parity/validation.raw.bin
 model-rebuild/work-exp/parity/validation.spec.bin
 notes/Resondi Home.md
 notes/Resondi map.canvas
+notes/Work browser.md
 notes/01 Project/Overview.md
 notes/01 Project/Rules for claims.md
 notes/01 Project/Timeline.md
