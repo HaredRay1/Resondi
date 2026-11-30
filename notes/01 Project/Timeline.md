@@ -17,3 +17,4 @@ tags: [project, timeline]
 | 15 Nov | Both papers submission-ready |
 | 27 Nov | App redesign (unslop) published; physicians' ratings corrected in both papers |
 | 28 Nov | Revised RSTF script; welcome redesign, camera guide prototype, Tibok mascot, step-by-step sign-up, dark mode published ([[App]]) |
+| 30 Nov | Exercises rebuilt (timed programs, animations, jogging with safety rules), saved but not published ([[exercises-rebuild-2026-11-30]]) |

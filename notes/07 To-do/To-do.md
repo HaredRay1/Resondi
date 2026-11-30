@@ -21,11 +21,13 @@ tags: [todo]
 
 ## App
 - [x] Security limits: admin password attempts, paid AI calls (live 28 Nov)
-- [ ] Publish the lockout message
+- [x] Publish the lockout message (28 Nov 14:44 UTC)
+- [ ] Publish the exercise rebuild ([[exercises-rebuild-2026-11-30]])
+- [ ] A Filipino speaker reads the new exercise text (the steps are in English only)
 - [ ] Try the camera guide on a phone
-- [ ] Decide: delete the end-to-end test data (2 recordings, Test Practitioner account)?
+- [ ] Decide: delete the test data (3 test recordings, Test Practitioner account)?
 - [ ] Sign-up / reset emails still say "AUSCULTA" (Base44 email settings; paid plan)
-- [ ] Should heart recordings suggest exercises (e.g. light jogging) before a practitioner reviews them?
+- [ ] Team agrees: heart plans offer jogging only after the heart analysis, with no murmur flagged and a normal resting rate (built 30 Nov, settles the "jogging before review" question)
 - [ ] Re-check: heart upload wording, pending-page log-out, Quick Record length, reviewer name, AI text rule
 
 ## Future work

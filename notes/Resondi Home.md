@@ -21,6 +21,7 @@ tags: [home]
 - [[Presentation]]: the RSTF script
 - [[To-do]]: what is still open
 - [[Resondi map.canvas|System map]]: device, link, platform, models, practitioner
+- [[Work browser]]: the Chrome that Claude Code uses for testing (port 9334)
 
 ## Source records (written by the project, linked here)
 - [[CLAUDE-CHAT-BRIEF]]: the newest one-file state of the project
