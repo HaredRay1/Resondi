@@ -22,7 +22,8 @@ tags: [todo]
 ## App
 - [x] Security limits: admin password attempts, paid AI calls (live 28 Nov)
 - [x] Publish the lockout message (28 Nov 14:44 UTC)
-- [ ] Publish the exercise rebuild ([[exercises-rebuild-2026-11-30]])
+- [x] Publish the exercise rebuild ([[exercises-rebuild-2026-11-30]]), 30 Nov 22:31 UTC
+- [ ] Redesign the patient screens (dashboard, history, trends, recording); needs the patient account in the work browser
 - [ ] A Filipino speaker reads the new exercise text (the steps are in English only)
 - [ ] Try the camera guide on a phone
 - [ ] Decide: delete the test data (3 test recordings, Test Practitioner account)?

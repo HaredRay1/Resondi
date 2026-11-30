@@ -12,7 +12,7 @@ practitioner review (confirm, change, repeat); English and Filipino; light and d
 - [[welcome-and-security-2026-11-28]]: Maya-style welcome page, camera guide prototype, security check
 - [[tibok-and-signup-2026-11-28]]: Tibok the mascot, step-by-step sign-up, new sign-in
 - [[end-to-end-test-2026-11-28]]: test as patient, practitioner and admin; 14 fixes
-- [[exercises-rebuild-2026-11-30]]: exercises rebuilt with timed programs, animated figure and safety rules (**not published**)
+- [[exercises-rebuild-2026-11-30]]: exercises rebuilt with timed programs, animated figure and safety rules; practitioner triage dashboard (published 30 Nov 22:31 UTC)
 - [[fusion-model-v2-and-device-transfer]] · [[heart-models-v1]] · [[seven-sites]] · [[model-4-class-labels]]
 
 ## Restore points (Base44 checkpoints)
@@ -25,8 +25,9 @@ practitioner review (confirm, change, repeat); English and Filipino; light and d
 | 28 Nov 10:43 UTC | `6b0ab05ce9546a130c909430` | Tibok + sign-up (published) |
 | 28 Nov 10:56 UTC | `6b0ab34d0feca7058636b40e` | dark mode (published) |
 | 28 Nov | `6b0ab5a2b5fb58e2a2b9fe56` | security limits + lockout message (before the test fixes) |
-| 28 Nov 14:44 UTC | `6b0ae8bf2f74aad6b72e82be` | end-to-end test fixes + lockout message (published, current) |
-| 30 Nov | `6b0d83fa15492bb7c6c2254d` | before the exercise rebuild (the rebuild is saved in the editor, not published) |
+| 28 Nov 14:44 UTC | `6b0ae8bf2f74aad6b72e82be` | end-to-end test fixes + lockout message (published) |
+| 30 Nov | `6b0d83fa15492bb7c6c2254d` | before the exercise rebuild |
+| 30 Nov 22:31 UTC | `6b0df94b7eef7c0e6261134c` | exercise rebuild + practitioner triage dashboard (published, current) |
 
 ## Open
 - [x] Security limits live 28 Nov: 5 admin password tries per 15 min; 40 AI calls per user per hour
@@ -35,7 +36,7 @@ practitioner review (confirm, change, repeat); English and Filipino; light and d
 - [ ] Try the camera guide on a phone; it was never checked against physician-marked sites
 - [ ] A Filipino speaker reads the new Filipino text
 - [ ] IMRaD app figures 13-15 show the old look
-- [ ] Publish the exercise rebuild (30 Nov); the published app also keeps the old review function until then
+- [x] Publish the exercise rebuild and the triage dashboard (30 Nov 22:31 UTC)
 - [ ] Team agrees the jogging rule for heart plans (#9)
 
 Editing without credits: write files through Base44's API; only builder chat turns cost credits.

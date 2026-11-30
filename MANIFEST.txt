@@ -1,4 +1,4 @@
-Every file in the Resondi folder on 30 November 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
+Every file in the Resondi folder on 01 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
 
 .gitignore
 CLAUDE-CHAT-BRIEF.md
@@ -36,12 +36,14 @@ app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/BreathingSes
 app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/ExerciseFigure.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/ExerciseGuideline.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/ExercisePlayer.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/components/practitioner/CaseRow.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/components/practitioner/SessionReviewCard.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/lib/exerciseLibrary.js
 app-changes/exercises-rebuild-2026-11-30-src/src/lib/exercises.js
 app-changes/exercises-rebuild-2026-11-30-src/src/lib/exerciseSessions.js
 app-changes/exercises-rebuild-2026-11-30-src/src/pages/patient/SessionDetail.jsx
-app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/ (empty)
+app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/PractitionerDashboard.jsx
+app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/PractitionerPatients.jsx
 assess/Resondi_Concept_Note_PSC_XI_Assessment.docx
 build/accept/build_guide.py
 build/ai_disclosure/build_ai_disclosure.py
@@ -828,6 +830,7 @@ notes/06 Pitch/Presentation.md
 notes/07 To-do/To-do.md
 notes/Attachments/.gitkeep
 notes/Daily/2026-11-28.md
+notes/Daily/2026-11-30.md
 notes/Inbox/.gitkeep
 notes/Inbox/Untitled.md
 notes/Templates/App change.md

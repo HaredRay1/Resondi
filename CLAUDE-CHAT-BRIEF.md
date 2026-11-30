@@ -53,13 +53,13 @@ Keep it current: any Claude Code session that changes the project's state update
 
 **28 Nov, later (PUBLISHED):** Tibok the stethoscope mascot, step-by-step sign-up and new sign-in (10:43 UTC), then dark mode (10:56 UTC, checkpoint `6b0ab34d0feca7058636b40e`); see `app-changes/tibok-and-signup-2026-11-28.md`. **Obsidian:** the project folder is now an Obsidian vault (`.obsidian/` settings; notes in `notes/`, start at `notes/Resondi Home.md`); keep the hubs current when the state changes.
 
-**30 Nov, app (saved in the editor, NOT published):** exercises rebuilt.
+**30 Nov, app (PUBLISHED 30 Nov 22:31 UTC, checkpoint `6b0df94b7eef7c0e6261134c`):** exercises rebuilt, and the practitioner dashboard is now a triage queue.
 - 12 exercises, each with its own timed program and a jointed animated figure: breathing, warm-ups, marching, walking, brisk-walk intervals, jogging in place, and Couch to 5K walk-jog.
 - The player has a safety check, voice cues, an "I don't feel well" stop and an effort rating.
 - Plan rules: a heart plan offers jogging only after the heart analysis with no murmur flagged and a normal resting rate; age 65+ gets brisk walking.
 - Every source was checked.
 - Tested as patient and practitioner on the preview.
-- Restore point `6b0d83fa15492bb7c6c2254d`; live is still `6b0ae8bf…`.
+- Restore point before it: `6b0d83fa15492bb7c6c2254d`.
 - Details: `app-changes/exercises-rebuild-2026-11-30.md`.
 - **Lesson:** saving a Base44 function file does not deploy it; use `coding/redeploy-function`.
 - **Work browser:** Claude now tests in its own Chrome (port 9334, launcher `C:\ClaudeWorkBrowser\start-work-browser.ps1`), never the Claude in Chrome extension; see `notes/Work browser.md`.

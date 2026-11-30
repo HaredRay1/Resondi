@@ -1,4 +1,6 @@
-# Exercise rebuild, 30 Nov 2026 (saved in the Base44 editor, NOT published)
+# Exercise rebuild, 30 Nov 2026 (PUBLISHED 30 Nov 22:31 UTC = 1 Dec 06:31 PHT)
+
+Published as checkpoint `6b0df94b7eef7c0e6261134c`, together with the practitioner triage dashboard (below).
 
 Restore point before the change: `6b0d83fa15492bb7c6c2254d`. The live app is still checkpoint `6b0ae8bf2f74aad6b72e82be`.
 
@@ -57,3 +59,10 @@ Not yet tested: the Filipino text.
 - Exercise guidance text (steps, why) is English only; names, doses, cues, effort and safety text are bilingual.
 - The heart-rate ranges are a screening rule, not a diagnosis.
 - Test data added: one heart recording (aortic, 30 Nov) on the test patient account.
+
+## Practitioner triage dashboard (added before publishing)
+- **Waiting cases are a triage queue:** initials, Lung or Heart with the site, and the screening flag (red for a possible murmur; amber for possible crackles or wheeze; grey for "nothing flagged" or "not analysed"), plus how long the case has waited. Flagged cases come first, then the longest waits.
+- **Stat tiles:** waiting, longest wait, my patients.
+- **Patient rows:** initials, age and sex, "N recordings · last <date>" (it said "N history").
+- **Files:** `src/components/practitioner/CaseRow.jsx` (new), `PractitionerDashboard.jsx`, `PractitionerPatients.jsx`. Copies are in `exercises-rebuild-2026-11-30-src/`.
+- **Checked on the live site** in the work browser. The queue rows have not yet been seen with a waiting case.
