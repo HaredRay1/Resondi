@@ -60,6 +60,15 @@ Keep it current: any Claude Code session that changes the project's state update
 - Every source was checked.
 - Tested as patient and practitioner on the preview.
 - Restore point before it: `6b0d83fa15492bb7c6c2254d`.
+
+**1 Dec, app (PUBLISHED 1 Dec 10:06 UTC, checkpoint `6b0e9c2db3b5ab11e28a5725`):** patient screens redesigned.
+- The dashboard opens on "Today" with a "Your exercises" card: the approved exercises with animated figures, a 7-day strip, and this week's sessions and minutes.
+- Two compact record buttons.
+- The wrong "Pending Review" badge, the fake waveform and the empty lung card shown beside recordings are gone.
+- History has an All / Lung / Heart filter, day groups and a smaller PDF button.
+- Restore point before it: `6b0df94b7eef7c0e6261134c`.
+- Details: `app-changes/patient-redesign-2026-12-01.md`.
+- Next: the Trends page, the long recording page, the profile.
 - Details: `app-changes/exercises-rebuild-2026-11-30.md`.
 - **Lesson:** saving a Base44 function file does not deploy it; use `coding/redeploy-function`.
 - **Work browser:** Claude now tests in its own Chrome (port 9334, launcher `C:\ClaudeWorkBrowser\start-work-browser.ps1`), never the Claude in Chrome extension; see `notes/Work browser.md`.
