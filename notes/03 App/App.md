@@ -28,7 +28,8 @@ practitioner review (confirm, change, repeat); English and Filipino; light and d
 | 28 Nov 14:44 UTC | `6b0ae8bf2f74aad6b72e82be` | end-to-end test fixes + lockout message (published) |
 | 30 Nov | `6b0d83fa15492bb7c6c2254d` | before the exercise rebuild |
 | 30 Nov 22:31 UTC | `6b0df94b7eef7c0e6261134c` | exercise rebuild + practitioner triage dashboard (published) |
-| 1 Dec 10:06 UTC | `6b0e9c2db3b5ab11e28a5725` | patient redesign: Today dashboard, plan card, history filter (published, current) |
+| 1 Dec 10:06 UTC | `6b0e9c2db3b5ab11e28a5725` | patient redesign: Today dashboard, plan card, history filter (published) |
+| 2 Dec 05:36 PHT | `6b0f3dcecbe47abde5451301` | sound-pattern score drop-down + exercises in order ([[scores-and-exercise-order-2026-12-02]]) (published, current) |
 
 ## Open
 - [x] Security limits live 28 Nov: 5 admin password tries per 15 min; 40 AI calls per user per hour

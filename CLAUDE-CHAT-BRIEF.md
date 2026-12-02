@@ -69,6 +69,11 @@ Keep it current: any Claude Code session that changes the project's state update
 - Restore point before it: `6b0df94b7eef7c0e6261134c`.
 - Details: `app-changes/patient-redesign-2026-12-01.md`.
 - Next: the Trends page, the long recording page, the profile.
+
+**2 Dec, app (PUBLISHED 05:36 PHT, checkpoint `6b0f3dcecbe47abde5451301`; restore point `6b0e9c2db3b5ab11e28a5725`):**
+- A drop-down shows the model's score for each of the four sound patterns, captioned "Model score (not accuracy)". It is on the patient recording page, the practitioner review card and the exam summary.
+- A plan's exercises now run one at a time and in order. Exercise N starts only after the earlier approved ones are completed today, and a "Next" button follows each finished one.
+- Details: `app-changes/scores-and-exercise-order-2026-12-02.md`.
 - Details: `app-changes/exercises-rebuild-2026-11-30.md`.
 - **Lesson:** saving a Base44 function file does not deploy it; use `coding/redeploy-function`.
 - **Work browser:** Claude now tests in its own Chrome (port 9334, launcher `C:\ClaudeWorkBrowser\start-work-browser.ps1`), never the Claude in Chrome extension; see `notes/Work browser.md`.
