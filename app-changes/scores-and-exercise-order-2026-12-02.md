@@ -25,8 +25,13 @@ The user wrote: "I can run all exercises simultaneously". Each exercise card use
 - All six files were read back from the editor; they matched the local copies and compiled.
 - **Drop-down:** it opens and shows 36 / 29 / 28 / 7% with the caption, on the test recording (a public SPRSound file, not a real patient).
 - **Locking:** before starting, one Start button showed, on exercise 1, and exercises 2 to 4 read "Starts after: Active Cycle of Breathing Technique". With exercise 1 open there were 0 Start buttons and 3 "finish or close" notes. After Close, there was 1 Start button again.
-- **Not yet checked:**
-  - The practitioner card's drop-down: the preview is signed in as the patient.
-  - The "Next" button after a full exercise: a full run takes 5 min 20 s and saves a test record.
+- **Checked after publishing (2 Dec):**
+  - **Practitioner card, live site** (test practitioner account): "Show the score for each sound pattern" opens to the same 36 / 29 / 28 / 7% with the caption.
+  - **"Next" button, preview, patient:**
+    - Ran exercise 1 of the test heart plan (arm circles, 1:00) to the end; the screen read "Saved to your progress".
+    - "Next: Marching on the spot" appeared under the result and opened exercise 2's ready screen.
+    - After Close, exercise 2 had the only Start button.
+    - This left one completed arm-circles `ExerciseSession` on the test heart recording (test data).
+- **Possible follow-up:** "Next" sits below the 0–10 effort rating, so a patient can move on without rating. The rating is optional today.
 
 Source copies: `scores-and-exercise-order-2026-12-02-src/`.
