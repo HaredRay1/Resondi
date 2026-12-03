@@ -12,4 +12,13 @@ submission (about 208 pages). **The compiled PDF holds phone numbers and e-mails
 - 27 Nov correction: the physicians rated the prototype 2-4 of 5 on the signed forms (not "5 of 5").
 - To-do list: `papers-support/` (see [[To-do]]).
 
+## Class manuscript, Chapters 1-5 (team's Google Drive)
+Reviewed 4 Dec 2026: [[Chapters-1-5-Review-2026-12-04]] (`chapters/review-2026-12-04/`, Word copy beside it).
+- Chapter 4 is a body-shaming study's results and Chapter 5 is the blank template: both must be rewritten.
+- Chapter 2's Theoretical Framework is a cybersecurity paper's; Chapter 3's Trustworthiness and Data Analysis come from
+  other papers (body shaming, *Ardisia squamulosa*).
+- A find-and-replace turned "auscultation" into "Resondition" in Chapters 1 and 3; Chapter 2 still says "Ausculta".
+- Dates, participants, sites, hardware and statistics disagree with the final IMRaD; the review gives the corrected text.
+- The Drive files are the team's: nothing was edited there; section owners paste the revisions.
+
 Related: [[Rules for claims]] · [[Lung models]] · [[Heart models]]
