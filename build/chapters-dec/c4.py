@@ -123,7 +123,7 @@ def apply(c):
       "estimates and vary with supplier and shipping. The total leaves out a battery protection circuit and a charging module, "
       "which the final design needs; the fully loaded unit cost of ₱4,000 adds ₱625 for these and a production allowance and ₱600 "
       "for assembly and calibration.")
-    TBL("Cost of Materials of One Version 2.0 Device", bom_v2.table_rows(), size=10, widths=[3.0, 0.9, 1.0, 1.0])
+    TBL("Cost of Materials of One Version 2.0 Device", bom_v2.table_rows(), size=10, widths=[3.0, 0.9, 1.1, 1.1])
     FIG("Resondi-Cost-Breakdown.png", 3.0, "Cost Breakdown of the Version 2.0 Device")
 
     # ---------------- Problem 3 ----------------
@@ -185,7 +185,7 @@ def apply(c):
         ["Fusion network, pre-specified test", "31 adults (ICBHI)", "39.4% (28.4–44.6)", "47.2%", "0.38"],
         ["Same, held-out children", "230 children (SPRSound)", "57.2% (46.7–63.4)", "66.2%", "0.45"],
         ["MFCC network, 5-fold cross-validation", "126 adults (ICBHI)", "34.0% (30.4–38.2)", "36.6%", "0.31"],
-    ], size=10)
+    ], size=10, widths=[2.1, 1.5, 1.6, 1.1, 1.0])
     FIG("j1_cv_folds.png", 3.2, "Balanced Accuracy of the Two Architectures in Each of the Five Folds")
     t = nt()
     L("Performance of the Heart-Sound Models.", "On 189 CirCor test patients, none of whom contributed to training, the timing "
@@ -205,7 +205,7 @@ def apply(c):
         ["", "Specificity", "97.1% (93.9–99.3)"],
         ["", "AUROC", "0.96 (0.92–0.99)"],
         ["", "Cohen's kappa", "0.70 (0.54–0.82)"],
-    ], size=10)
+    ], size=10, widths=[1.6, 2.5, 1.7])
     FIG("r6_heart_rate.png", 3.2, "Estimated Against Reference Heart Rate on 631 CirCor Test Recordings")
     P("The fusion network ran without error on all 45 lung recordings stored in the application. On the 26 unique recordings "
       "made with the Resondi device, it chose Healthy for 16, Wheezing with Crackles for 6, Wheezing for 3, and Crackles for 1, with "
@@ -231,7 +231,7 @@ def apply(c):
         ["Recording-quality assessment", "144.68"],
         ["Signal preprocessing", "20.91"],
         ["Classification output", "3.97"],
-    ], size=11)
+    ], size=10, widths=[3.4, 1.8])
     FIG("r3_response.png", 5.9, "Mean Duration of Each Processing Stage")
 
     # ---------------- Problem 6 ----------------
@@ -252,7 +252,7 @@ def apply(c):
         ["20 dB", "26.6%", "183", "75", "< .001"],
         ["10 dB", "25.4%", "205", "69", "< .001"],
         ["5 dB", "25.3%", "209", "72", "< .001"],
-    ], size=10)
+    ], size=10, widths=[1.1, 1.3, 1.4, 1.4, 1.3])
 
     # ---------------- Problem 9 ----------------
     H("Problem 7. What is the level of acceptance of end users toward Resondi in terms of user-friendliness, usability, "
@@ -271,7 +271,7 @@ def apply(c):
         ["Facilitating conditions", "3.84", "0.61", "0.59", "Agree"],
         ["Social influence", "3.63", "1.21", "–", "Agree"],
         ["Overall", "3.95", "", "", "Agree"],
-    ], size=10)
+    ], size=10, widths=[2.1, 1.2, 0.8, 1.1, 1.3])
     P("Twenty-one of 27 respondents (78 percent) indicated that peers or colleagues encourage use of the device, and 20 of 27 (74 "
       "percent) reported that their institution provides resources to use it. Access to training and technical support was the "
       "least certain response: 12 respondents (44 percent) answered maybe, 8 (30 percent) yes, and 7 (26 percent) no. Eleven "

@@ -178,28 +178,71 @@ class Ch(Chapter):
         return p
 
     def table(self, anchor_el, model_tbl, rows, why=None, size=None, widths=None):
-        t = self.d.add_table(rows=len(rows), cols=len(rows[0]))
-        tblpr = t._tbl.tblPr
-        t._tbl.remove(tblpr)
-        new_pr = copy.deepcopy(model_tbl._tbl.tblPr)
-        for x in new_pr.findall(qn("w:tblStyle")):
-            new_pr.remove(x)
-        for tag in ("w:tblW", "w:tblLayout", "w:tblInd"):
-            for x in new_pr.findall(qn(tag)):
-                new_pr.remove(x)
-        t._tbl.insert(0, new_pr)
+        """A results table in the project's rose style (user, 5 Dec 2026: "cool but simple"): deep-rose header row with
+        white bold text, soft alternating rows, thin horizontal rules only, numbers centred, full text width."""
+        from docx.enum.text import WD_ALIGN_PARAGRAPH
+        HEAD, BAND, TOTAL, RULE, EDGE = "8E2A52", "FFF5F9", "F7D6E4", "EBD3DE", "8E2A52"
+        ncol = len(rows[0])
+        if not widths:
+            widths = [2.2] + [1.0] * (ncol - 1)
+        total_in = 6.3
+        widths = [w * total_in / sum(widths) for w in widths]
+        t = self.d.add_table(rows=len(rows), cols=ncol)
+        tbl = t._tbl
+        tblpr = tbl.tblPr
+        for ch in list(tblpr):
+            if ch.tag != qn("w:tblStyle"):
+                tblpr.remove(ch)
+        for ch in tblpr.findall(qn("w:tblStyle")):
+            tblpr.remove(ch)
+
+        def el(tag, **attrs):
+            e = OxmlElement(tag)
+            for k, v in attrs.items():
+                e.set(qn("w:" + k), str(v))
+            return e
+        tblpr.append(el("w:tblW", w=int(total_in * 1440), type="dxa"))
+        tblpr.append(el("w:jc", val="center"))
+        borders = el("w:tblBorders")
+        for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+            borders.append(el("w:" + side, val="nil"))
+        tblpr.append(borders)
+        tblpr.append(el("w:tblLayout", type="fixed"))
+        mar = el("w:tblCellMar")
+        for side, v in (("top", 70), ("left", 110), ("bottom", 70), ("right", 110)):
+            mar.append(el("w:" + side, w=v, type="dxa"))
+        tblpr.append(mar)
+        grid = tbl.tblGrid
+        for gc, w in zip(grid.findall(qn("w:gridCol")), widths):
+            gc.set(qn("w:w"), str(int(w * 1440)))
+
         mrpr = None
         for c in model_tbl._tbl.iter(qn("w:r")):
             if c.findall(qn("w:t")):
                 mrpr = c.find(qn("w:rPr"))
                 if mrpr is not None:
                     mrpr = copy.deepcopy(mrpr)
-                    for x in mrpr.findall(qn("w:color")):
+                    for x in mrpr.findall(qn("w:color")) + mrpr.findall(qn("w:sz")) + mrpr.findall(qn("w:szCs")):
                         mrpr.remove(x)
                 break
+        last = len(rows) - 1
         for i, row in enumerate(rows):
+            is_total = i == last and str(row[0]).startswith(("Total", "Overall"))
+            fill = HEAD if i == 0 else (TOTAL if is_total else (BAND if i % 2 == 0 else "FFFFFF"))
             for j, val in enumerate(row):
                 cell = t.cell(i, j)
+                cell.width = Inches(widths[j])
+                tcpr = cell._tc.get_or_add_tcPr()
+                tcpr.append(el("w:shd", val="clear", color="auto", fill=fill))
+                tb = el("w:tcBorders")
+                if i == last:
+                    tb.append(el("w:bottom", val="single", sz=12, space=0, color=EDGE))
+                elif i > 0:
+                    tb.append(el("w:bottom", val="single", sz=4, space=0, color=RULE))
+                if is_total:
+                    tb.append(el("w:top", val="single", sz=6, space=0, color=EDGE))
+                tcpr.append(tb)
+                tcpr.append(el("w:vAlign", val="center"))
                 p = cell.paragraphs[0]
                 r = p.add_run(str(val))
                 if mrpr is not None:
@@ -207,19 +250,25 @@ class Ch(Chapter):
                     if old is not None:
                         r._r.remove(old)
                     r._r.insert(0, copy.deepcopy(mrpr))
-                _set_bold(r._r, i == 0 or (row is rows[-1] and str(row[0]).startswith(("Total", "Overall"))))
-                if size:
-                    r.font.size = Pt(size)
-                p.paragraph_format.first_line_indent = 0
-                p.paragraph_format.space_after = Pt(0)
-                if widths:
-                    cell.width = Inches(widths[j])
-        # header row repeats on a new page
+                _set_bold(r._r, i == 0 or is_total)
+                r.font.size = Pt(size or 10)
+                if i == 0:
+                    from docx.shared import RGBColor
+                    r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                pf = p.paragraph_format
+                pf.first_line_indent = 0
+                pf.left_indent = 0
+                pf.space_before = Pt(0)
+                pf.space_after = Pt(0)
+                pf.line_spacing = 1.0
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER
         trpr = t.rows[0]._tr.get_or_add_trPr()
         trpr.append(OxmlElement("w:tblHeader"))
-        anchor_el.addnext(t._tbl)
+        for row in t.rows:
+            row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        anchor_el.addnext(tbl)
         self.log.append((self.section, "Added", "", f"Table ({len(rows) - 1} rows): " + " | ".join(rows[0]), why or ""))
-        return t._tbl
+        return tbl
 
     # ---- removing and moving ----
     def delete_after(self, para, why):
