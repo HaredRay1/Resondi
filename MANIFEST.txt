@@ -59,11 +59,6 @@ assess/Resondi_Concept_Note_PSC_XI_Assessment.docx
 build/accept/build_guide.py
 build/ai_disclosure/build_ai_disclosure.py
 build/app_ui/make_ui_figures.py
-build/chapters/build_chapters.py
-build/chapters/ch1.py
-build/chapters/ch2.py
-build/chapters/ch3.py
-build/chapters/engine.py
 build/chapters-dec/build.py
 build/chapters-dec/c1.py
 build/chapters-dec/c2.py
@@ -71,6 +66,7 @@ build/chapters-dec/c2_tense.py
 build/chapters-dec/c3.py
 build/chapters-dec/c4.py
 build/chapters-dec/c5.py
+build/chapters-dec/engine.py
 build/chapters-dec/engine2.py
 build/cn2/build.js
 build/cn2/build.js.2026-10-31.bak
@@ -236,13 +232,7 @@ build/stats/build_jamovi_guide.py
 build/style/house_style.py
 build/style/review_fixes.py
 build/style/two_column.py
-chapters/drive-revised-2026-12-04/RESONDI - C1.docx
-chapters/drive-revised-2026-12-04/RESONDI - C2.docx
-chapters/drive-revised-2026-12-04/RESONDI - C3.docx
-chapters/drive-revised-2026-12-04/RESONDI - C4.docx
-chapters/drive-revised-2026-12-04/RESONDI - C5.docx
-chapters/drive-revised-2026-12-04/Resondi-Chapters-1-5-Changes-2026-12-04.docx
-chapters/original/ (empty)
+chapters/Resondi-Chapters-1-5-Changes-2026-12-04.docx
 data/83-page-paper-extracted-text.txt
 data/dataset920.csv
 deck_fix/fix_deck.py
@@ -328,7 +318,6 @@ figures/Resondi-Exploded-View.png
 figures/Resondi-Hardware-Block-Paper.png
 figures/Resondi-Hardware-Block-VER2.png
 figures/Resondi-Research-Paradigm-2026-12.png
-figures/Resondi-Research-Paradigm.png
 figures/slide02a_mortality.png
 figures/slide02b_rehab.png
 figures/slide05_method.png
@@ -381,6 +370,18 @@ final/paper-replacement-figures/Figure-4.6-Classification-Agreement.png
 final/paper-replacement-figures/Figure-4.7-Signal-Strength.png
 final/paper-replacement-figures/Figure-4.8-Ambient-Noise.png
 final/paper-replacement-figures/Resondi-Device-3D.png
+Final Chapters and IMRaD/RESONDI - C1.docx
+Final Chapters and IMRaD/RESONDI - C1.pdf
+Final Chapters and IMRaD/RESONDI - C2.docx
+Final Chapters and IMRaD/RESONDI - C2.pdf
+Final Chapters and IMRaD/RESONDI - C3.docx
+Final Chapters and IMRaD/RESONDI - C3.pdf
+Final Chapters and IMRaD/RESONDI - C4.docx
+Final Chapters and IMRaD/RESONDI - C4.pdf
+Final Chapters and IMRaD/RESONDI - C5.docx
+Final Chapters and IMRaD/RESONDI - C5.pdf
+Final Chapters and IMRaD/Resondi-IMRaD-Heart-and-Lung-FINAL.docx
+Final Chapters and IMRaD/Resondi-IMRaD-Heart-and-Lung-FINAL.pdf
 heart-validation/Answer-Sheet.csv
 heart-validation/Answer-Sheet.xlsx
 heart-validation/Instructions.docx

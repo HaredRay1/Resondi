@@ -1,6 +1,6 @@
 """Edits on the team's Drive chapters (4 Dec 2026) that keep their formatting and log every change.
 
-Builds on build/chapters/engine.py (6 Nov). Adds: run-level substitution, paragraphs cloned from a model
+Builds on engine.py (written 6 Nov for the old chapter builder, which was removed on 4 Dec). Adds: run-level substitution, paragraphs cloned from a model
 paragraph with bold lead-ins, restyling to match a model, moving blocks, pictures and tables, and the
 "Resondition" -> "auscultation" repair (a find-and-replace of Ausculta -> Resondi had broken the word).
 """
@@ -16,7 +16,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 from docx.text.paragraph import Paragraph
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "chapters"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # engine.py, moved here from build/chapters (4 Dec)
 from engine import Chapter, PAT, _sub  # noqa: E402
 
 TITLE = ("Resondi: An IoT-Based AI-Assisted Auscultation Instrument for Cardiopulmonary Monitoring, "
