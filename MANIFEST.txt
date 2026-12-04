@@ -234,6 +234,7 @@ build/stats/build_jamovi_guide.py
 build/style/final_fixes.py
 build/style/house_style.py
 build/style/review_fixes.py
+build/style/rose_tables.py
 build/style/two_column.py
 chapters/Resondi-Chapters-1-5-Changes-2026-12-04.docx
 data/83-page-paper-extracted-text.txt

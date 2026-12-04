@@ -1833,6 +1833,7 @@ print("  final fixes:", final_fixes.apply(D, [
     ("grey bars", "gray bars"),
     ("RMSE equalled", "RMSE equaled"),
     ("first deployed model", "first rebuilt model"),
+    ("MFCC (first deployed design)", "MFCC (first rebuilt design)"),
     ("First deployed model (Edge Impulse v1", "First rebuilt model deployed (Edge Impulse v1"),
     ("Performance fell to chance at every level", "Performance fell to near chance at every level"),
     ("was already enough to reduce it to chance.", "was already enough to reduce it to near chance."),
@@ -1859,6 +1860,9 @@ print("  spelling:", final_fixes.spelling(D, [
     ("centres", "centers"), ("behaviour", "behavior"), ("programme", "program"), ("ischaemic", "ischemic"),
     ("analogue", "analog"),
 ]))
+# 5 Dec 2026 (user): tables in the same rose style as Chapter 4.
+import rose_tables  # noqa: E402
+print("  rose tables:", rose_tables.apply(D))
 D.save(OUT)
 print("wrote", OUT)
 

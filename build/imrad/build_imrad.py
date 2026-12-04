@@ -2127,6 +2127,9 @@ print("  final fixes:", final_fixes.apply(doc, [
     ("models trained on adults alone scored near chance on children",
      "models trained on ICBHI alone scored near chance on the SPRSound children"),
 ]))
+# 5 Dec 2026 (user): tables in the same rose style as Chapter 4.
+import rose_tables  # noqa: E402
+print("  rose tables:", rose_tables.apply(doc))
 doc.save(OUT)
 
 import re
