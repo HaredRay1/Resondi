@@ -161,6 +161,19 @@ bullets([
     "death figures, now cited as 2026); three rounds of proofreading of all the final papers by AI sub-agents, with "
     "every error found corrected; the exploded view added to Chapter 4; all tables restyled; and outdated files removed. "
     "The final chapters, IMRaD and research plan are kept together in the Final Papers folder.",
+    "5 December, later: at the student's request, five AI sub-agents reviewed the final papers as researchers would "
+    "(methods and statistics, citations checked on the web, consistency between the papers, clinical accuracy and "
+    "ethics, and writing and layout). The AI checked each finding against the papers and the result files, recomputed "
+    "the numbers it changed, and corrected the papers: among others, the valve areas, a cross-validation comparison "
+    "described as a tie that was 0.2 points lower, the gain credited to the fusion design that came with the added "
+    "data as well, a patient-level test added beside the cycle-level one, the device actually tested described in the "
+    "research plan, claims stated as their sources state them, six DOIs and a published version of a preprint, a cost "
+    "table whose total row the AI's own table restyling had cut off, and page-layout faults. Questions only the team "
+    "can answer were listed for the student to send to the team.",
+    "5 December, the application, at the student's request after the clinical review: patients now see an AI result "
+    "and any exercise plan only after a practitioner has reviewed the recording, a flagged murmur no longer gets an "
+    "automatic activity plan, and practitioners can mark a recording as reviewed. An AI sub-agent made the change in "
+    "the editor; it was saved but not published that day, pending the student's decision.",
     "Earlier in November (2–9 November): business-competition documents (concept note, pitch script, question bank), "
     "revisions of Chapters 1 to 3 with a revision log, unsigned re-issue copies of the physicians' certificates under "
     "the new project name, and the blinded set of 25 heart recordings prepared for a cardiologist's review. The names "
@@ -251,6 +264,8 @@ bullets([
     "format; remove the questions that had no answers; check the facts and citations on the web; put the final "
     "chapters, IMRaD and research plan in one folder; check them for remaining errors three times and fix everything "
     "found; add the parts breakdown to Chapter 4; restyle the tables; remove outdated files; update this disclosure.",
+    "5 December, later: run AI agents that act as researchers to check the final papers, fix everything they found, "
+    "and list what only the team can answer.",
 ])
 
 head("The instructions that shaped the work")
@@ -287,8 +302,8 @@ bullets([
     "Figure and table numbers went out of step after insertions and were renumbered and checked.",
     "On 18 November it reported that the IMRaD's pages flowed well. Three figure captions were on the page before their "
     "pictures and most captions were indented; found and fixed on 25 November.",
-    "Its figures held mistakes it had not caught: the hardware diagram showed a display, battery and microphone that the "
-    "field device did not have; the fusion-network diagram was titled \"as Built\" but said \"Planned\" and named the wrong "
+    "Its figures held mistakes it had not caught: the hardware diagram showed the version 2.0 parts (a digital "
+    "microphone and Wi-Fi) instead of the field device's electret microphone and Bluetooth; the fusion-network diagram was titled \"as Built\" but said \"Planned\" and named the wrong "
     "spectrogram; one validation chart left out a configuration listed in its table and did not start its bars at zero; "
     "labels overlapped in others. Corrected on 25 November.",
     "The research plan said the INMP441 microphone delivers 16-bit samples; it outputs 24-bit samples, which the device "
@@ -307,6 +322,8 @@ bullets([
     "Research question 6 and its hypothesis named the fusion model, but the noise test used the single-branch MFCC "
     "network on lung recordings; the question and hypothesis now say \"the CNN classification model\" and \"lung sound "
     "recordings\", and the papers note that the fusion network has not been tested under noise.",
+    "Its table restyling on 5 December made the IMRaD's cost table too tall for its page, so the total row was cut off; "
+    "found by the reviewing agents and fixed the same day.",
     "The heart segmentation training plan proved too slow and was cut from three seeds to one, recorded in the "
     "training script before any test patient was scored.",
 ])

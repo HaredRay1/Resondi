@@ -266,6 +266,15 @@ class Ch(Chapter):
         trpr.append(OxmlElement("w:tblHeader"))
         for row in t.rows:
             row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        # 5 Dec 2026: a table short enough for one page is kept on one page (Table 1 of Chapter 4 had its caption and
+        # two rows at the foot of a page).
+        if len(t.rows) <= 20:
+            for row in t.rows[:-1]:
+                for cell in row.cells:
+                    for p in cell.paragraphs:
+                        p.paragraph_format.keep_with_next = True
+        if anchor_el.tag == qn("w:p"):            # the caption above stays with its table
+            Paragraph(anchor_el, self.d._body).paragraph_format.keep_with_next = True
         anchor_el.addnext(tbl)
         self.log.append((self.section, "Added", "", f"Table ({len(rows) - 1} rows): " + " | ".join(rows[0]), why or ""))
         return tbl

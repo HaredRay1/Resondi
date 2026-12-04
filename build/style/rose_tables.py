@@ -62,8 +62,12 @@ def apply(doc):
             borders.append(_el("w:" + side, val="nil"))
         _set_child(tblpr, "w:tblBorders", borders,
                    before=("w:shd", "w:tblLayout", "w:tblCellMar", "w:tblLook", "w:tblCaption", "w:tblDescription"))
+        # A table inside a layout box (IMRaD two-column pages) gets tight padding: the box's row may not split, so a
+        # taller table is cut off at the foot of the page (5 Dec: Table 2 lost its Total row).
+        nested = any(a.tag == qn("w:tbl") for a in tbl.iterancestors())
+        pad = (("top", 0), ("left", 40), ("bottom", 0), ("right", 40)) if nested else               (("top", 50), ("left", 100), ("bottom", 50), ("right", 100))
         mar = _el("w:tblCellMar")
-        for side, v in (("top", 50), ("left", 100), ("bottom", 50), ("right", 100)):
+        for side, v in pad:
             mar.append(_el("w:" + side, w=v, type="dxa"))
         _set_child(tblpr, "w:tblCellMar", mar, before=("w:tblLook", "w:tblCaption", "w:tblDescription"))
 

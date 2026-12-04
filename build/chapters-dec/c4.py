@@ -177,7 +177,10 @@ def apply(c):
       f"{t}). The paired difference of 5.9 percentage points (95 percent CI 1.0 to 10.3) was significant (one-sided p = 0.008), and "
       f"the fusion network scored higher in every fold (Figure {nf()}). On the 230 SPRSound test children it reached 56.3 percent. "
       "Recall was 56 percent for crackles, 40 percent for healthy, 38 percent for wheezing, and 26 percent for wheezing with "
-      "crackles. None of these figures comes from Resondi device recordings.")
+      "crackles. On the 31 test patients, the fusion network trained on ICBHI alone and the MFCC network trained with SPRSound "
+      "each scored 36.7 percent, against 35.0 percent for the MFCC network on ICBHI alone, so the 5.9-point gain combines the "
+      "effect of the fusion design with that of the added pediatric data. None of these figures comes from "
+      "Resondi device recordings.")
     TBL("Balanced Accuracy of the Rebuilt Lung Models on Patients Not Used in Training", [
         ["Model and test", "Patients", "Balanced accuracy (95% CI)", "Accuracy", "Macro F1"],
         ["Fusion network, 5-fold cross-validation", "126 adults (ICBHI)", "40.0% (35.9–43.5)", "43.0%", "0.37"],
@@ -185,6 +188,9 @@ def apply(c):
         ["Fusion network, pre-specified test", "31 adults (ICBHI)", "39.4% (28.4–44.6)", "47.2%", "0.38"],
         ["Same, held-out children", "230 children (SPRSound)", "57.2% (46.7–63.4)", "66.2%", "0.45"],
         ["MFCC network, 5-fold cross-validation", "126 adults (ICBHI)", "34.0% (30.4–38.2)", "36.6%", "0.31"],
+        ["MFCC network, pre-specified test", "31 patients (ICBHI)", "35.0% (24.6–40.3)", "38.5%", "0.31"],
+        ["Fusion network trained on ICBHI only, test (comparison)", "31 patients (ICBHI)", "36.7% (26.0–43.0)", "–", "0.36"],
+        ["MFCC network trained with SPRSound, test (comparison)", "31 patients (ICBHI)", "36.7%", "–", "0.32"],
     ], size=10, widths=[2.1, 1.5, 1.6, 1.1, 1.0])
     FIG("j1_cv_folds.png", 3.2, "Balanced Accuracy of the Two Architectures in Each of the Five Folds")
     t = nt()

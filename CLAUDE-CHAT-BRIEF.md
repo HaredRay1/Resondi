@@ -70,6 +70,10 @@ Keep it current: any Claude Code session that changes the project's state update
 - Details: `app-changes/patient-redesign-2026-12-01.md`.
 - Next: the Trends page, the long recording page, the profile.
 
+**5 Dec, app safety gating (SAVED, NOT PUBLISHED; checkpoint `6b1322e257bbc6268f2e9679`, live still `6b0f3dce...`):** after the clinical reviewer's finding (user: "for the app safety, change the app"), patients see AI results and exercise plans only after a practitioner reviews the recording; a flagged murmur gets no automatic activity plan; practitioners can "Mark as reviewed". The papers (5 Dec rebuild) already describe this, so publish after a click-through test. `app-changes/safety-gating-2026-12-05.md`.
+
+**5 Dec, five-reviewer check of the final papers:** methods, citations, consistency, clinical/ethics, writing; every finding verified and fixed (`build/style/fixes_2026_12_05.py`); team questions listed for the student.
+
 **2 Dec, app (PUBLISHED 05:36 PHT, checkpoint `6b0f3dcecbe47abde5451301`; restore point `6b0e9c2db3b5ab11e28a5725`):**
 - A drop-down shows the model's score for each of the four sound patterns, captioned "Model score (not accuracy)". It is on the patient recording page, the practitioner review card and the exam summary.
 - A plan's exercises now run one at a time and in order. Exercise N starts only after the earlier approved ones are completed today, and a "Next" button follows each finished one.

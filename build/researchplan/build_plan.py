@@ -1860,6 +1860,9 @@ print("  spelling:", final_fixes.spelling(D, [
     ("centres", "centers"), ("behaviour", "behavior"), ("programme", "program"), ("ischaemic", "ischemic"),
     ("analogue", "analog"),
 ]))
+# 5 Dec 2026: fixes from the five-reviewer check (build/style/fixes_2026_12_05.py).
+import fixes_2026_12_05  # noqa: E402
+print("  reviewer fixes:", final_fixes.apply(D, fixes_2026_12_05.PLAN))
 # 5 Dec 2026 (user): tables in the same rose style as Chapter 4.
 import rose_tables  # noqa: E402
 print("  rose tables:", rose_tables.apply(D))

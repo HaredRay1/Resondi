@@ -28,6 +28,7 @@ app-changes/heart-models-v1.md
 app-changes/HeartAnalysisCard.jsx
 app-changes/model-4-class-labels.md
 app-changes/patient-redesign-2026-12-01.md
+app-changes/safety-gating-2026-12-05.md
 app-changes/scores-and-exercise-order-2026-12-02.md
 app-changes/seven-sites.md
 app-changes/tibok-and-signup-2026-11-28.md
@@ -49,6 +50,24 @@ app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/Practitioner
 app-changes/patient-redesign-2026-12-01-src/src/components/patient/PlanCard.jsx
 app-changes/patient-redesign-2026-12-01-src/src/pages/patient/PatientDashboard.jsx
 app-changes/patient-redesign-2026-12-01-src/src/pages/patient/RecordingHistory.jsx
+app-changes/safety-gating-2026-12-05/base44/entities/AIRecommendation.jsonc
+app-changes/safety-gating-2026-12-05/base44/functions/submitPractitionerReview/entry.ts
+app-changes/safety-gating-2026-12-05/src/components/brand/ (empty)
+app-changes/safety-gating-2026-12-05/src/components/patient/AwaitingReview.jsx
+app-changes/safety-gating-2026-12-05/src/components/patient/HeartAnalysisCard.jsx
+app-changes/safety-gating-2026-12-05/src/components/patient/LongitudinalTrendCard.jsx
+app-changes/safety-gating-2026-12-05/src/components/patient/ProgressTrendChart.jsx
+app-changes/safety-gating-2026-12-05/src/components/patient/SiteComparisonCard.jsx
+app-changes/safety-gating-2026-12-05/src/components/patient/SoundHistoryChart.jsx
+app-changes/safety-gating-2026-12-05/src/components/practitioner/SessionReviewCard.jsx
+app-changes/safety-gating-2026-12-05/src/lib/exercises.js
+app-changes/safety-gating-2026-12-05/src/lib/exerciseSessions.js
+app-changes/safety-gating-2026-12-05/src/lib/reviewGate.js
+app-changes/safety-gating-2026-12-05/src/pages/patient/ExamSummary.jsx
+app-changes/safety-gating-2026-12-05/src/pages/patient/PatientDashboard.jsx
+app-changes/safety-gating-2026-12-05/src/pages/patient/SessionDetail.jsx
+app-changes/safety-gating-2026-12-05/src/pages/patient/Trends.jsx
+app-changes/safety-gating-2026-12-05/src/pages/practitioner/PractitionerPatientDetail.jsx
 app-changes/scores-and-exercise-order-2026-12-02-src/src/components/brand/ResultCard.jsx
 app-changes/scores-and-exercise-order-2026-12-02-src/src/components/patient/ClassificationBreakdown.jsx
 app-changes/scores-and-exercise-order-2026-12-02-src/src/components/patient/ConfidenceDropdown.jsx
@@ -232,6 +251,7 @@ build/srcfix/build_srcfix.py
 build/srcfix/install_2026_11_06.py
 build/stats/build_jamovi_guide.py
 build/style/final_fixes.py
+build/style/fixes_2026_12_05.py
 build/style/house_style.py
 build/style/review_fixes.py
 build/style/rose_tables.py
@@ -384,6 +404,8 @@ Final Papers/RESONDI - C4.docx
 Final Papers/RESONDI - C4.pdf
 Final Papers/RESONDI - C5.docx
 Final Papers/RESONDI - C5.pdf
+Final Papers/Resondi-AI-Usage-Disclosure-2026-12-05.docx
+Final Papers/Resondi-AI-Usage-Disclosure-2026-12-05.pdf
 Final Papers/Resondi-IMRaD-Heart-and-Lung-FINAL.docx
 Final Papers/Resondi-IMRaD-Heart-and-Lung-FINAL.pdf
 Final Papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.docx

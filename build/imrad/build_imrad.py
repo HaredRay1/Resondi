@@ -1073,7 +1073,7 @@ para("Table 2 and Figure 12 present the cost of materials of one version 2.0 uni
      "calibration and packaging.", first=0)
 FIG(12, "Cost Breakdown of the Version 2.0 Device", "Resondi-Cost-Breakdown.png", 3.0,
     note="Percentages are rounded to one decimal place.")
-TBL(2, "Cost of Materials of One Version 2.0 Device", bom_v2.table_rows(), [1.20, 0.68, 0.52, 0.60], total=True)
+TBL(2, "Cost of Materials of One Version 2.0 Device", bom_v2.table_rows(), [1.14, 0.64, 0.56, 0.66], total=True)
 
 H3("Heart Mode")
 para("Heart Mode was implemented on the device and in the application. It guides the "
@@ -1867,13 +1867,13 @@ H1("References")
 REFS = [
  "United Nations. (2015). Transforming our world: The 2030 Agenda for Sustainable Development "
  "(A/RES/70/1). https://sdgs.un.org/2030agenda",
- "3M. (2025). Littmann CORE digital stethoscope (Model 8480) [Product listing]. "
- "https://mdmaxx.com/products/3m-8480-littmann-core-digital-stethoscope",
+ "MDmaxx. (n.d.). 3M Littmann CORE digital stethoscope (Model 8480) [Product listing]. Retrieved December 5, "
+ "2026, from https://mdmaxx.com/products/3m-8480-littmann-core-digital-stethoscope",
  "Arts, L., Lim, E. H. T., van de Ven, P. M., Heunks, L., & Tuinman, P. R. (2020). The "
  "diagnostic accuracy of lung auscultation in adult patients with acute pulmonary "
- "pathologies: A meta-analysis. Scientific Reports, 10, 7347.",
+ "pathologies: A meta-analysis. Scientific Reports, 10, 7347. https://doi.org/10.1038/s41598-020-64405-6",
  "Bohadana, A., Izbicki, G., & Kraman, S. S. (2014). Fundamentals of lung auscultation. "
- "New England Journal of Medicine, 370(8), 744–751.",
+ "New England Journal of Medicine, 370(8), 744–751. https://doi.org/10.1056/NEJMra1302901",
  "Department of Health. (2020). Philippine health facility development plan 2020\u20132040.",
  "Department of Health. (2025). National Health Facility Registry [Database]. "
  "https://nhfr.doh.gov.ph",
@@ -1885,13 +1885,13 @@ REFS = [
  "N., Turukalo, T. L., Vogiatzis, I. M., Perantoni, E., Kaimakamis, E., Natsiavas, P., "
  "Oliveira, A., Jácome, C., Marques, A., Maglaveras, N., Paiva, R. P., Chouvarda, I., & "
  "de Carvalho, P. (2019). An open access database for the evaluation of respiratory sound "
- "classification algorithms. Physiological Measurement, 40(3), 035001.",
+ "classification algorithms. Physiological Measurement, 40(3), 035001. https://doi.org/10.1088/1361-6579/ab03ea",
  "Hsu, F.-S., Huang, S.-R., Huang, C.-W., Huang, C.-J., Cheng, Y.-R., Chen, C.-C., "
  "Hsiao, J., Chen, C.-W., Chen, L.-C., Lai, Y.-C., Hsu, B.-F., Lin, N.-J., Tsai, W.-L., "
  "Wu, Y.-L., Tseng, T.-L., Tseng, C.-T., Chen, Y.-T., & Lai, F. (2021). Benchmarking of "
  "eight recurrent neural network variants for breath phase and adventitious sound "
  "detection on a self-developed open-access lung sound database \u2014 HF_Lung_V1. "
- "arXiv:2102.03049.",
+ "PLOS ONE, 16(7), e0254134. https://doi.org/10.1371/journal.pone.0254134",
  "Kim, Y., Kim, K. B., Leem, A. Y., Kim, K., & Lee, S. H. (2025). Enhanced respiratory "
  "sound classification using deep learning and multi-channel auscultation. Journal of "
  "Clinical Medicine, 14(15), 5437. https://doi.org/10.3390/jcm14155437",
@@ -1905,17 +1905,17 @@ REFS = [
  "murmur classification. IEEE Journal of Biomedical and Health Informatics, 26(6), "
  "2524\u20132535. https://doi.org/10.1109/JBHI.2021.3137048",
  "Venkatesh, V., Morris, M. G., Davis, G. B., & Davis, F. D. (2003). User acceptance of "
- "information technology: Toward a unified view. MIS Quarterly, 27(3), 425–478.",
+ "information technology: Toward a unified view. MIS Quarterly, 27(3), 425–478. https://doi.org/10.2307/30036540",
  "The jamovi project. (2025). jamovi (Version 2.7) [Computer software]. "
  "https://www.jamovi.org",
  "R Core Team. (2026). R: A language and environment for statistical computing (Version "
  "4.6) [Computer software]. R Foundation for Statistical Computing. "
  "https://www.R-project.org",
  "Tariq, Z., Shah, S. K., & Lee, Y. (2022). Feature-based fusion using CNN for lung and "
- "heart sound classification. Sensors, 22(4), 1521.",
+ "heart sound classification. Sensors, 22(4), 1521. https://doi.org/10.3390/s22041521",
  "Acharya, J., & Basu, A. (2020). Deep neural network for respiratory sound "
  "classification in wearable devices enabled by patient specific model tuning. IEEE "
- "Transactions on Biomedical Circuits and Systems, 14(3), 535\u2013544.",
+ "Transactions on Biomedical Circuits and Systems, 14(3), 535\u2013544. https://doi.org/10.1109/TBCAS.2020.2981172",
  "Baraeinejad, B., Shams, M., Saberi Hamedani, M., Nasiri-Valikboni, A., Forouzesh, M., "
  "Fakhraeelotfabadi, S., Karimian, R., Babaei, S., Rashidi, D., Germchi, D., Torabi, Y., "
  "Gorji, P., & Vashaee, D. (2023). Clinical IoT in practice: A novel design and "
@@ -2127,6 +2127,11 @@ print("  final fixes:", final_fixes.apply(doc, [
     ("models trained on adults alone scored near chance on children",
      "models trained on ICBHI alone scored near chance on the SPRSound children"),
 ]))
+# 5 Dec 2026: fixes from the five-reviewer check (build/style/fixes_2026_12_05.py).
+import fixes_2026_12_05  # noqa: E402
+print("  reviewer fixes:", final_fixes.apply(doc, fixes_2026_12_05.IMRAD))
+print("  lead-ins:", fixes_2026_12_05.add_lead_ins(doc))
+print("  cost header:", fixes_2026_12_05.cost_table_header(doc))
 # 5 Dec 2026 (user): tables in the same rose style as Chapter 4.
 import rose_tables  # noqa: E402
 print("  rose tables:", rose_tables.apply(doc))

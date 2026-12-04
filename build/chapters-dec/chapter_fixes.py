@@ -343,6 +343,44 @@ def apply(c, n):
     _apply_pairs(c, FIXES2[n])
     _apply_pairs(c, FIXES3[n])
     c.global_sub(US, "American spelling, as in the rest of the chapters.")
+    # 5 Dec 2026: fixes from the five-reviewer check, written against the finished (American-spelling) text.
+    import sys as _s, os as _o
+    _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "style"))
+    import fixes_2026_12_05
+    c.sec("Reviewer fixes")
+    _apply_pairs(c, fixes_2026_12_05.CHAPTERS[n])
+    if n == 1:   # the first-page header had two stray shapes from the template that crossed the text
+        import copy as _copy
+        sec = c.d.sections[0]
+        first, main = sec.first_page_header._element, sec.header._element
+        for ch in list(first):
+            first.remove(ch)
+        for ch in main:
+            first.append(_copy.deepcopy(ch))
+        c.log.append((c.section, "Revised", "first-page header with two stray shapes", "same header as the other pages", WHY))
+    if n == 3:
+        ps = c.paras()
+        texts = [p.text.strip() for p in ps]
+        # Figure 3: keep the flowchart's boxes together with their caption
+        a = texts.index("Reference Cardiopulmonary Sound Collection and Validation")
+        b = texts.index("Figure 3. Schematic Diagram of Procedures")
+        for p in ps[a:b]:
+            p.paragraph_format.keep_with_next = True
+        # italic body text: the paragraph after Figure 3 and the Data Analysis items
+        body_ref = next(p for p in ps if p.text.startswith("For recording quality, an evaluation sheet"))
+        lo = next(i for i, x in enumerate(texts) if x.startswith("The data gathering procedures were conducted"))
+        fig4 = texts.index("Figure 4. Schematic Diagram for Data Analysis Procedures")
+        eth = texts.index("Ethical Considerations")
+        for i in [lo] + list(range(fig4 + 1, eth)):
+            for r in ps[i].runs:
+                r.italic = False
+        # Ethical Considerations and Human Participants: same spacing as the rest of the chapter
+        for p in ps[eth + 1:]:
+            if p.text.strip() and p.text.strip() not in ("Human Participants",):
+                p.paragraph_format.line_spacing = body_ref.paragraph_format.line_spacing
+                p.paragraph_format.line_spacing_rule = body_ref.paragraph_format.line_spacing_rule
+        c.log.append((c.section, "Revised", "Figure 3 split across pages; italic body text; single-spaced ethics sections",
+                      "kept together; upright; same spacing as the chapter", WHY))
     if n == 4:   # table cells (ICBHI includes children)
         assert c.global_sub([("126 adults (ICBHI)", "126 patients (ICBHI)"), ("31 adults (ICBHI)", "31 patients (ICBHI)")],
                             "ICBHI 2017 includes children as well as adults.") == 3
