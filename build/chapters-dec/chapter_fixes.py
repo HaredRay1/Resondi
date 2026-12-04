@@ -246,6 +246,73 @@ FIXES2 = {
 }
 
 
+# Third proofread of the Final Papers folder (5 Dec 2026), applied after FIXES2.
+FIXES3 = {
+    1: [
+        ("in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary "
+         "sound recordings", "in the classification performance of the CNN classification model between clean and "
+         "noise-contaminated lung sound recordings"),
+        ("The classifier was assessed on clean and noise-contaminated recordings,",
+         "The lung-sound classifier was assessed on clean and noise-contaminated recordings,"),
+    ],
+    2: [
+        ("because no device recordings had clinician-assigned labels.",
+         "because no device recordings had independently clinician-assigned labels."),
+        ("and indicate whether they agree with the result, disagree with it, or require a repeat recording.",
+         ", comment on them, and approve, disapprove, or return the recommended exercises."),
+        ("return its recommended exercises, or request another recording when necessary.", "return its recommended exercises."),
+        ("The recording is then assessed for quality before being processed by the analysis models.",
+         "The recording can then be assessed for quality before being processed by the analysis models, although at 145 "
+         "seconds per recording the check is not run routinely."),
+        ("Refers to the continuous or repeated observation of a subject over an extended period.",
+         "Refers to the repeated observation of a subject across sessions over an extended period."),
+        ("the original model's random division of recordings,", "the original model's random division of overlapping audio segments,"),
+        ("the mobile application organizes recordings", "the web application organizes recordings"),
+        ("and from device recordings at the four valve areas and Erb's point;",
+         "and from device recordings at the four valve areas and Erb's point, which were recorded but not analyzed;"),
+        ("are necessary to examine how well a model recognizes each sound category.",
+         "are useful for examining how well a model recognizes each sound category."),
+    ],
+    3: [
+        ("and recordings from both were rated for clarity by three qualified healthcare professionals against "
+         "predetermined criteria.",
+         "and recordings from both were rated for clarity by three qualified healthcare professionals against "
+         "predetermined criteria; only the ratings of the Resondi recordings are reported."),
+        ("Each recording was resampled to 16 kHz mono and cut into 1-second windows, each band-limited to 100 to 3,900 Hz "
+         "and levelled before its features were computed.",
+         "For the lung model, each recording was resampled to 16 kHz mono and cut into 1-second windows, each band-limited "
+         "to 100 to 3,900 Hz and leveled before its features were computed; for the heart models, each recording was "
+         "low-pass filtered and reduced to 4 kHz, the rate of the CirCor recordings."),
+        ("To establish validity, two physicians rated the prototype", "For an expert evaluation, two physicians rated the prototype"),
+        ("who reviewed the procedure and consented to it.", "who reviewed and approved the procedure."),
+        ("Lung sound recordings are sensitive personal information", "Sound recordings are sensitive personal information"),
+    ],
+    4: [
+        ("that is, to chance (Table 5).", "that is, to near chance (Table 5)."),
+        ("was already enough to reduce the classifier to chance.", "was already enough to reduce the classifier to near chance."),
+        ("or requests further review of each recommended exercise", "or returns each recommended exercise for further review"),
+        ("Three qualified healthcare professionals rated 68 percent of the recordings good",
+         "Three qualified healthcare professionals rated 68 percent of the Resondi recordings good"),
+        ("The analysis system resamples audio to 16 kHz mono and cuts it into 1-second windows, each band-limited to 100 to "
+         "3,900 Hz and levelled before its features are computed.",
+         "For the lung model, the analysis system resamples audio to 16 kHz mono and cuts it into 1-second windows, each "
+         "band-limited to 100 to 3,900 Hz and leveled before its features are computed; heart recordings are instead "
+         "low-pass filtered and reduced to 4 kHz before the heart-sound models compute their features."),
+        ("a change of recording device alone can reduce a model to chance.",
+         "a change of recording device alone can sharply reduce a model's performance."),
+        ("scored three times, once per round,", "scored three times, once in each of three rounds of model development,"),
+    ],
+    5: [
+        ("No model has been scored on labelled Resondi device recordings.",
+         "No rebuilt model has been scored on independently labelled Resondi device recordings."),
+        ("if their labels can be recovered", "if their reference labels can be linked to the stored recordings"),
+        ("The device can be built for", "Version 2.0 of the device can be built for"),
+        ("which no public dataset provides.", "since no public dataset includes Filipino patients."),
+        ("added noise reduced it to chance", "added noise reduced it to near chance"),
+    ],
+}
+
+
 def _apply_pairs(c, pairs):
     missing = []
     for old, new in pairs:
@@ -274,6 +341,7 @@ def apply(c, n):
     c.sec("Proofread fixes")
     _apply_pairs(c, FIXES[n])
     _apply_pairs(c, FIXES2[n])
+    _apply_pairs(c, FIXES3[n])
     c.global_sub(US, "American spelling, as in the rest of the chapters.")
     if n == 4:   # table cells (ICBHI includes children)
         assert c.global_sub([("126 adults (ICBHI)", "126 patients (ICBHI)"), ("31 adults (ICBHI)", "31 patients (ICBHI)")],

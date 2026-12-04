@@ -9,7 +9,7 @@ RQS = [
     "What are the specifications of the Resondi Cardiopulmonary Monitoring Platform in terms of user interface, system architecture, role-based access, and data management?",
     "What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of audio preprocessing method, feature representations, CNN branch architecture, feature-fusion architecture, and classification performance?",
     "What is the response time of the Resondi system in terms of smart-stethoscope connection, sound recording, recording-quality assessment, signal preprocessing, and classification output?",
-    "Is there a significant difference in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary sound recordings?",
+    "Is there a significant difference in the classification performance of the CNN classification model between clean and noise-contaminated lung sound recordings?",
     "What is the level of acceptance of end users toward Resondi in terms of user-friendliness, usability, durability, functionality, and perceived usefulness for community-based monitoring?",
     "How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?",
 ]

@@ -110,7 +110,7 @@ def apply(c):
     L("Components.", "Both builds record 16 kHz, 16-bit mono WAV files and save each recording with its anatomical site and time. "
       "The application guides recording at seven lung sites, the trachea followed by six lung fields in left-right pairs, and, in "
       "Heart Mode, at five cardiac sites: the aortic, pulmonic, tricuspid, and mitral areas and Erb's point. "
-      f"Figure {nf()} takes the version 2.0 device apart into the fourteen parts of its bill of materials, from the M3 "
+      f"Figure {nf()} takes the version 2.0 device apart into fourteen labeled parts that group the sixteen items of its bill of materials, from the M3 "
       "bolts and the 20 × 4 character LCD at the top to the enclosure body and the chest piece at the bottom. Its "
       "outer parts are rendered from the team's 3D model; the internal parts are drawn from the bill of materials, and "
       "their positions inside the enclosure are illustrative.")
@@ -235,8 +235,8 @@ def apply(c):
     FIG("r3_response.png", 5.9, "Mean Duration of Each Processing Stage")
 
     # ---------------- Problem 6 ----------------
-    H("Problem 6. Is there a significant difference in the classification performance of the CNN-fusion model between clean and "
-      "noise-contaminated cardiopulmonary sound recordings?")
+    H("Problem 6. Is there a significant difference in the classification performance of the CNN classification model between "
+      "clean and noise-contaminated lung sound recordings?")
     t = nt()
     P("To test the null hypothesis, Gaussian noise was added to every test window at signal-to-noise ratios of 20, 10, and 5 dB, and the "
       "same 1,051 cycles of the 31 ICBHI test patients were classified again by the single-branch MFCC network chosen on 11 November "

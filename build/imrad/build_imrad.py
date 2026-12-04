@@ -390,13 +390,13 @@ for n, (obj, sub) in enumerate([
 
 H2("Research Questions")
 para("The study sought to answer the following questions. Question 6 tests the study's null hypothesis, that there is "
-     "no significant difference in the classification performance of the CNN-fusion model between clean and "
-     "noise-contaminated cardiopulmonary sound recordings.",
+     "no significant difference in the classification performance of the CNN classification model between clean and "
+     "noise-contaminated lung sound recordings.",
      first=0, after=6)
 # 4 Dec 2026 (user): the plan's questions on reference versus device recordings, conventional stethoscope versus
 # Resondi, and instructional support could not be answered with the data kept, and were removed from this paper.
 _RQ_DROPPED = (7, 8, 10)
-for n, (q, subs) in enumerate([x for i, x in enumerate([('What is the quality of cardiopulmonary sound recordings captured using Resondi in terms of', ['signal quality', 'clarity', 'noise level']), ('What are the specifications of the Resondi Smart Stethoscope in terms of', ['design', 'components', 'cost']), ('What are the specifications of the Resondi Cardiopulmonary Monitoring Platform in terms of', ['user interface', 'system architecture', 'role-based access', 'data management']), ('What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of', ['audio preprocessing method', 'feature representations', 'CNN branch architecture', 'feature-fusion architecture', 'classification performance']), ('What is the response time of the Resondi system in terms of', ['smart-stethoscope connection', 'sound recording', 'recording-quality assessment', 'signal preprocessing', 'classification output']), ('Is there a significant difference in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary sound recordings?', []), ('Is there a significant difference between the classification performance obtained from reference-dataset recordings and that obtained from Resondi device recordings?', []), ('Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?', []), ('What is the level of acceptance of end users toward Resondi in terms of', ['user-friendliness', 'usability', 'durability', 'functionality', 'perceived usefulness for community-based monitoring']), ('What are the preferences of end users regarding instructional support for Resondi in terms of', ['diagram-based auscultation-zone guidance', 'device manual clarity', 'overall ease of learning and self-use', 'app navigation flow']), ('How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?', [])], 1) if i not in _RQ_DROPPED], 1):
+for n, (q, subs) in enumerate([x for i, x in enumerate([('What is the quality of cardiopulmonary sound recordings captured using Resondi in terms of', ['signal quality', 'clarity', 'noise level']), ('What are the specifications of the Resondi Smart Stethoscope in terms of', ['design', 'components', 'cost']), ('What are the specifications of the Resondi Cardiopulmonary Monitoring Platform in terms of', ['user interface', 'system architecture', 'role-based access', 'data management']), ('What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of', ['audio preprocessing method', 'feature representations', 'CNN branch architecture', 'feature-fusion architecture', 'classification performance']), ('What is the response time of the Resondi system in terms of', ['smart-stethoscope connection', 'sound recording', 'recording-quality assessment', 'signal preprocessing', 'classification output']), ('Is there a significant difference in the classification performance of the CNN classification model between clean and noise-contaminated lung sound recordings?', []), ('Is there a significant difference between the classification performance obtained from reference-dataset recordings and that obtained from Resondi device recordings?', []), ('Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?', []), ('What is the level of acceptance of end users toward Resondi in terms of', ['user-friendliness', 'usability', 'durability', 'functionality', 'perceived usefulness for community-based monitoring']), ('What are the preferences of end users regarding instructional support for Resondi in terms of', ['diagram-based auscultation-zone guidance', 'device manual clarity', 'overall ease of learning and self-use', 'app navigation flow']), ('How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?', [])], 1) if i not in _RQ_DROPPED], 1):
     text = q + (": " + "; ".join(subs[:-1]) + (", and " if len(subs) > 2 else " and ") + subs[-1] + "?"
                 if subs else "")
     p = para(f"{n}. {text}", first=0, after=4, spacing=1.6)
@@ -1956,8 +1956,7 @@ print("  review fixes:", review_fixes.apply(doc, [
      "25 percent, and the observed 40 percent corresponds to a Cohen's kappa of approximately +0.20, conventionally "
      "described as slight to fair.",
      "With four equally likely classes, the expected agreement by chance alone is 25 percent. Cohen's kappa could "
-     "not be computed, because the fifteen recordings are not linked to their reference labels in the study "
-     "records.", 1),
+     "not be computed, because the per-recording pairs of model output and reference label were not kept.", 1),
     ("That use is set out in the evaluation plan below.",
      "That is how it is used in this study, in the noise test of Research Question 6.", 1),
     ("Wheezing remains the weakest single class.",
@@ -2034,6 +2033,29 @@ print("  final fixes:", final_fixes.apply(doc, [
     ("and to route every result to a practitioner for confirmation.",
      "and to send results to a practitioner for review."),
     ("and presents every result to a practitioner.", "and presents results sent for review to a practitioner."),
+    # third proofread, 5 Dec 2026
+    ("No further eligibility rule, such as an age limit, was recorded.",
+     "Participants were aged 18 or over, as the Institutional Review Board required; no other eligibility rule was "
+     "recorded."),
+    ("patient-level condition labels (asthma, bronchiolitis, pneumonia, and healthy)",
+     "patient-level condition labels (asthma, bronchiolitis, pneumonia, and healthy; the 793 of 920 recordings from "
+     "patients with chronic obstructive pulmonary disease fall under none of these, and how they were labelled was not "
+     "recorded)"),
+    ("approves, disapproves or requests further review of each recommended breathing exercise",
+     "approves, disapproves or returns for further review each recommended breathing exercise"),
+    ("presents the result to a practitioner for confirmation", "presents the result to a practitioner for review"),
+    ("capture writes to local storage and synchronises later", "capture writes to local storage and is transferred later"),
+    ("so those patients are routed to the quality pathway rather than treated as a class.",
+     "so those patients are left out of training and reported separately rather than treated as a class."),
+    ("with a 95 percent Wilson score interval and an exact one-sided binomial test against the 25 percent expected by "
+     "chance.", "with a 95 percent Wilson score interval and an exact one-sided binomial test against the 25 percent "
+     "expected by chance. For Research Question 6, Gaussian noise was added to the test windows at signal-to-noise "
+     "ratios of 20, 10 and 5 dB, and correct and incorrect classifications of the same cycles were compared with "
+     "McNemar's exact test with Holm correction."),
+    ("that is, to chance.", "that is, to near chance."),
+    ("was already enough to reduce the classifier to chance.", "was already enough to reduce the classifier to near chance."),
+    ("a change of recording device alone can reduce a model to chance.",
+     "a change of recording device alone can reduce a model to near chance."),
     # abstract kept at 250 words after the fixes below lengthened it
     ("and routes every result to a practitioner for confirmation.", "and sends results to a practitioner for review."),
     ("Two heart-sound models trained on the public CirCor dataset", "Two heart-sound models trained on public CirCor data"),
@@ -2095,7 +2117,8 @@ print("  final fixes:", final_fixes.apply(doc, [
      "under the supervision of the research advisers, John Lemuel J. Noche and Genelyn O. Bautista,"),
     ("The section ends with the result for each of the study's nine objectives.",
      "The results close with the outcome for each of the study's nine objectives."),
-    ("is not part of the planned classifier input.", "is not used as an input to the lung classifier."),
+    ("is not part of the planned classifier input.",
+     "has no counterpart in CirCor and is not an input to the heart-sound models."),
     ("By patient (five-fold cross-validation): the reported figure", "By patient (five-fold cross-validation), single seed"),
     ("with a mean onset error of 15 and 12 ms,", "with mean onset errors of 15 and 12 ms,"),
     ("reviewed by three physicians, a pulmonologist, a paediatric pulmonologist and a paediatrician, so that",
