@@ -208,7 +208,7 @@ def apply(c):
     FIG("r5_device.png", 6.0, "Top-Class Score of the Deployed Fusion Network on 26 Resondi Device Recordings")
 
     # ---------------- Problem 5 ----------------
-    H("Problem 5. What is the response time of the Resondi system in terms of smart-stethoscope connection, sound recording, "
+    H("Problem 5. What is the response time of the Resondi system in terms of smart-stethoscope Wi-Fi connection, sound recording, "
       "recording-quality assessment, signal preprocessing, and classification output?")
     t = nt()
     P(f"Table {t} and Figure {nf()} give the mean time of each stage in the field system. The recording-quality check is the stage "

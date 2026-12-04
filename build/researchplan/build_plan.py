@@ -1500,13 +1500,13 @@ BIB = [
     "Leng, S., Tan, R. S., Chai, K. T. C., Wang, C., Ghista, D., & Zhong, L. (2015). The electronic stethoscope. BioMedical Engineering OnLine, 14, 66. https://doi.org/10.1186/s12938-015-0056-y",
     "Oliveira, J., Renna, F., Costa, P. D., Nogueira, M., Oliveira, C., Ferreira, C., Jorge, A., Mattos, S., Hatem, T., Tavares, T., Elola, A., Rad, A. B., Sameni, R., Clifford, G. D., & Coimbra, M. T. (2022). The CirCor DigiScope dataset: From murmur detection to murmur classification. IEEE Journal of Biomedical and Health Informatics, 26(6), 2524–2535. https://doi.org/10.1109/JBHI.2021.3137048",
     "Park, J. S., Park, S.-Y., Moon, J. W., Kim, K., & Suh, D. I. (2025). Artificial intelligence models for pediatric lung sound analysis: Systematic review and meta-analysis. Journal of Medical Internet Research, 27, e66491. https://doi.org/10.2196/66491",
-    "Philips, A. L., Sodhi, I., Warrier, J., & Sinha, V. (2016). Development of digital stethoscope for telemedicine. https://www.researchgate.net/publication/289489645",
     # 4 Dec 2026: the counts are PSA's final 2024 figures, released in January 2026; the 2025 releases (2025a, 2025b)
     # were provisional with lower counts, and are no longer cited.
     "Philippine Statistics Authority. (2026). Registered deaths in the Philippines, 2024 [Statistical release]. https://psa.gov.ph/statistics/vital-statistics",
+    "Philips, A. L., Sodhi, I., Warrier, J., & Sinha, V. (2016). Development of digital stethoscope for telemedicine. https://www.researchgate.net/publication/289489645",
     "Pramono, R. X. A., Bowyer, S., & Rodriguez-Villegas, E. (2017). Automatic adventitious respiratory sound analysis: A systematic review. PLOS ONE, 12(5), e0177926. https://doi.org/10.1371/journal.pone.0177926",
-    "Rocha, B. M., Filos, D., Mendes, L., Vogiatzis, I., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Paiva, R. P., Chouvarda, I., Carvalho, P., & Maglaveras, N. (2018). A respiratory sound database for the development of automated classification. In Precision Medicine Powered by pHealth and Connected Health (pp. 51–55). Springer. https://doi.org/10.1007/978-981-10-7419-6_6",
     "Reyna, M. A., Kiarashi, Y., Elola, A., Oliveira, J., Renna, F., Gu, A., Perez Alday, E. A., Sadr, N., Sharma, A., Kpodonu, J., Mattos, S., Coimbra, M. T., Sameni, R., Bahrami Rad, A., & Clifford, G. D. (2023). Heart murmur detection from phonocardiogram recordings: The George B. Moody PhysioNet Challenge 2022. PLOS Digital Health, 2(9), e0000324. https://doi.org/10.1371/journal.pdig.0000324",
+    "Rocha, B. M., Filos, D., Mendes, L., Vogiatzis, I., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Paiva, R. P., Chouvarda, I., Carvalho, P., & Maglaveras, N. (2018). A respiratory sound database for the development of automated classification. In Precision Medicine Powered by pHealth and Connected Health (pp. 51–55). Springer. https://doi.org/10.1007/978-981-10-7419-6_6",
     "Rocha, B. M., Filos, D., Mendes, L., Serbes, G., Ulukaya, S., Kahya, Y. P., Jakovljevic, N., Turukalo, T. L., Vogiatzis, I. M., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Maglaveras, N., Paiva, R. P., Chouvarda, I., & de Carvalho, P. (2019). An open access database for the evaluation of respiratory sound classification algorithms. Physiological Measurement, 40(3), 035001. https://doi.org/10.1088/1361-6579/ab03ea",
     "Subido-Cariño, M. T., Donadel, M., Asi, L. D., Ariola-Ramos, M. S., Arguelles, V. L., Co, S. N., Mahon, G., Fernandez, S. P. C., Punzalan, K. A., Sornillo, J. B., Smith, R., Westercamp, M., & Hechanova-Cruz, R. A. (2025). SARS-CoV-2 seroprevalence, illness recall, and work absenteeism among healthcare workers: A facility-based cross-sectional study in the Philippines, 2021. Clinical Infectious Diseases, 81(2), 255. https://doi.org/10.1093/cid/ciaf342",
     "Tanaka, T., Yanagita, Y., Morishita, T., Nagata, F., Granados Santiago, M., López-López, L., & Valenza, M. C. (2025). Effectiveness of physical and therapy interventions for non-ICU hospitalized pneumonia patients: A systematic review of randomized controlled trials. Healthcare, 13(12), 1444. https://doi.org/10.3390/healthcare13121444",
@@ -1753,6 +1753,48 @@ print("  captions and notes single-spaced:", _c)
 # 4 Dec 2026 (user): remove the research questions the study could not answer (old 7, 8, 10; Hypotheses 2 and 3).
 import drop_unanswered  # noqa: E402
 print("  unanswered questions:", drop_unanswered.apply(D))
+# 4 Dec 2026: fixes from two independent proofreads of the Final Papers folder (see build/style/final_fixes.py).
+import final_fixes  # noqa: E402
+print("  final fixes:", final_fixes.apply(D, [
+    ("taken up under Research Questions 5, 4, and 9.", "taken up under Research Questions 5, 4, and 7."),
+    ("Hypotheses 1 and 2 have so far been tested for lung sounds only.",
+     "Hypothesis 1 has so far been tested for lung sounds only."),
+    ("at signal-to-noise ratios of 20, 10, and 5 dB and the same cycles were classified again.",
+     "at signal-to-noise ratios of 20, 10, and 5 dB and the same cycles were classified again by the single-branch MFCC "
+     "network chosen on 11 November, before the fusion network was adopted; the fusion network now in the application "
+     "has not yet been tested under added noise."),
+    ("the classifier is not robust to added noise, even at a level milder than the ward and community conditions "
+     "measured in the field.",
+     "the classifier is not robust to added noise, and a signal-to-noise ratio of 20 dB was already enough to reduce it "
+     "to chance."),
+    ("H₀ rejected (Table 19, Figure 17)",
+     "H₀ rejected for the single-branch MFCC network (Table 19, Figure 17); the fusion network not yet tested under noise"),
+    ("The test subset will be scored once, for the final selected model only.",
+     "The test subset will be scored once, for the final selected model only. (In the event, the 31 test patients were "
+     "read three times, once per round, each time with the primary model named in advance, and all three readings are "
+     "reported.)"),
+    ("All hypothesis tests will be two-tailed and evaluated at α = 0.05.",
+     "All hypothesis tests will be two-tailed and evaluated at α = 0.05, except the pre-specified one-sided paired "
+     "bootstrap comparing the fusion network with the MFCC network."),
+    ("compare reference and device-recording performance;",
+     "compare reference and device-recording performance (left to the next phase, because no device recordings had "
+     "clinician-assigned labels);"),
+    ("The validation process will compare reference-dataset performance with device recordings and evaluate",
+     "The validation process will evaluate"),
+    ("Device recordings will be compared with reference recordings to evaluate consistency and performance under actual "
+     "acquisition conditions, including varying noise conditions.",
+     "Device recordings were run through the same pipeline; without clinician-assigned labels they could not be scored, "
+     "so their comparison with reference recordings is left to the next phase."),
+    ("a bill of materials of 2,775 pesos and a fully loaded unit cost of 4,000 pesos",
+     "a bill of materials of ₱2,775 and a fully loaded unit cost of ₱4,000"),
+    ("Same 126 adults, paired", "Same 126 patients, paired"),
+    ("ICBHI test, 31 adults", "ICBHI test, 31 patients"),
+    ("126 ICBHI adults", "126 ICBHI patients"),
+    ("31 ICBHI adults", "31 ICBHI patients"),
+    ("data collection ran from 20 July to 28 August 2026, the start and end of experimentation in the research logbook.",
+     "data collection ran from 20 July to 28 August 2026, the start and end of experimentation in the research logbook; "
+     "two physicians rated the prototype on the study's validation form afterwards, on 29 and 31 August 2026."),
+]))
 D.save(OUT)
 print("wrote", OUT)
 

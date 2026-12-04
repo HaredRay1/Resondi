@@ -143,6 +143,16 @@ def apply(D):
         t = p.text.strip()
         if t.startswith(("2.", "3.")) or ("H₁" in t and ("reference-dataset" in t or "conventional stethoscope" in t)):
             _remove(p)
+    # With one hypothesis left, its "1." number goes, with the tab after it.
+    hp = _paras(D)[_find(D, "1.", start=_find(D, "Hypotheses"))]
+    assert "H₀" in hp.text, hp.text[:40]
+    for t in hp._p.iter(qn("w:t")):
+        if t.text and t.text.strip():
+            t.text = t.text.replace("1.", "", 1).lstrip("	 ")
+            nxt = t.getnext()
+            if nxt is not None and nxt.tag == qn("w:tab"):
+                nxt.getparent().remove(nxt)
+            break
     done.append("hypotheses 2 and 3 removed")
 
     # 3. Data analysis: the methods that served only the removed hypotheses

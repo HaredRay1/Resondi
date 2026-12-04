@@ -157,6 +157,8 @@ def apply(c):
                    "shaming) came from a qualitative study. This study conducted no interviews.")
 
     c.sec("Data Gathering Procedures")
+    c.rep("The procedures employed by the researchers", "The procedures employed by the researchers are outlined in Figure 3.",
+          "The diagram was never referred to by its number.")
     c.rep("The data gathering procedures will be conducted",
           f"The data gathering procedures were conducted systematically to collect the information needed to develop and evaluate "
           f"{TITLE}. All data were recorded using standardized evaluation sheets and electronic spreadsheets.", TENSE + " Approved title.")
@@ -221,6 +223,8 @@ def apply(c):
           "electronic spreadsheets for statistical analysis.", TENSE)
 
     c.sec("Data Analysis")
+    c.rep("The data analyses employed by the researchers", "The data analyses employed by the researchers are outlined in Figure 4.",
+          "The diagram was never referred to by its number.")
     why = ("The Data Analysis section came from another paper (propagating the plant Ardisia squamulosa). Written from the "
            "analysis actually performed, as in the IMRaD.")
     c.replace_textbox("Morphological Characterization", "Descriptive Statistics", why)

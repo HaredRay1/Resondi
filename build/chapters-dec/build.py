@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from engine2 import Ch  # noqa: E402
 import c1, c2, c3, c4, c5  # noqa: E402
+import chapter_fixes  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 SRC = os.path.normpath(os.path.join(ROOT, "..", "Resondi-private", "chapters-drive-2026-12-04"))
@@ -179,6 +180,7 @@ def main():
             c3.fix_procedure_diagram(c)
         if n == 5:
             c5.add_references(c)
+        chapter_fixes.apply(c, n)
         out = os.path.join(OUT, f"RESONDI - C{n}.docx")
         broken, names = c.save(out)
         chapters.append(c)

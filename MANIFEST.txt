@@ -66,6 +66,7 @@ build/chapters-dec/c2_tense.py
 build/chapters-dec/c3.py
 build/chapters-dec/c4.py
 build/chapters-dec/c5.py
+build/chapters-dec/chapter_fixes.py
 build/chapters-dec/engine.py
 build/chapters-dec/engine2.py
 build/cn2/build.js
@@ -230,6 +231,7 @@ build/srcfix/build_rename.py
 build/srcfix/build_srcfix.py
 build/srcfix/install_2026_11_06.py
 build/stats/build_jamovi_guide.py
+build/style/final_fixes.py
 build/style/house_style.py
 build/style/review_fixes.py
 build/style/two_column.py

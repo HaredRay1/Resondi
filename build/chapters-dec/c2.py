@@ -57,7 +57,7 @@ IPO = {
         "statements of the problem and to the theories adopted in the theoretical framework.",
     "For the input part": "For the input part, it includes the variables of the study. These are the specifications of the Resondi "
         "device and platform, covering the hardware components, cost of materials, user interface, role-based access, and data "
-        "management; the lung sound recordings, drawn from the ICBHI 2017 Respiratory Sound Database (126 adults, 6,898 breathing "
+        "management; the lung sound recordings, drawn from the ICBHI 2017 Respiratory Sound Database (126 patients, 6,898 breathing "
         "cycles), SPRSound (children), and recordings made on the Resondi device at seven standardized sites (six lung fields and the "
         "trachea); the heart sound recordings, drawn from the CirCor DigiScope Phonocardiogram Dataset and from device recordings at "
         "the four valve areas and Erb's point; the recording-quality indicators of signal strength, clarity ratings, and ambient noise "

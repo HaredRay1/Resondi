@@ -389,7 +389,9 @@ for n, (obj, sub) in enumerate([
     p2.paragraph_format.left_indent = Inches(0.6)
 
 H2("Research Questions")
-para("The study sought to answer the following questions. Question 6 is tested by the study's hypothesis.",
+para("The study sought to answer the following questions. Question 6 tests the study's null hypothesis, that there is "
+     "no significant difference in the classification performance of the CNN-fusion model between clean and "
+     "noise-contaminated cardiopulmonary sound recordings.",
      first=0, after=6)
 # 4 Dec 2026 (user): the plan's questions on reference versus device recordings, conventional stethoscope versus
 # Resondi, and instructional support could not be answered with the data kept, and were removed from this paper.
@@ -1893,7 +1895,8 @@ REFS = [
  "Kim, Y., Kim, K. B., Leem, A. Y., Kim, K., & Lee, S. H. (2025). Enhanced respiratory "
  "sound classification using deep learning and multi-channel auscultation. Journal of "
  "Clinical Medicine, 14(15), 5437. https://doi.org/10.3390/jcm14155437",
- "Zhang, Q., et al. (2022). SPRSound: Open-source SJTU paediatric "
+ "Zhang, Q., Zhang, J., Yuan, J., Huang, H., Zhang, Y., Zhang, B., Lv, G., Lin, S., Wang, N., Liu, X., Tang, M., "
+ "Wang, Y., Ma, H., Liu, L., Yuan, S., Zhou, H., Zhao, J., Li, Y., Yin, Y., . . . Lian, Y. (2022). SPRSound: Open-source SJTU paediatric "
  "respiratory sound database. IEEE Transactions on Biomedical Circuits and Systems, 16(5), "
  "867–881. https://doi.org/10.1109/TBCAS.2022.3204910",
  "Oliveira, J., Renna, F., Costa, P. D., Nogueira, M., Oliveira, C., Ferreira, C., Jorge, "
@@ -1905,7 +1908,7 @@ REFS = [
  "information technology: Toward a unified view. MIS Quarterly, 27(3), 425–478.",
  "The jamovi project. (2025). jamovi (Version 2.7) [Computer software]. "
  "https://www.jamovi.org",
- "R Core Team. (2025). R: A language and environment for statistical computing (Version "
+ "R Core Team. (2026). R: A language and environment for statistical computing (Version "
  "4.6) [Computer software]. R Foundation for Statistical Computing. "
  "https://www.R-project.org",
  "Tariq, Z., Shah, S. K., & Lee, Y. (2022). Feature-based fusion using CNN for lung and "
@@ -1922,6 +1925,8 @@ REFS = [
  "Respiratory sound classification for crackles, wheezes, and rhonchi in the clinical "
  "field using deep learning. Scientific Reports, 11(1), 17186. "
  "https://doi.org/10.1038/s41598-021-96724-7",
+ "Lahham, A., & Holland, A. E. (2021). The need for expanding pulmonary rehabilitation services. Life, 11(11), "
+ "1236. https://doi.org/10.3390/life11111236",
  "Komaryshyn, T., & Kogut, I. (2026). Intelligent digital stethoscope for neural network "
  "analysis of auscultatory signals: A review of sensors, architectures and algorithms. "
  "Computational Problems of Electrical Engineering, 16(1), 7\u201310. "
@@ -1966,13 +1971,66 @@ print("  review fixes:", review_fixes.apply(doc, [
     ("With three to five items per construct and 27 respondents",
      "With three to five items in each of the other constructs and 27 respondents", 1),
     ("HF_Lung_V1, a Taiwanese corpus", "HF_Lung_V1 (Hsu et al., 2021), a Taiwanese corpus", 1),
-    ("through its R package jmv,", "through its R package jmv, running in R 4.6 (R Core Team, 2025),", 1),
+    ("through its R package jmv,", "through its R package jmv, running in R 4.6 (R Core Team, 2026),", 1),
     ("so that every lobe is sampled from both the front and the back of the chest",
      "so that each upper lobe is sampled from both the front and the back of the chest", 1),
     ("revised as enclosure version 2.0", "revised as version 2.0", 1),
     ("organizes", "organises", 1),
     ("standardized", "standardised", 2),
     ("specialization", "specialisation", 1),
+]))
+# 4 Dec 2026: fixes from two independent proofreads of the Final Papers folder (see build/style/final_fixes.py).
+import final_fixes  # noqa: E402
+print("  final fixes:", final_fixes.apply(doc, [
+    ("and noise even milder than the ward and community conditions measured in the field reduces the classifier to chance.",
+     "and added noise at a signal-to-noise ratio of 20 dB was already enough to reduce the classifier to chance."),
+    ("which is the build deployed to the device.", "which is the build deployed in the application."),
+    ("together with a fifth group assessing the degree to which conformity with recognised medical-device standards "
+     "(ISO 13485, ISO 14971, ISO/IEC 62304, ISO/IEC 27001 and ISO 14155) influenced confidence in the device, reported "
+     "here as facilitating conditions.",
+     "together with further items on whether conformity with recognised medical-device standards (ISO 13485, ISO 14971, "
+     "IEC 62304, ISO/IEC 27001 and ISO 14155) influenced confidence in the device, which are reported here within "
+     "facilitating conditions."),
+    ("The MAX4466 was selected for unit-to-unit consistency of frequency response.",
+     "The MAX4466 amplifier board was selected so that every unit uses the same amplification stage."),
+    ("comparing successive model versions on the same fixed test partition,",
+     "comparing paired predictions on the same fixed test partition, whether from two model versions or from one model "
+     "under two conditions,"),
+    ("That is how it is used in this study, in the noise test of Research Question 6.",
+     "That is how it is used in this study: between model versions under Research Question 4, and between clean and "
+     "noisy recordings under Research Question 6."),
+    ("and rated good, acceptable, or poor.",
+     "and rated good, acceptable, or poor; only the ratings of the Resondi recordings are reported here."),
+    ("operates across the range of ambient conditions found in Philippine primary care, and produces a signal measurably "
+     "stronger than that of a conventional acoustic stethoscope.",
+     "operates in the three ambient settings tested, and produces a signal about 13 dB stronger than that of a "
+     "conventional acoustic stethoscope, an indicative margin measured without a common reference."),
+    ("municipal or city health centres that have a resident clinician able to perform the practitioner review the "
+     "platform depends on.",
+     "municipal or city health centres, the level at which a clinician able to perform the practitioner review the "
+     "platform depends on is typically present."),
+    ("reaches only about 2.7 percent of patients worldwide.",
+     "reaches only about 2.7 percent of patients worldwide (Lahham & Holland, 2021)."),
+    ("reaches only about 2.7 percent of chronic obstructive pulmonary disease patients worldwide,",
+     "reaches only about 2.7 percent of chronic obstructive pulmonary disease patients worldwide (Lahham & Holland, 2021),"),
+    ("the start and end of experimentation in the research logbook.",
+     "the start and end of experimentation in the research logbook. Two physicians rated the prototype on the study's "
+     "validation form afterwards, on 29 and 31 August 2026."),
+    ("(Venkatesh, Morris, Davis, & Davis, 2003)", "(Venkatesh et al., 2003)"),
+    ("a pediatric pulmonologist and a pediatrician", "a paediatric pulmonologist and a paediatrician"),
+    ("across adult and pediatric presentations", "across adult and paediatric presentations"),
+    ("between examinations and between operators.", "between examinations and between operators (Figure 3)."),
+    ("126 ICBHI adults", "126 ICBHI patients"),
+    ("31 ICBHI adults", "31 ICBHI patients"),
+    ("Same 126 adults, paired", "Same 126 patients, paired"),
+    ("Because ICBHI 2017 contains only adult European patients,",
+     "Because ICBHI 2017 contains mostly adult patients, all from Portugal and Greece,"),
+    ("ICBHI 2017 was collected from adults in Portugal and Greece,",
+     "ICBHI 2017 was collected mostly from adults in Portugal and Greece,"),
+    ("had been trained on leaked data", "had been tested on leaked data"),
+    ("found to have been trained on leaked data", "found to have been tested on leaked data"),
+    ("models trained on adults alone scored near chance on children",
+     "models trained on ICBHI alone scored near chance on the SPRSound children"),
 ]))
 doc.save(OUT)
 
