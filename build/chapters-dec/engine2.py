@@ -135,11 +135,22 @@ class Ch(Chapter):
             if ch.tag != qn("w:pPr"):
                 el.remove(ch)
         rpr = _text_rpr(model)
-        for text, bold in segments:
+        for seg in segments:
+            text, bold = seg[0], seg[1]
+            italic = seg[2] if len(seg) > 2 else None
             r = OxmlElement("w:r")
             if rpr is not None:
                 r.append(copy.deepcopy(rpr))
             _set_bold(r, bold)
+            if italic is not None:
+                x = r.find(qn("w:rPr"))
+                for tag in ("w:i", "w:iCs"):
+                    for y in x.findall(qn(tag)):
+                        x.remove(y)
+                if italic:
+                    idx = len([ch for ch in x if ch.tag in (qn("w:rStyle"), qn("w:rFonts"), qn("w:b"), qn("w:bCs"))])
+                    x.insert(idx, OxmlElement("w:i"))
+                    x.insert(idx + 1, OxmlElement("w:iCs"))
             t = OxmlElement("w:t")
             t.text = text
             t.set(XMLSPACE, "preserve")
@@ -147,7 +158,7 @@ class Ch(Chapter):
             el.append(r)
         anchor_el.addnext(el)
         if log:
-            self.log.append((self.section, "Added", "", "".join(s for s, _ in segments), why or ""))
+            self.log.append((self.section, "Added", "", "".join(seg[0] for seg in segments), why or ""))
         return Paragraph(el, self.d._body)
 
     def picture(self, anchor_el, model, path, width_in, why=None):

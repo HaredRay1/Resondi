@@ -12,6 +12,8 @@
 
 **Update, 4 Dec (later):** the revisions below were applied to copies of the five files, in the same format: `chapters/drive-revised-2026-12-04/` (change log: `Resondi-Chapters-1-5-Changes-2026-12-04.docx`).
 
+**Update, 4 Dec (latest):** research questions 7, 8 and 10 were removed (user), Chapter 2 is in the past tense, Chapter 3 Figure 3 is fixed, and the citations were checked online with a reference list added; see the change log in `chapters/drive-revised-2026-12-04/`. Google Drive is no longer updated.
+
 **What they were checked against:** the final IMRaD (`Ahnyccas papers/Resondi-IMRaD-Heart-and-Lung-FINAL`) and research plan (`Resondi-Research-Plan-Heart-and-Lung-FINAL`). Every number below comes from those two papers. Nothing in Drive was changed. The revised text below is for the section owners to paste in.
 
 **About the 6 Nov revision.** `chapters/Resondi-Chapter-1/2/3-Revised.docx` (6 Nov) already fixed several of these problems, but the Drive copies never received those fixes. That revision is now partly out of date: it described a lung-only study with an MFCC model. Since then the fusion model and the heart models were built and both final papers cover heart and lung. Use the text in this file, not the 6 Nov copies.

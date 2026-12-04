@@ -249,3 +249,6 @@ def apply(c):
     for after, text in TERMS:
         p = c.find(after)
         c.add_after(p, text, "Term used in Chapters 3 and 4 that was not defined.")
+
+    import c2_tense
+    c2_tense.apply(c)

@@ -31,10 +31,18 @@ def apply(c):
           "cardiopulmonary sound assessment without replacing professional medical evaluation or operating as an autonomous diagnostic system.",
           "Title changed to the one in the approved research plan and the IMRaD; " + TENSE)
     c.rsub("Progress in artificial intelligence", "Resondi will aim to address", "Resondi aimed to address", TENSE)
+    c.sub("Worldwide, respiratory and cardiovascular",
+          "electronic stethoscopes have made it possible to record and transmit heart and lung sounds for subsequent analysis "
+          "and professional review (Leng et al., 2015).",
+          "electronic stethoscopes have made it possible to record and transmit heart sounds for subsequent analysis and "
+          "professional review (Leng et al., 2015), and digital stethoscopes allow respiratory sounds to be stored and shared "
+          "(Huang et al., 2023).",
+          "Checked 4 Dec: Leng et al. (2015) is about heart sounds and notes no benefit for breath sounds; Huang et al. (2023) "
+          "supports the lung-sound part.")
     c.rep("In the Philippines, respiratory health",
           "In the Philippines, heart and lung disease remain leading public health concerns. Of 701,884 deaths registered in 2024, "
           "ischaemic heart disease led all causes at 19.1 percent (134,074 deaths), and pneumonia ranked fourth at 6.7 percent (47,260 "
-          "deaths); together the two accounted for 25.8 percent of registered deaths (Philippine Statistics Authority [PSA], 2025). These "
+          "deaths); together the two accounted for 25.8 percent of registered deaths (Philippine Statistics Authority [PSA], 2026). These "
           "figures emphasize the ongoing need for proper heart and lung assessment and continuous management. The study took place in "
           "Puerto Princesa City, Palawan, with Puerto Princesa City National Science High School serving as the research institution for "
           "the development and evaluation of Resondi. The project involved designing an ESP32-based smart stethoscope and an "

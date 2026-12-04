@@ -141,13 +141,16 @@ def log_doc(chapters, path):
               "could not answer (reference vs device recordings, conventional stethoscope vs Resondi, instructional support), "
               "removed at the user's request on 4 Dec together with Hypotheses 2 and 3; one sentence after the list says so. "
               "The approved research plan still lists all eleven.",
-              "Tense: Chapters 1 and 3 are now in the past tense, because the study is finished. Chapter 2's “Connect the "
-              "Concepts” and “Conclusion” steps still describe the study in the future tense (“Resondi will…”) in about 25 "
-              "paragraphs; they were left as the section writers wrote them.",
+              "Tense: Chapters 1 and 3 are now in the past tense, because the study is finished. Chapter 2 now uses the past tense wherever it describes "
+              "the study (4 Dec).",
               "Chapter 2's themes were renumbered 1–6 and the heart theme moved before the Synthesis. The repetition of Shehab et al. "
               "(2024) and Tzeng et al. (2025) across themes was left as written; trimming it is still worth doing.",
-              "Still missing: a reference list for the manuscript; the authors of the 2022 Journal of Emergency Medicine study "
-              "(Chapter 2, Theme 5); the source for the PCHRD 8.7% asthma figure, which was removed from Chapter 1.",
+              "Citations were checked online on 4 Dec 2026 and a reference list (20 sources, APA 7) was added after Chapter 5. "
+              "Fixed: the review of 62 studies is Garcia-Mendez et al. (2023), not Perna and Tagarelli (2023); the 2022 Journal "
+              "of Emergency Medicine study is Au et al. (2022); PhysioNet Challenge 2022 is cited as Reyna et al. (2023); Leng "
+              "et al. (2015) supports heart sounds only; the PSA 2024 death figures were released in January 2026. The 8.7% "
+              "adult asthma figure comes from the National Nutrition and Health Survey (Philippine Journal of Internal "
+              "Medicine, 2014), not PCHRD 2023; it stays out of Chapter 1 until its full reference is found.",
               "Chapter 3 no longer mentions “hazardous activities”. If precautions were taken during recording (for example, "
               "cleaning the chest piece between participants), add a short Risk and Safety paragraph that describes them."):
         P("•  " + t, after=3)
@@ -170,6 +173,10 @@ def main():
         mod.apply(c)
         if n == 2:
             swap_paradigm(c)
+        if n == 3:
+            c3.fix_procedure_diagram(c)
+        if n == 5:
+            c5.add_references(c)
         out = os.path.join(OUT, f"RESONDI - C{n}.docx")
         broken, names = c.save(out)
         chapters.append(c)

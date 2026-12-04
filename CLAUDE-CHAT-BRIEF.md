@@ -294,6 +294,10 @@ patients, while the IMRaD analyses n = 27.
   - `imrad/` and `research-plan/`: working copies, fill-ins and the revision log.
   - `model-rebuild/results/`: every model result.
   - `app-changes/`: every app change.
+  - `chapters/drive-revised-2026-12-04/`: the class manuscript, Chapters 1–5, revised in the team's format (4 Dec):
+    8 research questions, past tense, Chapter 4 results and Chapter 5 written from the IMRaD, reference list of 20
+    sources checked online. Builder `build/chapters-dec/build.py`; change log beside the files. The team's Google
+    Drive copies are no longer updated (user, 4 Dec): GitHub and this folder hold the current version.
   - `build/`: the scripts that generate every document.
 - **Older background:**
   - `CLAUDE.md`, the 6 November handoff. Its sections §0–§10 are older than its top note.

@@ -18,9 +18,9 @@ def apply(c):
           "developmental component covered the design, assembly, and integration of the electronic stethoscope, the ESP32-based "
           "device, the companion monitoring platform, the audio-processing pipeline, and the artificial intelligence (AI) models. The "
           "evaluative component assessed the prototype's recording quality, operational performance, classification performance, and "
-          "end-user acceptance. Escudero-Mancebo et al. (2023) explain that engineering design research may employ different research "
-          "approaches and data-collection methods depending on the objectives and design problem, which supports a design that combines "
-          "prototype development with systematic technical evaluation.", TENSE + " Approved title.")
+          "end-user acceptance. Escudero-Mancebo et al. (2023) found that engineering design research uses a wide range of research approaches "
+          "and data-collection methods, which supports a design that combines prototype development with systematic technical "
+          "evaluation.", TENSE + " Approved title.")
     c.rep("The research procedures will be organized",
           "The research procedures were organized according to the study's research questions. First, the researchers developed and "
           "documented the prototype's electronic and software components, including its hardware specifications, platform functions, "
@@ -278,3 +278,37 @@ def apply(c):
           "Act of 2012; they were stored without direct patient identifiers, and research exports exclude personally identifiable "
           "information. Resondi does not independently diagnose diseases, and AI classifications are kept distinct from "
           "interpretations made by medical practitioners.", TENSE + " Adds the physician supervision and the Data Privacy Act.")
+
+
+def fix_procedure_diagram(c):
+    """Figure 3 (schematic of procedures) and the matching sub-headings: user, 4 Dec 2026 ("fix the procedure
+    diagram"). Adds the step that ran the models on stored device recordings, names the model step for what was done
+    (training and evaluation of the lung and heart models), and calls the longitudinal step a functional check,
+    since it was not tested with users."""
+    c.sec("Figure 3 (procedures)")
+    why = "Figure 3 now matches the procedures actually carried out."
+    renames = [
+        ("Audio Preprocessing and CNN-Fusion Model Evaluation", "Audio Preprocessing, Model Training, and Evaluation"),
+        ("Longitudinal Monitoring and Practitioner Review Testing", "Longitudinal Monitoring and Practitioner Review Check"),
+        ("End-User Acceptance Testing", "End-User Acceptance Survey"),
+    ]
+    for old, new in renames:
+        for _ in (0, 1):                         # first the box in Figure 3, then the sub-heading below it
+            p = c.find(old, 0)
+            c.set_plain(p, (" " if p.text.startswith(" ") else "") + new)
+            c.log.append((c.section, "Revised", old, new, why))
+    box = c.find("Noise-Robustness Testing", 0)
+    arrow = box._p.getnext()
+    arrow_p = [p for p in c.paras() if p._p is arrow][0]
+    new_box = c.new_para(arrow, box, [("Model Run on Stored Device Recordings", True)], why)
+    c.new_para(new_box._p, arrow_p, [("▼", True)], why)
+    head = c.find("Noise-Robustness Testing", 1)
+    body = c.find("To determine the effect of noise")
+    h = c.new_para(body._p, head, [("Model Run on Stored Device Recordings", False)], why)
+    c.new_para(h._p, body, [(
+        "After the fusion network was placed in the Resondi application, the published application was run, read-only, "
+        "on every lung recording stored in it that had audio: 45 recordings, 33 of them made with the Resondi device (26 "
+        "unique). For each recording, the score of each class and the chosen class were recorded with the application's "
+        "own analysis function, and no result was saved to any patient record. Because none of these recordings has a "
+        "reference label, this step measured whether the network runs on device audio and how clearly it separates the "
+        "classes, not whether its classifications are correct.", False)], why)

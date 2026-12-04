@@ -101,3 +101,51 @@ def apply(c):
     a = c.new_para(a, m_intro, [("Based on the findings of the study, the following are hereby recommended:", False)], "")._p
     for lead, t in RECS:
         a = c.new_para(a, m_item, [(lead + " ", True), (t, False)], "From the IMRaD's recommendations, grouped by who acts.")._p
+
+
+# References (user, 4 Dec 2026: "confirm the facts"): every entry below was checked against the publisher, Crossref,
+# PubMed Central or the issuing body on 4 Dec 2026. *...* marks italics (APA 7).
+REFERENCES = [
+    "Au, Y. K., Muqeem, T., Fauveau, V. J., Cardenas, J. A., Geris, B. S., Hassen, G. W., & Glass, M. (2022). Continuous monitoring versus intermittent auscultation of wheezes in patients presenting with acute respiratory distress. *The Journal of Emergency Medicine, 63*(4), 582–591. https://doi.org/10.1016/j.jemermed.2022.07.001",
+    "Chen, J., Guo, Z., Xu, X., Jeon, G., & Camacho, D. (2024). Artificial intelligence for heart sound classification: A review. *Expert Systems, 41*(4), Article e13535. https://doi.org/10.1111/exsy.13535",
+    "Escudero-Mancebo, D., Fernández-Villalobos, N., Martín-Llorente, Ó., & Martínez-Monés, A. (2023). Research methods in engineering design: A synthesis of recent studies using a systematic literature review. *Research in Engineering Design, 34*(2), 221–256. https://doi.org/10.1007/s00163-022-00406-y",
+    "Garcia-Mendez, J. P., Lal, A., Herasevich, S., Tekin, A., Pinevich, Y., Lipatov, K., Wang, H.-Y., Qamar, S., Ayala, I. N., Khapov, I., Gerberi, D. J., Diedrich, D., Pickering, B. W., & Herasevich, V. (2023). Machine learning for automated classification of abnormal lung sounds obtained from public databases: A systematic review. *Bioengineering, 10*(10), Article 1155. https://doi.org/10.3390/bioengineering10101155",
+    "Global Initiative for Asthma. (2023). *Global strategy for asthma management and prevention* (2023 update). https://ginasthma.org/2023-gina-main-report/",
+    "Huang, D.-M., Huang, J., Qiao, K., Zhong, N.-S., Lu, H.-Z., & Wang, W.-J. (2023). Deep learning-based lung sound analysis for intelligent stethoscope. *Military Medical Research, 10*(1), Article 44. https://doi.org/10.1186/s40779-023-00479-3",
+    "Leng, S., Tan, R. S., Chai, K. T. C., Wang, C., Ghista, D., & Zhong, L. (2015). The electronic stethoscope. *BioMedical Engineering OnLine, 14*, Article 66. https://doi.org/10.1186/s12938-015-0056-y",
+    "Oliveira, J., Renna, F., Costa, P. D., Nogueira, M., Oliveira, C., Ferreira, C., Jorge, A., Mattos, S., Hatem, T., Tavares, T., Elola, A., Rad, A. B., Sameni, R., Clifford, G. D., & Coimbra, M. T. (2022). The CirCor DigiScope dataset: From murmur detection to murmur classification. *IEEE Journal of Biomedical and Health Informatics, 26*(6), 2524–2535. https://doi.org/10.1109/JBHI.2021.3137048",
+    "Philippine Statistics Authority. (2026, January 30). *Registered deaths in the Philippines, 2024*. https://psa.gov.ph/content/registered-deaths-philippines-2024",
+    "Pramono, R. X. A., Bowyer, S., & Rodriguez-Villegas, E. (2017). Automatic adventitious respiratory sound analysis: A systematic review. *PLoS ONE, 12*(5), Article e0177926. https://doi.org/10.1371/journal.pone.0177926",
+    "Reyna, M. A., Kiarashi, Y., Elola, A., Oliveira, J., Renna, F., Gu, A., Perez Alday, E. A., Sadr, N., Sharma, A., Kpodonu, J., Mattos, S., Coimbra, M. T., Sameni, R., Bahrami Rad, A., & Clifford, G. D. (2023). Heart murmur detection from phonocardiogram recordings: The George B. Moody PhysioNet Challenge 2022. *PLOS Digital Health, 2*(9), Article e0000324. https://doi.org/10.1371/journal.pdig.0000324",
+    "Rocha, B. M., Filos, D., Mendes, L., Serbes, G., Ulukaya, S., Kahya, Y. P., Jakovljevic, N., Turukalo, T. L., Vogiatzis, I. M., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Maglaveras, N., Paiva, R. P., Chouvarda, I., & de Carvalho, P. (2019). An open access database for the evaluation of respiratory sound classification algorithms. *Physiological Measurement, 40*(3), Article 035001. https://doi.org/10.1088/1361-6579/ab03ea",
+    "Shehab, S. A., Mohammed, K. K., Darwish, A., & Hassanien, A. E. (2024). Deep learning and feature fusion-based lung sound recognition model to diagnoses the respiratory diseases. *Soft Computing, 28*(19), 11667–11683. https://doi.org/10.1007/s00500-024-09866-x",
+    "Tariq, Z., Shah, S. K., & Lee, Y. (2022). Feature-based fusion using CNN for lung and heart sound classification. *Sensors, 22*(4), Article 1521. https://doi.org/10.3390/s22041521",
+    "Tzeng, J.-T., Li, J.-L., Chen, H.-Y., Huang, C.-H., Chen, C.-H., Fan, C.-Y., Huang, E. P.-C., & Lee, C.-C. (2025). Improving the robustness and clinical applicability of automatic respiratory sound classification using deep learning–based audio enhancement: Algorithm development and validation. *JMIR AI, 4*, Article e67239. https://doi.org/10.2196/67239",
+    "Venkatesh, V., Morris, M. G., Davis, G. B., & Davis, F. D. (2003). User acceptance of information technology: Toward a unified view. *MIS Quarterly, 27*(3), 425–478. https://doi.org/10.2307/30036540",
+    "Wang, Z., & Sun, Z. (2024). Performance evaluation of lung sounds classification using deep learning under variable parameters. *EURASIP Journal on Advances in Signal Processing, 2024*(1), Article 51. https://doi.org/10.1186/s13634-024-01148-w",
+    "World Health Organization. (2023, January 30). *Rehabilitation* [Fact sheet]. https://www.who.int/news-room/fact-sheets/detail/rehabilitation",
+    "Zhang, Q., Zhang, J., Yuan, J., Huang, H., Zhang, Y., Zhang, B., Lv, G., Lin, S., Wang, N., Liu, X., Tang, M., Wang, Y., Ma, H., Liu, L., Yuan, S., Zhou, H., Zhao, J., Li, Y., Yin, Y., . . . Lian, Y. (2022). SPRSound: Open-source SJTU paediatric respiratory sound database. *IEEE Transactions on Biomedical Circuits and Systems, 16*(5), 867–881. https://doi.org/10.1109/TBCAS.2022.3204910",
+    "Zulfiqar, R., Majeed, F., Irfan, R., Rauf, H. T., Benkhelifa, E., & Belkacem, A. N. (2021). Abnormal respiratory sounds classification using deep CNN through artificial noise addition. *Frontiers in Medicine, 8*, Article 714811. https://doi.org/10.3389/fmed.2021.714811",
+]
+
+
+def add_references(c):
+    import re
+    from docx.shared import Inches
+    from docx.text.paragraph import Paragraph
+    c.sec("References")
+    paras = c.paras()
+    last = [p for p in paras if p.text.strip()][-1]
+    m_head = c.find("Recommendations")
+    m_item = c.find("Future Researchers.")
+    a = c.new_para(last._p, m_item, [("", False)], None, log=False)._p
+    a = c.new_para(a, m_head, [("References", True)], "The manuscript had no reference list; added from the "
+                                                       "sources cited in Chapters 1–3, each checked on 4 Dec 2026.")._p
+    for ref in sorted(REFERENCES):
+        segs = [(part, False, i % 2 == 1) for i, part in enumerate(re.split(r"\*", ref)) if part]
+        p = c.new_para(a, m_item, segs, "Checked against the publication.")
+        p.paragraph_format.left_indent = Inches(0.5)
+        p.paragraph_format.first_line_indent = Inches(-0.5)
+        from docx.enum.text import WD_ALIGN_PARAGRAPH
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        a = p._p

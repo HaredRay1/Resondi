@@ -21,7 +21,9 @@ Reviewed 4 Dec 2026: [[Chapters-1-5-Review-2026-12-04]] (`chapters/review-2026-1
 - Dates, participants, sites, hardware and statistics disagree with the final IMRaD; the review gives the corrected text.
 - 4 Dec, later: revised copies of all five chapters made in the same format (`chapters/drive-revised-2026-12-04/`,
   builder `build/chapters-dec/build.py`, change log beside them). The Drive files are view-only for the connected
-  account and still need uploading over the originals.
+  account; Google Drive dropped (user, 4 Dec). Later on 4 Dec: Chapter 2 past tense, Chapter 3 Figure 3 fixed,
+  citations checked online and a 20-source reference list added after Chapter 5 (Perna & Tagarelli corrected to
+  Garcia-Mendez et al., 2023).
 
 **4 Dec 2026 (user): IMRaD research questions 7, 8 and 10 removed** (they could not be answered: no labelled
 device recordings, the raw dB measurements were not kept, no instructional-support items in the survey). The IMRaD

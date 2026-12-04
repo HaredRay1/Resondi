@@ -1,4 +1,4 @@
-Every file in the Resondi folder on 01 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
+Every file in the Resondi folder on 04 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
 
 .gitignore
 CLAUDE-CHAT-BRIEF.md
@@ -27,6 +27,8 @@ app-changes/fusion-model-v2-and-device-transfer.md
 app-changes/heart-models-v1.md
 app-changes/HeartAnalysisCard.jsx
 app-changes/model-4-class-labels.md
+app-changes/patient-redesign-2026-12-01.md
+app-changes/scores-and-exercise-order-2026-12-02.md
 app-changes/seven-sites.md
 app-changes/tibok-and-signup-2026-11-28.md
 app-changes/unslop-redesign-2026-11-27.md
@@ -44,6 +46,15 @@ app-changes/exercises-rebuild-2026-11-30-src/src/lib/exerciseSessions.js
 app-changes/exercises-rebuild-2026-11-30-src/src/pages/patient/SessionDetail.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/PractitionerDashboard.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/PractitionerPatients.jsx
+app-changes/patient-redesign-2026-12-01-src/src/components/patient/PlanCard.jsx
+app-changes/patient-redesign-2026-12-01-src/src/pages/patient/PatientDashboard.jsx
+app-changes/patient-redesign-2026-12-01-src/src/pages/patient/RecordingHistory.jsx
+app-changes/scores-and-exercise-order-2026-12-02-src/src/components/brand/ResultCard.jsx
+app-changes/scores-and-exercise-order-2026-12-02-src/src/components/patient/ClassificationBreakdown.jsx
+app-changes/scores-and-exercise-order-2026-12-02-src/src/components/patient/ConfidenceDropdown.jsx
+app-changes/scores-and-exercise-order-2026-12-02-src/src/components/practitioner/SessionReviewCard.jsx
+app-changes/scores-and-exercise-order-2026-12-02-src/src/pages/patient/ExamSummary.jsx
+app-changes/scores-and-exercise-order-2026-12-02-src/src/pages/patient/SessionDetail.jsx
 assess/Resondi_Concept_Note_PSC_XI_Assessment.docx
 build/accept/build_guide.py
 build/ai_disclosure/build_ai_disclosure.py
@@ -53,6 +64,14 @@ build/chapters/ch1.py
 build/chapters/ch2.py
 build/chapters/ch3.py
 build/chapters/engine.py
+build/chapters-dec/build.py
+build/chapters-dec/c1.py
+build/chapters-dec/c2.py
+build/chapters-dec/c2_tense.py
+build/chapters-dec/c3.py
+build/chapters-dec/c4.py
+build/chapters-dec/c5.py
+build/chapters-dec/engine2.py
 build/cn2/build.js
 build/cn2/build.js.2026-10-31.bak
 build/cn2/package-lock.json
@@ -225,9 +244,17 @@ chapters/Resondi-Chapter-3-Revised.docx
 chapters/Resondi-Chapter-3-Revised.pdf
 chapters/Resondi-Chapters-1-3-Revision-Log.docx
 chapters/Resondi-Chapters-1-3-Revision-Log.pdf
+chapters/drive-revised-2026-12-04/RESONDI - C1.docx
+chapters/drive-revised-2026-12-04/RESONDI - C2.docx
+chapters/drive-revised-2026-12-04/RESONDI - C3.docx
+chapters/drive-revised-2026-12-04/RESONDI - C4.docx
+chapters/drive-revised-2026-12-04/RESONDI - C5.docx
+chapters/drive-revised-2026-12-04/Resondi-Chapters-1-5-Changes-2026-12-04.docx
 chapters/original/AUSCULTA Chapt-1.docx
 chapters/original/AUSCULTA Chapt-2.docx
 chapters/original/AUSCULTA Chapt-3.docx
+chapters/review-2026-12-04/Chapters-1-5-Review-2026-12-04.docx
+chapters/review-2026-12-04/Chapters-1-5-Review-2026-12-04.md
 data/83-page-paper-extracted-text.txt
 data/dataset920.csv
 deck_fix/fix_deck.py
@@ -314,6 +341,7 @@ figures/Resondi-Exploded-View.mp4
 figures/Resondi-Exploded-View.png
 figures/Resondi-Hardware-Block-Paper.png
 figures/Resondi-Hardware-Block-VER2.png
+figures/Resondi-Research-Paradigm-2026-12.png
 figures/Resondi-Research-Paradigm.png
 figures/slide02a_mortality.png
 figures/slide02b_rehab.png
@@ -831,6 +859,9 @@ notes/07 To-do/To-do.md
 notes/Attachments/.gitkeep
 notes/Daily/2026-11-28.md
 notes/Daily/2026-11-30.md
+notes/Daily/2026-12-01.md
+notes/Daily/2026-12-02.md
+notes/Daily/2026-12-04.md
 notes/Inbox/.gitkeep
 notes/Inbox/Untitled.md
 notes/Templates/App change.md
