@@ -1903,5 +1903,5 @@ import os as _os, sys as _sys  # house style: Times New Roman 11, justified, con
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "style"))
 import house_style  # noqa: E402
 print("  house style:", house_style.apply(L))
-L.save(LOGF)
-print("wrote", LOGF, len(LOG), "edits")
+# 5 Dec 2026 (user): the 13 Nov revision log is outdated and was removed; it is no longer written.
+print("revision log not written;", len(LOG), "edits recorded in memory only")
