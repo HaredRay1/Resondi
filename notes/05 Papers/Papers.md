@@ -19,6 +19,8 @@ Reviewed 4 Dec 2026: [[Chapters-1-5-Review-2026-12-04]] (`chapters/review-2026-1
   other papers (body shaming, *Ardisia squamulosa*).
 - A find-and-replace turned "auscultation" into "Resondition" in Chapters 1 and 3; Chapter 2 still says "Ausculta".
 - Dates, participants, sites, hardware and statistics disagree with the final IMRaD; the review gives the corrected text.
-- The Drive files are the team's: nothing was edited there; section owners paste the revisions.
+- 4 Dec, later: revised copies of all five chapters made in the same format (`chapters/drive-revised-2026-12-04/`,
+  builder `build/chapters-dec/build.py`, change log beside them). The Drive files are view-only for the connected
+  account and still need uploading over the originals.
 
 Related: [[Rules for claims]] · [[Lung models]] · [[Heart models]]

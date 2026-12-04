@@ -1,0 +1,264 @@
+"""Edits on the team's Drive chapters (4 Dec 2026) that keep their formatting and log every change.
+
+Builds on build/chapters/engine.py (6 Nov). Adds: run-level substitution, paragraphs cloned from a model
+paragraph with bold lead-ins, restyling to match a model, moving blocks, pictures and tables, and the
+"Resondition" -> "auscultation" repair (a find-and-replace of Ausculta -> Resondi had broken the word).
+"""
+import copy
+import os
+import re
+import sys
+import zipfile
+
+import docx
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt
+from docx.text.paragraph import Paragraph
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "chapters"))
+from engine import Chapter, PAT, _sub  # noqa: E402
+
+TITLE = ("Resondi: An IoT-Based AI-Assisted Auscultation Instrument for Cardiopulmonary Monitoring, "
+         "Longitudinal Tracking, and Rehabilitation-Support System")
+BROKEN = re.compile(r"\b(RESONDITION|Resondition|resondition)\b")
+XMLSPACE = "{http://www.w3.org/XML/1998/namespace}space"
+
+
+def _fix_word(m):
+    w = m.group(1)
+    return "AUSCULTATION" if w.isupper() else "auscultation"
+
+
+def _set_bold(r_el, bold):
+    rpr = r_el.find(qn("w:rPr"))
+    if rpr is None:
+        rpr = OxmlElement("w:rPr")
+        r_el.insert(0, rpr)
+    for tag in ("w:b", "w:bCs"):
+        for x in rpr.findall(qn(tag)):
+            rpr.remove(x)
+    if bold:
+        # w:b goes after rStyle and rFonts in the schema order
+        idx = 0
+        for i, ch in enumerate(list(rpr)):
+            if ch.tag in (qn("w:rStyle"), qn("w:rFonts")):
+                idx = i + 1
+        b, bcs = OxmlElement("w:b"), OxmlElement("w:bCs")
+        rpr.insert(idx, b)
+        rpr.insert(idx + 1, bcs)
+
+
+def _text_rpr(p):
+    """Run properties of the model's first text run, without a colour (the templates mark sample text red)."""
+    for r in p.runs:
+        if r.text.strip():
+            rpr = r._r.find(qn("w:rPr"))
+            if rpr is None:
+                return None
+            rpr = copy.deepcopy(rpr)
+            for x in rpr.findall(qn("w:color")):
+                rpr.remove(x)
+            return rpr
+    return None
+
+
+class Ch(Chapter):
+    def __init__(self, src, label):
+        super().__init__(src, label)
+        self.body = self.d.element.body
+
+    # ---- small edits that keep inline formatting ----
+    def rsub(self, prefix, old, new, why, occ=0):
+        """Replace text inside one run when it is there; otherwise fall back to the whole-paragraph edit."""
+        p = self.find(prefix, occ)
+        for t in p._p.iter(qn("w:t")):
+            if t.text and old in t.text:
+                t.text = t.text.replace(old, new)
+                t.set(XMLSPACE, "preserve")
+                self.log.append((self.section, "Revised", old, new, why))
+                return p
+        self.sub(prefix, old, new, why, occ)
+        return p
+
+    def global_sub(self, pairs, why):
+        n = 0
+        for t in self.body.iter(qn("w:t")):
+            if not t.text:
+                continue
+            for old, new in pairs:
+                if old in t.text:
+                    n += t.text.count(old)
+                    t.text = t.text.replace(old, new)
+        if n:
+            self.log.append((self.section, "Revised", " / ".join(o for o, _ in pairs), " / ".join(w for _, w in pairs),
+                             f"{why} ({n} places)"))
+        return n
+
+    @staticmethod
+    def set_plain(p, text):
+        ts = list(p._p.iter(qn("w:t")))
+        for t in ts:
+            t.text = ""
+        ts[0].text = text
+        ts[0].set(XMLSPACE, "preserve")
+
+    def restyle(self, p, model, text=None, bold=None):
+        """Give p the paragraph and run formatting of model (used to make headings consistent)."""
+        old = p.text.strip()
+        ppr = p._p.find(qn("w:pPr"))
+        if ppr is not None:
+            p._p.remove(ppr)
+        mp = model._p.find(qn("w:pPr"))
+        if mp is not None:
+            p._p.insert(0, copy.deepcopy(mp))
+        rpr = _text_rpr(model)
+        for r in p._p.findall(qn("w:r")):
+            if not r.findall(qn("w:t")):
+                continue
+            x = r.find(qn("w:rPr"))
+            if x is not None:
+                r.remove(x)
+            if rpr is not None:
+                r.insert(0, copy.deepcopy(rpr))
+            if bold is not None:
+                _set_bold(r, bold)
+        if text is not None:
+            self.set_plain(p, text)
+        self.log.append((self.section, "Revised", old, text or old, "Heading made consistent with the other themes."))
+
+    # ---- new paragraphs ----
+    def new_para(self, anchor_el, model, segments, why=None, log=True):
+        """Insert after anchor_el a paragraph formatted like model, built from (text, bold) segments."""
+        el = copy.deepcopy(model._p)
+        for ch in list(el):
+            if ch.tag != qn("w:pPr"):
+                el.remove(ch)
+        rpr = _text_rpr(model)
+        for text, bold in segments:
+            r = OxmlElement("w:r")
+            if rpr is not None:
+                r.append(copy.deepcopy(rpr))
+            _set_bold(r, bold)
+            t = OxmlElement("w:t")
+            t.text = text
+            t.set(XMLSPACE, "preserve")
+            r.append(t)
+            el.append(r)
+        anchor_el.addnext(el)
+        if log:
+            self.log.append((self.section, "Added", "", "".join(s for s, _ in segments), why or ""))
+        return Paragraph(el, self.d._body)
+
+    def picture(self, anchor_el, model, path, width_in, why=None):
+        el = copy.deepcopy(model._p)
+        for ch in list(el):
+            if ch.tag != qn("w:pPr"):
+                el.remove(ch)
+        ppr = el.find(qn("w:pPr"))
+        if ppr is not None:
+            ind = ppr.find(qn("w:ind"))
+            if ind is not None:
+                ppr.remove(ind)
+        anchor_el.addnext(el)
+        p = Paragraph(el, self.d._body)
+        p.add_run().add_picture(path, width=Inches(width_in))
+        self.log.append((self.section, "Added", "", "Picture: " + os.path.basename(path), why or ""))
+        return p
+
+    def table(self, anchor_el, model_tbl, rows, why=None, size=None, widths=None):
+        t = self.d.add_table(rows=len(rows), cols=len(rows[0]))
+        tblpr = t._tbl.tblPr
+        t._tbl.remove(tblpr)
+        new_pr = copy.deepcopy(model_tbl._tbl.tblPr)
+        for x in new_pr.findall(qn("w:tblStyle")):
+            new_pr.remove(x)
+        for tag in ("w:tblW", "w:tblLayout", "w:tblInd"):
+            for x in new_pr.findall(qn(tag)):
+                new_pr.remove(x)
+        t._tbl.insert(0, new_pr)
+        mrpr = None
+        for c in model_tbl._tbl.iter(qn("w:r")):
+            if c.findall(qn("w:t")):
+                mrpr = c.find(qn("w:rPr"))
+                if mrpr is not None:
+                    mrpr = copy.deepcopy(mrpr)
+                    for x in mrpr.findall(qn("w:color")):
+                        mrpr.remove(x)
+                break
+        for i, row in enumerate(rows):
+            for j, val in enumerate(row):
+                cell = t.cell(i, j)
+                p = cell.paragraphs[0]
+                r = p.add_run(str(val))
+                if mrpr is not None:
+                    old = r._r.find(qn("w:rPr"))
+                    if old is not None:
+                        r._r.remove(old)
+                    r._r.insert(0, copy.deepcopy(mrpr))
+                _set_bold(r._r, i == 0 or (row is rows[-1] and str(row[0]).startswith(("Total", "Overall"))))
+                if size:
+                    r.font.size = Pt(size)
+                p.paragraph_format.first_line_indent = 0
+                p.paragraph_format.space_after = Pt(0)
+                if widths:
+                    cell.width = Inches(widths[j])
+        # header row repeats on a new page
+        trpr = t.rows[0]._tr.get_or_add_trPr()
+        trpr.append(OxmlElement("w:tblHeader"))
+        anchor_el.addnext(t._tbl)
+        self.log.append((self.section, "Added", "", f"Table ({len(rows) - 1} rows): " + " | ".join(rows[0]), why or ""))
+        return t._tbl
+
+    # ---- removing and moving ----
+    def delete_after(self, para, why):
+        """Delete every body element after para (paragraphs and tables), keeping the section properties."""
+        removed = []
+        el = para._p.getnext()
+        while el is not None:
+            nxt = el.getnext()
+            if el.tag != qn("w:sectPr"):
+                txt = "".join(t.text or "" for t in el.iter(qn("w:t"))).strip()
+                if txt:
+                    removed.append(txt)
+                el.getparent().remove(el)
+            el = nxt
+        self.log.append((self.section, "Removed", " / ".join(removed), "", why))
+
+    def move_before(self, start_prefix, end_prefix, before_prefix, why):
+        ps = self.paras()
+        a = self.find(start_prefix)._p
+        b = self.find(end_prefix)._p
+        target = self.find(before_prefix)._p
+        block, el = [], a
+        while el is not None and el is not b:
+            block.append(el)
+            el = el.getnext()
+        assert el is b, "block end not found"
+        for x in block:
+            target.addprevious(x)
+        self.log.append((self.section, "Moved", start_prefix, "now placed before “" + before_prefix + "”", why))
+
+    # ---- finish ----
+    def save(self, out):
+        self.d.save(out)
+        tmp, names, broken = out + ".tmp", 0, 0
+        with zipfile.ZipFile(out) as a, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as b:
+            for item in a.infolist():
+                data = a.read(item.filename)
+                if item.filename.endswith((".xml", ".rels")):
+                    s = data.decode("utf-8")
+                    s, k1 = BROKEN.subn(_fix_word, s)
+                    s, k2 = PAT.subn(_sub, s)
+                    broken += k1
+                    names += k2
+                    data = s.encode("utf-8")
+                b.writestr(item, data)
+        os.replace(tmp, out)
+        if broken:
+            self.log.append(("Whole chapter", "Revised", "Resondition", "auscultation",
+                             f"A find-and-replace of Ausculta -> Resondi had turned “auscultation” into “Resondition”; repaired in {broken} places."))
+        if names:
+            self.log.append(("Whole chapter", "Revised", "Ausculta", "Resondi",
+                             f"Product name changed in {names} places (whole word only, so “auscultation” was left alone)."))
+        return broken, names
