@@ -236,25 +236,13 @@ build/stats/build_jamovi_guide.py
 build/style/house_style.py
 build/style/review_fixes.py
 build/style/two_column.py
-chapters/Resondi-Chapter-1-Revised.docx
-chapters/Resondi-Chapter-1-Revised.pdf
-chapters/Resondi-Chapter-2-Revised.docx
-chapters/Resondi-Chapter-2-Revised.pdf
-chapters/Resondi-Chapter-3-Revised.docx
-chapters/Resondi-Chapter-3-Revised.pdf
-chapters/Resondi-Chapters-1-3-Revision-Log.docx
-chapters/Resondi-Chapters-1-3-Revision-Log.pdf
 chapters/drive-revised-2026-12-04/RESONDI - C1.docx
 chapters/drive-revised-2026-12-04/RESONDI - C2.docx
 chapters/drive-revised-2026-12-04/RESONDI - C3.docx
 chapters/drive-revised-2026-12-04/RESONDI - C4.docx
 chapters/drive-revised-2026-12-04/RESONDI - C5.docx
 chapters/drive-revised-2026-12-04/Resondi-Chapters-1-5-Changes-2026-12-04.docx
-chapters/original/AUSCULTA Chapt-1.docx
-chapters/original/AUSCULTA Chapt-2.docx
-chapters/original/AUSCULTA Chapt-3.docx
-chapters/review-2026-12-04/Chapters-1-5-Review-2026-12-04.docx
-chapters/review-2026-12-04/Chapters-1-5-Review-2026-12-04.md
+chapters/original/ (empty)
 data/83-page-paper-extracted-text.txt
 data/dataset920.csv
 deck_fix/fix_deck.py
@@ -263,8 +251,6 @@ deck_fix/Resondi-Pitch-Deck-PSC-XI.pptx
 deliverables/Resondi-Acceptance-Survey-jamovi-Guide.docx
 deliverables/Resondi-Concept-Note-FINAL.docx
 deliverables/Resondi-Financial-Revision-Pack.docx
-deliverables/Resondi-IMRaD-FillIn.docx
-deliverables/Resondi-IMRaD-Outstanding.docx
 deliverables/Resondi-jamovi-Statistics-Guide.docx
 deliverables/Resondi-Judge-QA.docx
 deliverables/Resondi-Model-Statistics-Summary.docx
@@ -461,12 +447,7 @@ history/final-2026-11-02/source-material__RESONDI_Product_Specifications.docx
 imrad/README.md
 imrad/Resondi-IMRaD-Heart-and-Lung-2026-11-13.docx
 imrad/Resondi-IMRaD-Heart-and-Lung-2026-11-13.pdf
-imrad/Resondi-IMRaD-Heart-and-Lung-Open-Items-2026-11-13.docx
-imrad/Resondi-IMRaD-Heart-and-Lung-Open-Items-2026-11-13.pdf
-imrad/old-lung-only/Resondi-IMRaD-Lung-Only-2026-11-13.docx
-imrad/old-lung-only/Resondi-IMRaD-Lung-Only-2026-11-13.pdf
-imrad/old-lung-only/Resondi-IMRaD-Lung-Only-Open-Items-2026-11-13.docx
-imrad/old-lung-only/Resondi-IMRaD-Lung-Only-Open-Items-2026-11-13.pdf
+imrad/old-lung-only/ (empty)
 model-rebuild/README.md
 model-rebuild/requirements.txt
 model-rebuild/app/fusionFeatures.js

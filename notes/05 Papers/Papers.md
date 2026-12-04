@@ -13,7 +13,7 @@ submission (about 208 pages). **The compiled PDF holds phone numbers and e-mails
 - To-do list: `papers-support/` (see [[To-do]]).
 
 ## Class manuscript, Chapters 1-5 (team's Google Drive)
-Reviewed 4 Dec 2026: [[Chapters-1-5-Review-2026-12-04]] (`chapters/review-2026-12-04/`, Word copy beside it).
+Reviewed and revised 4 Dec 2026. Current files: `chapters/drive-revised-2026-12-04/` (Chapters 1–5 and the change log). The review notes, the 6 Nov revision and the old downloads were removed as outdated (user, 4 Dec; in git history).
 - Chapter 4 is a body-shaming study's results and Chapter 5 is the blank template: both must be rewritten.
 - Chapter 2's Theoretical Framework is a cybersecurity paper's; Chapter 3's Trustworthiness and Data Analysis come from
   other papers (body shaming, *Ardisia squamulosa*).
