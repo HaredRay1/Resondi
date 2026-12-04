@@ -389,8 +389,8 @@ for n, (obj, sub) in enumerate([
     p2.paragraph_format.left_indent = Inches(0.6)
 
 H2("Research Questions")
-para("The study sought to answer the following questions. Question 6 tests the first hypothesis of the research "
-     "plan.", first=0, after=6)
+para("The study sought to answer the following questions. Question 6 is tested by the study's hypothesis.",
+     first=0, after=6)
 # 4 Dec 2026 (user): the plan's questions on reference versus device recordings, conventional stethoscope versus
 # Resondi, and instructional support could not be answered with the data kept, and were removed from this paper.
 _RQ_DROPPED = (7, 8, 10)
@@ -399,10 +399,7 @@ for n, (q, subs) in enumerate([x for i, x in enumerate([('What is the quality of
                 if subs else "")
     p = para(f"{n}. {text}", first=0, after=4, spacing=1.6)
     p.paragraph_format.left_indent = Inches(0.35)
-para("The research plan also asked whether classification differs between reference-dataset recordings and "
-     "Resondi device recordings, whether recording quality differs between a conventional stethoscope and Resondi, "
-     "and which instructional support end users prefer. The data gathered could not answer these questions, so they "
-     "are not reported here and are left to the next phase.", first=0, after=6)
+para("Three further questions were set when the study was planned: whether classification differs between reference-dataset recordings and Resondi device recordings, whether recording quality differs between a conventional stethoscope and Resondi, and which instructional support end users prefer. The data gathered could not answer them, so they were removed, with their two hypotheses, and are left to the next phase.", first=0, after=6)
 
 H2("Scope and Delimitation")
 para("This study covers lung and heart sounds, at different stages. Lung sounds are "
@@ -1012,8 +1009,8 @@ para("The results are reported by research question, in the order the questions 
      "set. Research Questions 1, 5 and 7 are answered from the field evaluation, which"
      " used the original classifier; Research Questions 2 to 4 from the device, the "
      "platform and the rebuilt analysis system, including the tests of the rebuilt "
-     "lung-sound and heart-sound models; Research Question 6 by the test of the first "
-     "hypothesis; and Research Question 8 from the application. The section ends with the result for each of the study's nine "
+     "lung-sound and heart-sound models; Research Question 6 by the hypothesis test; "
+     "and Research Question 8 from the application. The section ends with the result for each of the study's nine "
      "objectives.", first=0)
 
 H2("Research Question 1: Quality of the Recordings")

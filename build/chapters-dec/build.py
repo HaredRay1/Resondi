@@ -142,7 +142,7 @@ def log_doc(chapters, path):
               "Research questions: Chapter 1 now has eight questions, the research plan's eleven less the three the data "
               "could not answer (reference vs device recordings, conventional stethoscope vs Resondi, instructional support), "
               "removed at the user's request on 4 Dec together with Hypotheses 2 and 3; one sentence after the list says so. "
-              "The approved research plan still lists all eleven.",
+              "The research plan was revised the same way the same day.",
               "Tense: Chapters 1 and 3 are now in the past tense, because the study is finished. Chapter 2 now uses the past tense wherever it describes "
               "the study (4 Dec).",
               "Chapter 2's themes were renumbered 1–6 and the heart theme moved before the Synthesis. The repetition of Shehab et al. "

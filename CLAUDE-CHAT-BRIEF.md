@@ -112,8 +112,8 @@ script and rebuilds.
 
 **4 Dec 2026 (user): the IMRaD now has 8 research questions and one hypothesis.** The plan's questions on
 reference vs device recordings (Hypothesis 2), conventional stethoscope vs Resondi (Hypothesis 3) and instructional
-support could not be answered and were removed; one sentence in the IMRaD says so. The research plan still lists
-all 11 and 3 hypotheses. The unlabelled device-recording run is now under Research Question 4 (Figure 21).
+support could not be answered and were removed; one sentence in the IMRaD says so. The research plan was reduced
+the same way the same day (8 questions, one hypothesis). The unlabelled device-recording run is now under Research Question 4 (Figure 21).
 
 1. **Recording quality.**
    - Signal: about 45 dB with Resondi against 32 dB with a conventional stethoscope, a 13 dB margin (about 4.5 times

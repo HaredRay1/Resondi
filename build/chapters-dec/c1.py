@@ -81,10 +81,7 @@ def apply(c):
         last = c.rep(pre, f"{i + 1}. {RQS[i]}", why)
     for i in range(5, len(RQS)):
         last = c.add_after(last, f"{i + 1}. {RQS[i]}", why)
-    c.add_after(last, "The research plan also asked whether classification differs between reference-dataset recordings and "
-                "Resondi device recordings, whether recording quality differs between a conventional stethoscope and Resondi, "
-                "and which instructional support end users prefer. The data gathered could not answer these questions, so they "
-                "are not part of this study's results and are left to the next phase.",
+    c.add_after(last, "Three further questions were set when the study was planned: whether classification differs between reference-dataset recordings and Resondi device recordings, whether recording quality differs between a conventional stethoscope and Resondi, and which instructional support end users prefer. The data gathered could not answer them, so they were removed, with their two hypotheses, and are left to the next phase.",
                 "States what was removed, as the IMRaD does.")
 
     c.sec("Null Hypotheses")

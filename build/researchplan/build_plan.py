@@ -1750,6 +1750,9 @@ for _p in D.paragraphs:
         if _nx is not None and _nx.find(".//" + qn("w:drawing")) is not None:
             _p.paragraph_format.keep_with_next = True
 print("  captions and notes single-spaced:", _c)
+# 4 Dec 2026 (user): remove the research questions the study could not answer (old 7, 8, 10; Hypotheses 2 and 3).
+import drop_unanswered  # noqa: E402
+print("  unanswered questions:", drop_unanswered.apply(D))
 D.save(OUT)
 print("wrote", OUT)
 

@@ -207,6 +207,7 @@ build/qa/part5.py
 build/qa/part_model.py
 build/qa_tech/gen.py
 build/researchplan/build_plan.py
+build/researchplan/drop_unanswered.py
 build/researchplan/figures.py
 build/runbook/runbook.html
 build/script3min/gen.py
