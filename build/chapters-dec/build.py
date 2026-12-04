@@ -2,7 +2,7 @@
 
 Input:  Resondi-private/chapters-drive-2026-12-04/C1..C5.docx (the Drive files as downloaded on 4 Dec; kept outside the
         shared folder because the original Chapter 4 holds other students' personal data)
-Output: Final Chapters and IMRaD/RESONDI - C1..C5.docx; chapters/Resondi-Chapters-1-5-Changes-2026-12-04.docx
+Output: Final Papers/RESONDI - C1..C5.docx; chapters/Resondi-Chapters-1-5-Changes-2026-12-04.docx
 
     python build/chapters-dec/build.py
 """
@@ -28,8 +28,8 @@ import c1, c2, c3, c4, c5  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 SRC = os.path.normpath(os.path.join(ROOT, "..", "Resondi-private", "chapters-drive-2026-12-04"))
-# 4 Dec 2026 (user): the final chapters live with the final IMRaD in one folder; the change log stays in chapters/.
-OUT = os.path.join(ROOT, "Final Chapters and IMRaD")
+# 4 Dec 2026 (user): the final chapters live with the final IMRaD and research plan in one folder, Final Papers/; the change log stays in chapters/.
+OUT = os.path.join(ROOT, "Final Papers")
 LOGDIR = os.path.join(ROOT, "chapters")
 PARADIGM = os.path.join(ROOT, "figures", "Resondi-Research-Paradigm-2026-12.png")
 

@@ -370,18 +370,20 @@ final/paper-replacement-figures/Figure-4.6-Classification-Agreement.png
 final/paper-replacement-figures/Figure-4.7-Signal-Strength.png
 final/paper-replacement-figures/Figure-4.8-Ambient-Noise.png
 final/paper-replacement-figures/Resondi-Device-3D.png
-Final Chapters and IMRaD/RESONDI - C1.docx
-Final Chapters and IMRaD/RESONDI - C1.pdf
-Final Chapters and IMRaD/RESONDI - C2.docx
-Final Chapters and IMRaD/RESONDI - C2.pdf
-Final Chapters and IMRaD/RESONDI - C3.docx
-Final Chapters and IMRaD/RESONDI - C3.pdf
-Final Chapters and IMRaD/RESONDI - C4.docx
-Final Chapters and IMRaD/RESONDI - C4.pdf
-Final Chapters and IMRaD/RESONDI - C5.docx
-Final Chapters and IMRaD/RESONDI - C5.pdf
-Final Chapters and IMRaD/Resondi-IMRaD-Heart-and-Lung-FINAL.docx
-Final Chapters and IMRaD/Resondi-IMRaD-Heart-and-Lung-FINAL.pdf
+Final Papers/RESONDI - C1.docx
+Final Papers/RESONDI - C1.pdf
+Final Papers/RESONDI - C2.docx
+Final Papers/RESONDI - C2.pdf
+Final Papers/RESONDI - C3.docx
+Final Papers/RESONDI - C3.pdf
+Final Papers/RESONDI - C4.docx
+Final Papers/RESONDI - C4.pdf
+Final Papers/RESONDI - C5.docx
+Final Papers/RESONDI - C5.pdf
+Final Papers/Resondi-IMRaD-Heart-and-Lung-FINAL.docx
+Final Papers/Resondi-IMRaD-Heart-and-Lung-FINAL.pdf
+Final Papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.docx
+Final Papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.pdf
 heart-validation/Answer-Sheet.csv
 heart-validation/Answer-Sheet.xlsx
 heart-validation/Instructions.docx

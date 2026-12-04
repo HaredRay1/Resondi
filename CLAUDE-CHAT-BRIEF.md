@@ -298,7 +298,7 @@ patients, while the IMRaD analyses n = 27.
   - `imrad/` and `research-plan/`: working copies, fill-ins and the revision log.
   - `model-rebuild/results/`: every model result.
   - `app-changes/`: every app change.
-  - `Final Chapters and IMRaD/`: the final Chapters 1–5 (Word + PDF) and a copy of the final IMRaD, for the team's
+  - `Final Papers/`: the final Chapters 1–5, the final IMRaD and the final research plan (Word + PDF), for the team's
     **research subject** (not the DICT competition; user, 4 Dec). The chapters, revised in the team's format (4 Dec):
     8 research questions, past tense, Chapter 4 results and Chapter 5 written from the IMRaD, reference list of 20
     sources checked online. Builder `build/chapters-dec/build.py`; change log in `chapters/`. The team's Google

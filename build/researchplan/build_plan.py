@@ -1506,6 +1506,7 @@ BIB = [
     "Philippine Statistics Authority. (2026). Registered deaths in the Philippines, 2024 [Statistical release]. https://psa.gov.ph/statistics/vital-statistics",
     "Pramono, R. X. A., Bowyer, S., & Rodriguez-Villegas, E. (2017). Automatic adventitious respiratory sound analysis: A systematic review. PLOS ONE, 12(5), e0177926. https://doi.org/10.1371/journal.pone.0177926",
     "Rocha, B. M., Filos, D., Mendes, L., Vogiatzis, I., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Paiva, R. P., Chouvarda, I., Carvalho, P., & Maglaveras, N. (2018). A respiratory sound database for the development of automated classification. In Precision Medicine Powered by pHealth and Connected Health (pp. 51–55). Springer. https://doi.org/10.1007/978-981-10-7419-6_6",
+    "Reyna, M. A., Kiarashi, Y., Elola, A., Oliveira, J., Renna, F., Gu, A., Perez Alday, E. A., Sadr, N., Sharma, A., Kpodonu, J., Mattos, S., Coimbra, M. T., Sameni, R., Bahrami Rad, A., & Clifford, G. D. (2023). Heart murmur detection from phonocardiogram recordings: The George B. Moody PhysioNet Challenge 2022. PLOS Digital Health, 2(9), e0000324. https://doi.org/10.1371/journal.pdig.0000324",
     "Rocha, B. M., Filos, D., Mendes, L., Serbes, G., Ulukaya, S., Kahya, Y. P., Jakovljevic, N., Turukalo, T. L., Vogiatzis, I. M., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Maglaveras, N., Paiva, R. P., Chouvarda, I., & de Carvalho, P. (2019). An open access database for the evaluation of respiratory sound classification algorithms. Physiological Measurement, 40(3), 035001. https://doi.org/10.1088/1361-6579/ab03ea",
     "Subido-Cariño, M. T., Donadel, M., Asi, L. D., Ariola-Ramos, M. S., Arguelles, V. L., Co, S. N., Mahon, G., Fernandez, S. P. C., Punzalan, K. A., Sornillo, J. B., Smith, R., Westercamp, M., & Hechanova-Cruz, R. A. (2025). SARS-CoV-2 seroprevalence, illness recall, and work absenteeism among healthcare workers: A facility-based cross-sectional study in the Philippines, 2021. Clinical Infectious Diseases, 81(2), 255. https://doi.org/10.1093/cid/ciaf342",
     "Tanaka, T., Yanagita, Y., Morishita, T., Nagata, F., Granados Santiago, M., López-López, L., & Valenza, M. C. (2025). Effectiveness of physical and therapy interventions for non-ICU hospitalized pneumonia patients: A systematic review of randomized controlled trials. Healthcare, 13(12), 1444. https://doi.org/10.3390/healthcare13121444",
@@ -1683,6 +1684,11 @@ print("  highlights removed:", _hl)
 # Review of 16 Nov 2026 (user: "review it further"): contradictions, file paths and small errors.
 import review_fixes  # noqa: E402
 print("  review fixes:", review_fixes.apply(D, [
+    # 4 Dec 2026: citations checked against the publications. Leng et al. (2015) covers heart sounds only; the
+    # PhysioNet Challenge 2022 is cited by its paper.
+    ("as recordings (Leng et al., 2015)", "as recordings (Huang et al., 2023; Leng et al., 2015)", 1),
+    ("the weighted accuracy metric defined for the George B. Moody PhysioNet Challenge 2022",
+     "the weighted accuracy metric defined for the George B. Moody PhysioNet Challenge 2022 (Reyna et al., 2023)", 1),
     ("so at 14 captures a full lung and heart examination would take about 34 minutes of screening time.",
      "so across the seven lung sites the quality check alone would add about 17 minutes to an examination, "
      "and more with Heart Mode.", 2),
