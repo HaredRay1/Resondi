@@ -37,7 +37,7 @@ IMRAD = os.path.join(PAPERS, "Resondi-IMRaD-Heart-and-Lung-FINAL.pdf")
 IMRAD_DOCX = os.path.join(PAPERS, "Resondi-IMRaD-Heart-and-Lung-FINAL.docx")
 ISEF = os.path.join(SRC, "ISEF-Forms-2027.pdf")
 REVIEW = os.path.join(SRC, "Review-and-Recommendation-Form-RIM-I-signed.pdf")
-AI_DISCLOSURE = os.path.join(ROOT, "papers-support", "Resondi-AI-Usage-Disclosure-2026-11-27.pdf")
+AI_DISCLOSURE = os.path.join(ROOT, "papers-support", "Resondi-AI-Usage-Disclosure-2026-12-05.pdf")
 LOGBOOK = os.path.join(SRC, "Logbook-scan-2026-11-15.pdf")  # the team's scanned logbook (user, 15 Nov)
 PRIOR = os.path.join(SRC, "SmartSteth-FINAL-compile.pdf")  # Form 7 attachment, from build/compile/prior_project.py
 
@@ -232,7 +232,7 @@ def main():
     n_prior = insert(PRIOR)
     if f7 + 1 < isef.page_count:
         out.insert_pdf(isef, from_page=f7 + 1, to_page=isef.page_count - 1)
-    print(f"  ISEF forms: replaced old AI disclosure pages {a + 1}-{b + 1} with the 27 Nov update; "
+    print(f"  ISEF forms: replaced old AI disclosure pages {a + 1}-{b + 1} with the current update; "
           f"SmartSteth ({n_prior} pages) after Form 7 (forms page {f7 + 1})")
     add_section("III. ISEF ABSTRACT", "III. ISEF Abstract")
     size = abstract_page(out, imrad_abstract())

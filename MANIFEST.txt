@@ -857,8 +857,8 @@ notes/Templates/Daily note.md
 notes/Templates/Experiment log.md
 notes/Templates/Meeting.md
 papers-support/README.md
-papers-support/Resondi-AI-Usage-Disclosure-2026-11-27.docx
-papers-support/Resondi-AI-Usage-Disclosure-2026-11-27.pdf
+papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.docx
+papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.pdf
 papers-support/Resondi-Title-Page-and-Contents-FINAL.pdf
 pricing/subscription-tiers-spec.md
 research-plan/README.md
