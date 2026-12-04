@@ -23,4 +23,9 @@ Reviewed 4 Dec 2026: [[Chapters-1-5-Review-2026-12-04]] (`chapters/review-2026-1
   builder `build/chapters-dec/build.py`, change log beside them). The Drive files are view-only for the connected
   account and still need uploading over the originals.
 
+**4 Dec 2026 (user): IMRaD research questions 7, 8 and 10 removed** (they could not be answered: no labelled
+device recordings, the raw dB measurements were not kept, no instructional-support items in the survey). The IMRaD
+now has 8 questions and one hypothesis (noise); the approved research plan still has 11 and 3, so a reader comparing
+them will see the difference. `_RQ_DROPPED` in `build/imrad/build_imrad.py`.
+
 Related: [[Rules for claims]] · [[Lung models]] · [[Heart models]]

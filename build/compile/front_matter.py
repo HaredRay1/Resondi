@@ -88,9 +88,8 @@ def imrad_headings():
     d = fitz.open(IMRAD)
     rq = ["Quality of the Recordings", "Specifications of the Smart Stethoscope",
           "Specifications of the Monitoring Platform", "Specifications and Performance of the Analysis System",
-          "Response Time", "Clean Versus Noise-Contaminated Recordings", "Reference-Dataset Versus Device Recordings",
-          "Conventional Stethoscope Versus Resondi", "End-User Acceptance", "Preferences for Instructional Support",
-          "Longitudinal Monitoring and Rehabilitation Support"]
+          "Response Time", "Clean Versus Noise-Contaminated Recordings", "End-User Acceptance",
+          "Longitudinal Monitoring and Rehabilitation Support"]  # 4 Dec 2026: questions 7, 8 and 10 removed (user)
     # (text to find, level, entry shown); a text ending in ":" is matched as the start of a line (long headings wrap)
     # 18 Nov 2026: the AlagaVax-style headings (I. INTRODUCTION ... V. CONCLUSION); in two columns a long heading
     # may wrap, so every entry is matched as the start of a line.

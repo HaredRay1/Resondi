@@ -389,13 +389,20 @@ for n, (obj, sub) in enumerate([
     p2.paragraph_format.left_indent = Inches(0.6)
 
 H2("Research Questions")
-para("The study, as set out in the research plan, sought to answer the following questions. Questions 6, "
-     "7 and 8 correspond to the plan's three hypotheses.", first=0, after=6)
-for n, (q, subs) in enumerate([('What is the quality of cardiopulmonary sound recordings captured using Resondi in terms of', ['signal quality', 'clarity', 'noise level']), ('What are the specifications of the Resondi Smart Stethoscope in terms of', ['design', 'components', 'cost']), ('What are the specifications of the Resondi Cardiopulmonary Monitoring Platform in terms of', ['user interface', 'system architecture', 'role-based access', 'data management']), ('What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of', ['audio preprocessing method', 'feature representations', 'CNN branch architecture', 'feature-fusion architecture']), ('What is the response time of the Resondi system in terms of', ['smart-stethoscope Wi-Fi connection', 'sound recording', 'recording-quality assessment', 'signal preprocessing', 'classification output']), ('Is there a significant difference in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary sound recordings?', []), ('Is there a significant difference between the classification performance obtained from reference-dataset recordings and that obtained from Resondi device recordings?', []), ('Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?', []), ('What is the level of acceptance of end users toward Resondi in terms of', ['user-friendliness', 'usability', 'durability', 'functionality', 'perceived usefulness for community-based monitoring']), ('What are the preferences of end users regarding instructional support for Resondi in terms of', ['diagram-based auscultation-zone guidance', 'device manual clarity', 'overall ease of learning and self-use', 'app navigation flow']), ('How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?', [])], 1):
+para("The study sought to answer the following questions. Question 6 tests the first hypothesis of the research "
+     "plan.", first=0, after=6)
+# 4 Dec 2026 (user): the plan's questions on reference versus device recordings, conventional stethoscope versus
+# Resondi, and instructional support could not be answered with the data kept, and were removed from this paper.
+_RQ_DROPPED = (7, 8, 10)
+for n, (q, subs) in enumerate([x for i, x in enumerate([('What is the quality of cardiopulmonary sound recordings captured using Resondi in terms of', ['signal quality', 'clarity', 'noise level']), ('What are the specifications of the Resondi Smart Stethoscope in terms of', ['design', 'components', 'cost']), ('What are the specifications of the Resondi Cardiopulmonary Monitoring Platform in terms of', ['user interface', 'system architecture', 'role-based access', 'data management']), ('What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of', ['audio preprocessing method', 'feature representations', 'CNN branch architecture', 'feature-fusion architecture']), ('What is the response time of the Resondi system in terms of', ['smart-stethoscope Wi-Fi connection', 'sound recording', 'recording-quality assessment', 'signal preprocessing', 'classification output']), ('Is there a significant difference in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary sound recordings?', []), ('Is there a significant difference between the classification performance obtained from reference-dataset recordings and that obtained from Resondi device recordings?', []), ('Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?', []), ('What is the level of acceptance of end users toward Resondi in terms of', ['user-friendliness', 'usability', 'durability', 'functionality', 'perceived usefulness for community-based monitoring']), ('What are the preferences of end users regarding instructional support for Resondi in terms of', ['diagram-based auscultation-zone guidance', 'device manual clarity', 'overall ease of learning and self-use', 'app navigation flow']), ('How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?', [])], 1) if i not in _RQ_DROPPED], 1):
     text = q + (": " + "; ".join(subs[:-1]) + (", and " if len(subs) > 2 else " and ") + subs[-1] + "?"
                 if subs else "")
     p = para(f"{n}. {text}", first=0, after=4, spacing=1.6)
     p.paragraph_format.left_indent = Inches(0.35)
+para("The research plan also asked whether classification differs between reference-dataset recordings and "
+     "Resondi device recordings, whether recording quality differs between a conventional stethoscope and Resondi, "
+     "and which instructional support end users prefer. The data gathered could not answer these questions, so they "
+     "are not reported here and are left to the next phase.", first=0, after=6)
 
 H2("Scope and Delimitation")
 para("This study covers lung and heart sounds, at different stages. Lung sounds are "
@@ -1002,11 +1009,11 @@ para("The study was reviewed before any data were collected. The school's "
 H1("IV. Results and Discussion")
 
 para("The results are reported by research question, in the order the questions were "
-     "set. Research Questions 1, 5 and 9 are answered from the field evaluation, which"
+     "set. Research Questions 1, 5 and 7 are answered from the field evaluation, which"
      " used the original classifier; Research Questions 2 to 4 from the device, the "
      "platform and the rebuilt analysis system, including the tests of the rebuilt "
-     "lung-sound and heart-sound models; and Research Questions 6 to 8 by the three "
-     "hypotheses. The section ends with the result for each of the study's nine "
+     "lung-sound and heart-sound models; Research Question 6 by the test of the first "
+     "hypothesis; and Research Question 8 from the application. The section ends with the result for each of the study's nine "
      "objectives.", first=0)
 
 H2("Research Question 1: Quality of the Recordings")
@@ -1336,9 +1343,27 @@ TBL(6, "Accuracy of the Lung Fusion Network and the Heart-Sound Models",
     "pre-specified 80 percent sensitivity. None of these models has been tested on "
     "labelled Resondi device recordings.")
 
+H3("Rebuilt Classifier on Resondi Device Recordings")
+para("The fusion network ran without error on all 45 stored lung recordings, at a "
+     "median of 2.0 seconds per recording including fetching the audio. On the 26 unique "
+     "recordings made with the Resondi device, it chose Healthy for 16, Wheezing with "
+     "Crackles for 6, Wheezing for 3 and Crackles for 1. The score of the chosen class "
+     "ranged from 31 to 66 percent, with a median of 41 percent (Figure 21). On the same "
+     "device files, the Edge Impulse build that the fusion network replaced had given top "
+     "scores of only 27 to 34 percent (median 30 percent), close to the 25 percent of four "
+     "equally likely classes. The fusion network therefore separates the classes more "
+     "clearly on device audio. Whether its choices are correct cannot be read from these "
+     "recordings, because none of them has a reference label.", first=0)
+FIG(16, "Top-Class Score of the Deployed Fusion Network on 26 Resondi Device "
+        "Recordings", "r5_device.png", 6.0,
+    note="Each point is one recording, placed in the row of the class the network chose. "
+         "The shaded band is the range of top-class scores the previous Edge Impulse build "
+         "gave on the same device files. No recording has a reference label, so the chart "
+         "shows how decisive the network is, not how accurate.")
+
 # ═══════════════════════════════════════════════════ DISCUSSION
 H2("Research Question 5: Response Time")
-para("Figure 21 gives the mean time of each stage in the field system: device "
+para("Figure 22 gives the mean time of each stage in the field system: device "
      "connection 4.55 seconds, sound recording 15.00 seconds, recording-quality "
      "assessment 144.68 seconds, signal preprocessing 20.91 seconds and "
      "classification output 3.97 seconds.", first=0)
@@ -1368,38 +1393,7 @@ para("To test Hypothesis 1, Gaussian noise was added to every test window at sig
      "The fusion network now in the application has not yet been tested under added "
      "noise.", first=0)
 
-H2("Research Question 7: Reference-Dataset Versus Device Recordings (Hypothesis 2)")
-para("Hypothesis 2 could not be tested: no Resondi device recordings with independent,"
-     " clinician-assigned labels exist yet, and the 15 field-test recordings are not "
-     "linked to their reference labels in the study records. What can be reported is "
-     "how the networks behave on device recordings without labels.", first=0)
-
-para("The fusion network ran without error on all 45 stored lung recordings, at a "
-     "median of 2.0 seconds per recording including fetching the audio. On the 26 unique "
-     "recordings made with the Resondi device, it chose Healthy for 16, Wheezing with "
-     "Crackles for 6, Wheezing for 3 and Crackles for 1. The score of the chosen class "
-     "ranged from 31 to 66 percent, with a median of 41 percent (Figure 22). On the same "
-     "device files, the Edge Impulse build that the fusion network replaced had given top "
-     "scores of only 27 to 34 percent (median 30 percent), close to the 25 percent of four "
-     "equally likely classes. The fusion network therefore separates the classes more "
-     "clearly on device audio. Whether its choices are correct cannot be read from these "
-     "recordings, because none of them has a reference label.", first=0)
-FIG(16, "Top-Class Score of the Deployed Fusion Network on 26 Resondi Device "
-        "Recordings", "r5_device.png", 6.0,
-    note="Each point is one recording, placed in the row of the class the network chose. "
-         "The shaded band is the range of top-class scores the previous Edge Impulse build "
-         "gave on the same device files. No recording has a reference label, so the chart "
-         "shows how decisive the network is, not how accurate.")
-
-H2("Research Question 8: Recording Quality of a Conventional Stethoscope Versus Resondi (Hypothesis 3)")
-para("Hypothesis 3 was not tested inferentially, because the paired raw measurements "
-     "behind the 45 dB and 32 dB figures were not retained. Descriptively, Resondi "
-     "recorded a signal about 13 dB stronger than the conventional stethoscope, about "
-     "4.5 times the amplitude, and 93 percent of its recordings were rated good or "
-     "acceptable. These are indicative margins rather than a test of difference, so "
-     "the null hypothesis can be neither rejected nor retained on the present data.", first=0)
-
-H2("Research Question 9: End-User Acceptance")
+H2("Research Question 7: End-User Acceptance")
 para("Twenty-seven respondents completed the acceptance questionnaire on the earlier "
      "version of the system, which ran the original classification model: 13 patients, "
      "13 general respondents and one health practitioner. Across the twelve five-point "
@@ -1446,24 +1440,15 @@ para("The study's full report states that the three patients recorded at the pri
      "hospital also took part in the acceptance survey; the records do not show whether "
      "all three are among the 27 responses analysed here.")
 
-para("Mapped to the five aspects named in Research Question 9, effort expectancy is "
+para("Mapped to the five aspects named in Research Question 7, effort expectancy is "
      "the closest measure of user-friendliness and usability (4.09) and performance "
      "expectancy of perceived usefulness for community-based monitoring (4.09). "
      "Functionality was rated only by the two physician validators (4 and 2 of 5), and durability"
-     " was not measured, so the answer to Research Question 9 is partial. These ratings are of the earlier version; acceptance of the current "
+     " was not measured, so the answer to Research Question 7 is partial. These ratings are of the earlier version; acceptance of the current "
      "version, with the rebuilt classifier and the heart-sound models, has not yet been "
      "surveyed.", first=0)
 
-H2("Research Question 10: Preferences for Instructional Support")
-para("Research Question 10 is not yet answered. The questionnaire contained no items "
-     "on diagram-based zone guidance, manual clarity, ease of learning or app "
-     "navigation, and its open-ended items returned no responses. The nearest evidence"
-     " is that access to training and technical support was the least certain item: 12"
-     " of 27 respondents (44 percent) answered maybe, 8 (30 percent) yes and 7 (26 "
-     "percent) no. A short survey on the four named aspects, given after a guided "
-     "examination, is needed to answer it.", first=0)
-
-H2("Research Question 11: Longitudinal Monitoring and Rehabilitation Support")
+H2("Research Question 8: Longitudinal Monitoring and Rehabilitation Support")
 para("The functions behind the last three objectives were built and run in the "
      "application, but none was evaluated with users. For longitudinal comparison, a "
      "recording's page shows the two most recent recordings from the same anatomical "
@@ -1620,7 +1605,7 @@ para("The fusion network has since been put into the Resondi application. Becaus
      "and feature extraction rewritten in JavaScript. The rewritten features gave the same "
      "top class as the Python originals on 600 of 600 validation windows. Run on 26 "
      "recordings already made with the Resondi device, the deployed fusion network gave "
-     "top-class scores of 31 to 66 percent (median 41; Figure 22), against 27 to 34 "
+     "top-class scores of 31 to 66 percent (median 41; Figure 21), against 27 to 34 "
      "percent for the "
      "Edge Impulse build it replaced. That shows it is more decisive on device audio, not "
      "that it is more often right: none of those recordings has a reference label.",
@@ -1976,9 +1961,6 @@ print("  review fixes:", review_fixes.apply(doc, [
      "Each cycle was cut into one-second windows at 16 kHz, overlapping by half in training and not overlapping "
      "in testing,", 1),
     ("and the trachea are classified and reported site by site", "and the trachea are reported site by site", 1),
-    ("and Research Questions 6 to 8 by the three hypotheses.",
-     "Research Questions 6 to 8 by the three hypotheses; and Research Questions 10 and 11 from the survey and "
-     "the application.", 1),
     ("Each row was named as its round's primary model before the test patients were scored,",
      "Each row was named in advance, before the test patients were scored,", 1),
     ("With three to five items per construct and 27 respondents",

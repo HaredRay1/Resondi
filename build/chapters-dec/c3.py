@@ -142,7 +142,7 @@ def apply(c):
           "A five-point Likert-scale questionnaire adapted from UTAUT (Venkatesh et al., 2003) assessed end-user acceptance through "
           "performance expectancy, effort expectancy, social influence, and facilitating conditions, with a further group of items on "
           "whether conformity with recognized medical-device standards would influence use. The questionnaire did not include items on "
-          "durability or on instructional support (zone guidance, manual clarity, ease of learning, and app navigation). The materials "
+          "durability. The materials "
           "also included a computer for software development and data analysis, and standardized data sheets.",
           "The questionnaire as used; " + FACTS)
     c.rep("To establish the validity of the research instruments",
@@ -247,10 +247,8 @@ def apply(c):
                 "timing model, and by sensitivity (the primary measure, with a pre-specified target of 80 percent), specificity, "
                 "AUROC, and Cohen's kappa for the murmur detector.", why)
     c.head_body("Qualitative Observations", "Hypothesis Testing",
-                "Hypothesis 1 was tested by comparing correct and incorrect classifications of the same cycles before and after noise "
-                "was added, using McNemar's exact test with Holm adjustment at the 0.05 level of significance. Hypotheses 2 and 3 were "
-                "planned as tests of difference at the same level; Chapter 4 explains why the data kept did not allow them to be "
-                "carried out.", why)
+                "The hypothesis was tested by comparing correct and incorrect classifications of the same cycles before and after "
+                "noise was added, using McNemar's exact test with Holm adjustment at the 0.05 level of significance.", why)
     c.head_body("Overall Data Management", "End-User Acceptance",
                 "Weighted mean and standard deviation were computed for each UTAUT construct and interpreted against the five-point "
                 "Likert scale, and internal consistency was estimated with Cronbach's alpha. Items with a yes, no, or maybe format "

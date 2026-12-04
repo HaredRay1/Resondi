@@ -230,7 +230,7 @@ def apply(c):
     H("Problem 6. Is there a significant difference in the classification performance of the CNN-fusion model between clean and "
       "noise-contaminated cardiopulmonary sound recordings?")
     t = nt()
-    P("To test Hypothesis 1, Gaussian noise was added to every test window at signal-to-noise ratios of 20, 10, and 5 dB, and the "
+    P("To test the null hypothesis, Gaussian noise was added to every test window at signal-to-noise ratios of 20, 10, and 5 dB, and the "
       "same 1,051 cycles of the 31 ICBHI test patients were classified again by the single-branch MFCC network chosen on 11 November "
       "2026, before the fusion network was adopted. Balanced accuracy fell from 35.0 percent on clean audio to 26.6, 25.4, and 25.3 "
       f"percent, that is, to chance (Table {t}). At each level, McNemar's exact test found far more cycles turned from correct to "
@@ -246,25 +246,8 @@ def apply(c):
         ["5 dB", "25.3%", "209", "72", "< .001"],
     ], size=10)
 
-    # ---------------- Problem 7 ----------------
-    H("Problem 7. Is there a significant difference between the classification performance obtained from reference-dataset "
-      "recordings and that obtained from Resondi device recordings?")
-    P("Hypothesis 2 could not be tested: no Resondi device recordings with independent, clinician-assigned labels exist yet, and "
-      "the 15 field-test recordings are not linked to their reference labels in the study records. Descriptively, when the model "
-      "deployed at the time was run on the 33 stored Resondi device recordings, its highest class score was only 27 to 34 percent "
-      "(median 30 percent), close to the 25 percent of a uniform guess, compared with 41 to 48 percent on reference-style "
-      "recordings. Normalizing the loudness of every device recording changed none of the 33 labels, which points to the "
-      "microphone rather than the recording level. The null hypothesis can be neither rejected nor retained on the present data.")
-
-    # ---------------- Problem 8 ----------------
-    H("Problem 8. Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?")
-    P("Hypothesis 3 was not tested inferentially, because the paired raw measurements behind the 45 dB and 32 dB figures were not "
-      "retained. Descriptively, Resondi recorded a signal about 13 dB stronger than the conventional stethoscope, about 4.5 times "
-      "the amplitude, and 93 percent of its recordings were rated good or acceptable. These are indicative margins rather than a "
-      "test of difference, so the null hypothesis can be neither rejected nor retained on the present data.")
-
     # ---------------- Problem 9 ----------------
-    H("Problem 9. What is the level of acceptance of end users toward Resondi in terms of user-friendliness, usability, "
+    H("Problem 7. What is the level of acceptance of end users toward Resondi in terms of user-friendliness, usability, "
       "durability, functionality, and perceived usefulness for community-based monitoring?")
     t = nt()
     P("Twenty-seven respondents completed the acceptance questionnaire on the earlier version of the system, which ran the original "
@@ -302,16 +285,8 @@ def apply(c):
       "partial. These ratings are of the earlier version; the current version, with the rebuilt classifier and the heart-sound "
       "models, has not yet been surveyed.")
 
-    # ---------------- Problem 10 ----------------
-    H("Problem 10. What are the preferences of end users regarding instructional support for Resondi in terms of diagram-based "
-      "auscultation-zone guidance, device manual clarity, overall ease of learning and self-use, and app navigation flow?")
-    P("This question is not yet answered. The questionnaire contained no items on diagram-based zone guidance, manual clarity, ease "
-      "of learning, or app navigation, and its open-ended items returned no responses. The nearest evidence is that access to "
-      "training and technical support was the least certain item: 12 of 27 respondents (44 percent) answered maybe, 8 (30 percent) "
-      "yes, and 7 (26 percent) no. A short survey on the four named aspects, given after a guided examination, is needed to answer it.")
-
     # ---------------- Problem 11 ----------------
-    H("Problem 11. How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation "
+    H("Problem 8. How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation "
       "through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved "
       "recommendations?")
     P("The functions were built and run in the application, but none was evaluated with users. For longitudinal comparison, a "

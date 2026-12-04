@@ -25,14 +25,10 @@ FINDINGS = [
     "patients. No model has been scored on labelled Resondi device recordings.",
     "Device connection took 4.55 seconds, recording 15.00 seconds, recording-quality assessment 144.68 seconds, preprocessing 20.91 "
     "seconds, and classification 3.97 seconds; the rebuilt fusion network took a median of 2.0 seconds per recording in the application.",
-    "Hypothesis 1 was rejected: added noise at 20, 10, and 5 dB lowered balanced accuracy from 35.0 percent to 26.6, 25.4, and 25.3 "
+    "The null hypothesis was rejected: added noise at 20, 10, and 5 dB lowered balanced accuracy from 35.0 percent to 26.6, 25.4, and 25.3 "
     "percent (McNemar's exact test, Holm-adjusted p < .001 at every level).",
-    "Hypothesis 2 could not be tested, because no device recordings have independent clinician-assigned labels.",
-    "Hypothesis 3 could not be tested inferentially, because the paired raw measurements were not retained.",
     "Twenty-seven respondents rated the earlier version 3.95 overall (Agree): performance expectancy and effort expectancy 4.09, "
     "facilitating conditions 3.84, and social influence 3.63. Durability was not measured.",
-    "Not answered: the questionnaire had no items on instructional support. Access to training and technical support was the least "
-    "certain item (44 percent answered maybe).",
     "Same-site comparison, a four-week trend, practitioner-approved exercise plans, and session records were built and run in the "
     "application, but none was evaluated with users over time.",
 ]
@@ -46,7 +42,8 @@ CONCLUSIONS = [
     "percent chance, a significant gain over the single-branch design, but its accuracy on Resondi recordings has not been measured.",
     "The heart-sound models time S1 and S2 and estimate heart rate closely on public data, but the murmur detector missed its 80 "
     "percent sensitivity target, and neither model has been tested on device recordings.",
-    "Hypothesis 1 was rejected: added noise reduces the classifier to chance. Hypotheses 2 and 3 could not be tested on the data kept.",
+    "The null hypothesis was rejected: added noise reduces the classifier to chance, so recordings must be checked for noise "
+    "before they are classified.",
     "End users rated the earlier version favourably (3.95, Agree); the current version has not been surveyed.",
     "The system does not replace clinical judgement. Every result goes to a practitioner, and on this evidence that arrangement is a "
     "requirement, not a precaution.",
@@ -64,7 +61,7 @@ RECS = [
      "Reduce the 145-second automated quality check so that it can run before every classification. Replace the 3D-printed PLA "
      "enclosure, which softens at temperatures reachable inside a vehicle in tropical conditions, with a material suitable for field "
      "use, and repeat the signal-strength and clarity measurements on the version 2.0 build. Evaluate the planned nine-site protocol "
-     "against the seven-site protocol on the same patients, and survey the current version, including its instructional support."),
+     "against the seven-site protocol on the same patients, and survey the current version."),
     ("Health Institutions, the Department of Health (DOH), and the Department of Science and Technology (DOST).",
      "Use Resondi only under practitioner supervision, as a recording and review aid, and not yet as a screening programme, until "
      "its classifier has been scored on labelled device recordings from Filipino patients. Support the collection of a "

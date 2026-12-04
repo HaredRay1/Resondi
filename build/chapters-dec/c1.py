@@ -10,10 +10,7 @@ RQS = [
     "What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of audio preprocessing method, feature representations, CNN branch architecture, and feature-fusion architecture?",
     "What is the response time of the Resondi system in terms of smart-stethoscope connection, sound recording, recording-quality assessment, signal preprocessing, and classification output?",
     "Is there a significant difference in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary sound recordings?",
-    "Is there a significant difference between the classification performance obtained from reference-dataset recordings and that obtained from Resondi device recordings?",
-    "Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?",
     "What is the level of acceptance of end users toward Resondi in terms of user-friendliness, usability, durability, functionality, and perceived usefulness for community-based monitoring?",
-    "What are the preferences of end users regarding instructional support for Resondi in terms of diagram-based auscultation-zone guidance, device manual clarity, overall ease of learning and self-use, and app navigation flow?",
     "How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?",
 ]
 
@@ -69,18 +66,30 @@ def apply(c):
     c.rep("Specifically, this study seeks", "Specifically, this study sought to answer the following questions:", TENSE)
     olds = ["1. What is the quality of respiratory", "2. What are the technical specifications", "3. What is the performance of the CNN",
             "4. How does the classification performance", "5. How do the recording quality"]
-    why = ("Replaced the five lung-only questions with the eleven research questions of the approved research plan, which the "
-           "IMRaD and Chapter 4 answer one by one. Show this change to your adviser.")
+    why = ("Replaced the five lung-only questions with the research questions of the approved research plan that the data "
+           "could answer, as in the IMRaD (user, 4 Dec: the three that could not be answered were removed).")
     last = None
     for i, pre in enumerate(olds):
         last = c.rep(pre, f"{i + 1}. {RQS[i]}", why)
-    for i in range(5, 11):
+    for i in range(5, len(RQS)):
         last = c.add_after(last, f"{i + 1}. {RQS[i]}", why)
+    c.add_after(last, "The research plan also asked whether classification differs between reference-dataset recordings and "
+                "Resondi device recordings, whether recording quality differs between a conventional stethoscope and Resondi, "
+                "and which instructional support end users prefer. The data gathered could not answer these questions, so they "
+                "are not part of this study's results and are left to the next phase.",
+                "States what was removed, as the IMRaD does.")
 
     c.sec("Null Hypotheses")
+    c.rsub("Null Hypotheses", "Null Hypotheses", "Null Hypothesis", "Only one hypothesis remains.")
     c.rep("The researchers hypothesize at an alpha",
-          "Research Questions 6, 7, and 8 were tested through the following null hypotheses at the 0.05 level of significance:",
-          "Links the hypotheses to the research questions that test them.")
+          "Research Question 6 was tested through the following null hypothesis at the 0.05 level of significance:",
+          "Links the hypothesis to the research question that tests it.")
+    c.rsub("1.H₀", "1.H₀", "H₀", "Only one hypothesis remains.")
+    why_h = "Hypotheses 2 and 3 belonged to the removed questions (user, 4 Dec); the data kept could not test them."
+    c.delete("2.H₀", why_h)
+    c.delete("H₁ (Alternative Hypothesis): There is a significant difference between the classification performance obtained", why_h)
+    c.delete("3.H₀", why_h)
+    c.delete("H₁ (Alternative Hypothesis): There is a significant difference between the recording quality", why_h)
 
     c.sec("Scope and Delimitation")
     c.rep("Problem. This study is entitled",

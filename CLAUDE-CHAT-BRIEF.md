@@ -88,7 +88,7 @@ Keep it current: any Claude Code session that changes the project's state update
 
 | File | What it is |
 |---|---|
-| `Resondi-IMRaD-Heart-and-Lung-FINAL` (.docx, .pdf) | **The IMRaD paper, 39 pages, two columns**, covering lung and heart. Title: *Resondi: An IoT-Based AI-Assisted Auscultation Instrument for Cardiopulmonary Monitoring, Longitudinal Tracking, and Rehabilitation-Support System*. The introduction lists the 11 research questions; the Results answer them in order, one heading each, then give "Results by Objective" for the nine objectives. It has a 250-word abstract. |
+| `Resondi-IMRaD-Heart-and-Lung-FINAL` (.docx, .pdf) | **The IMRaD paper, 39 pages, two columns**, covering lung and heart. Title: *Resondi: An IoT-Based AI-Assisted Auscultation Instrument for Cardiopulmonary Monitoring, Longitudinal Tracking, and Rehabilitation-Support System*. The introduction lists 8 research questions (3 removed on 4 Dec, see section 3); the Results answer them in order, one heading each, then give "Results by Objective" for the nine objectives. It has a 250-word abstract. |
 | `Resondi-Research-Plan-Heart-and-Lung-FINAL` (.docx, .pdf) | **The research plan, 75 pages**, revised from Ahnycca's original. Sections: A Rationale, B Research Questions (numbered 1–11), C Hypotheses, Goals and Expected Outcomes, D Procedures, E Risk and Safety, F Data Analysis, G Results and Discussion, H Bibliography. Its 47 changes from the original are listed in `research-plan/…Revision-Log…`. |
 | `Resondi-Compiled-RSTF-FINAL.pdf` | **The full submission, 208 pages**, with bookmarks. Order: title page, checklist and contents; I. Research Plan; II. ISEF Forms (the signed set, the 25 Nov AI disclosure, and last year's paper *SmartSteth* (2025) after Form 7); III. ISEF Abstract; IV. the IMRaD; V. Project Data Book (the scanned logbook, 13 pages, added 15 Nov; 20 Jul to 28 Aug, the dates both papers now use; the signed Form 1A says 17 Jul to 20 Aug); VI. SRC Evaluation. **It contains phone numbers and e-mail addresses from the ISEF forms. Do not share it.** |
 | `Resondi-AI-Usage-Disclosure-2026-11-27` | What AI did and did not do in the project. Ahnycca still has to read it and correct it. |
@@ -109,6 +109,11 @@ should give the exact new text and say where it goes. Ahnycca then pastes it int
 script and rebuilds.
 
 ## 3. What the IMRaD answers for each research question
+
+**4 Dec 2026 (user): the IMRaD now has 8 research questions and one hypothesis.** The plan's questions on
+reference vs device recordings (Hypothesis 2), conventional stethoscope vs Resondi (Hypothesis 3) and instructional
+support could not be answered and were removed; one sentence in the IMRaD says so. The research plan still lists
+all 11 and 3 hypotheses. The unlabelled device-recording run is now under Research Question 4 (Figure 21).
 
 1. **Recording quality.**
    - Signal: about 45 dB with Resondi against 32 dB with a conventional stethoscope, a 13 dB margin (about 4.5 times
@@ -137,17 +142,11 @@ script and rebuilds.
    - With noise added, balanced accuracy fell from 35.0% to 26.6%, 25.4% and 25.3%, which is chance.
    - McNemar's test with Holm correction: p < .001.
    - This used the MFCC model of 11 November.
-7. **Reference recordings versus device recordings (Hypothesis 2): not testable yet.**
-   - No device recordings with clinician labels exist.
-   - Figure 22 shows how the models score unlabelled device recordings. That is not accuracy.
-8. **Conventional stethoscope versus Resondi (Hypothesis 3): not tested inferentially.** The paired raw
-   measurements were not kept, so only the descriptive 13 dB margin is reported.
-9. **Acceptance.**
+7. **Acceptance.**
    - n = 27 (13 patients, 13 general respondents, 1 practitioner); overall 3.95 of 5, "Agree".
    - **These ratings are of the earlier version, which ran the original model.** The current version has not been
      surveyed.
-10. **Preferences for instructional support: not yet answered.** The survey had no items on it.
-11. **Longitudinal monitoring and rehabilitation support.** These functions are built in the app but were **not
+8. **Longitudinal monitoring and rehabilitation support.** These functions are built in the app but were **not
     evaluated with users**: the same-site comparison, the four-week exercise chart, the breathing-exercise and
     cardiac activity plans (which a practitioner must approve first), and practitioner review. No patient was
     recorded repeatedly over time.

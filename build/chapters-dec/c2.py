@@ -75,7 +75,7 @@ IPO = {
     "For the output part": "For the output part, it contains the outcomes of the processed variables. These are a developed and "
         "documented Resondi smart stethoscope and monitoring platform with guided auscultation at seven lung sites and five cardiac "
         "sites; the determined recording quality and measured response times; the classification performance of the lung and heart "
-        "sound models; the results of the three hypothesis tests; and the assessed level of end-user acceptance.",
+        "sound models; the result of the hypothesis test on noise; and the assessed level of end-user acceptance.",
 }
 
 
@@ -192,10 +192,10 @@ def apply(c):
           "crackle and wheeze annotations of each breathing cycle, and the heart models using the CirCor DigiScope dataset. The "
           "application organizes recordings by date and anatomical location, displays the analysis results, and routes them for "
           "practitioner review. Model performance was assessed using classification metrics, while recording quality, usability, and "
-          "acceptance were evaluated as separate aspects of the prototype. The three hypotheses were tested at the 0.05 level of "
-          "significance. This integrated approach connects the theoretical principles in the literature with the specific functions "
+          "acceptance were evaluated as separate aspects of the prototype. The effect of noise on classification was tested at "
+          "the 0.05 level of significance. This integrated approach connects the theoretical principles in the literature with the specific functions "
           "and evaluation procedures of Resondi.",
-          "It said “Raspberry Pi-based hardware”; the device is built on an ESP32. Also removed “if hypothesis testing is included”: it was.")
+          "It said “Raspberry Pi-based hardware”; the device is built on an ESP32. Also removed “if hypothesis testing is included”.")
     c.sub("Despite progress in respiratory sound classification",
           "Ausculta will investigate the performance of its respiratory sound classification model, assess recording quality and "
           "application usability, and examine whether its recording-management workflow can support organized review over time.",

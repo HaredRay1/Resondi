@@ -46,7 +46,7 @@ COLS = [
     ("Output", ["1. A documented Resondi smart stethoscope and platform with guided auscultation at seven lung and five cardiac sites",
                 "2. Recording quality and response times",
                 "3. Performance of the lung and heart sound models",
-                "4. Results of the three hypothesis tests",
+                "4. Result of the hypothesis test on noise",
                 "5. Level of end-user acceptance"]),
 ]
 
@@ -137,8 +137,10 @@ def log_doc(chapters, path):
     table(rows, [2.4, 1, 1, 1, 1, 1])
     P("Decisions to confirm with your adviser", 12.5, True, color=ROSE, after=3)
     for t in ("Title: every chapter now uses the title of the approved research plan and the IMRaD.",
-              "Research questions: Chapter 1 now has the plan's eleven questions instead of five, so that Chapter 4 answers "
-              "each one. Changing questions after the results are in is a sensitive step.",
+              "Research questions: Chapter 1 now has eight questions, the research plan's eleven less the three the data "
+              "could not answer (reference vs device recordings, conventional stethoscope vs Resondi, instructional support), "
+              "removed at the user's request on 4 Dec together with Hypotheses 2 and 3; one sentence after the list says so. "
+              "The approved research plan still lists all eleven.",
               "Tense: Chapters 1 and 3 are now in the past tense, because the study is finished. Chapter 2's “Connect the "
               "Concepts” and “Conclusion” steps still describe the study in the future tense (“Resondi will…”) in about 25 "
               "paragraphs; they were left as the section writers wrote them.",
