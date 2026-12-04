@@ -109,7 +109,13 @@ def apply(c):
     FIG("Resondi-Device-3D-Labelled.png", 4.7, "The Resondi Smart Stethoscope, Version 2.0, with Components Identified")
     L("Components.", "Both builds record 16 kHz, 16-bit mono WAV files and save each recording with its anatomical site and time. "
       "The application guides recording at seven lung sites, the trachea followed by six lung fields in left-right pairs, and, in "
-      "Heart Mode, at five cardiac sites: the aortic, pulmonic, tricuspid, and mitral areas and Erb's point.")
+      "Heart Mode, at five cardiac sites: the aortic, pulmonic, tricuspid, and mitral areas and Erb's point. "
+      f"Figure {nf()} takes the version 2.0 device apart into the fourteen parts of its bill of materials, from the M3 "
+      "bolts and the 20 × 4 character LCD at the top to the enclosure body and the chest piece at the bottom. Its "
+      "outer parts are rendered from the team's 3D model; the internal parts are drawn from the bill of materials, and "
+      "their positions inside the enclosure are illustrative.")
+    # 4 Dec 2026 (user): the parts breakdown, as in the IMRaD, after the phone exploded view the user saw on TikTok.
+    FIG("Resondi-Exploded-View.png", 6.0, "Exploded View of the Version 2.0 Device and Its Parts")
     t = nt()
     L("Cost.", f"Table {t} and Figure {nf()} present the cost of materials of one version 2.0 unit, a total of ₱2,775.00. The parts "
       "that capture the sound, the stethoscope set and the microphone, take the largest share at 29.2 percent, followed by the "
@@ -203,8 +209,9 @@ def apply(c):
     FIG("r6_heart_rate.png", 3.2, "Estimated Against Reference Heart Rate on 631 CirCor Test Recordings")
     P("The fusion network ran without error on all 45 lung recordings stored in the application. On the 26 unique recordings "
       "made with the Resondi device, it chose Healthy for 16, Wheezing with Crackles for 6, Wheezing for 3, and Crackles for 1, with "
-      f"a median top-class score of 41 percent (Figure {nf()}), where the model it replaced had given only 27 to 34 percent. It "
-      "therefore separates the classes more clearly on device audio, but whether its choices are correct cannot be read from these "
+      f"top-class scores of 31 to 66 percent (median 41 percent; Figure {nf()}), where the model it replaced had given only 27 "
+      "to 34 percent (median 30 percent). It therefore gives more confident top-class scores on device audio, but whether its "
+      "choices are correct cannot be read from these "
       "recordings, because none of them has a reference label.")
     FIG("r5_device.png", 6.0, "Top-Class Score of the Deployed Fusion Network on 26 Resondi Device Recordings")
 

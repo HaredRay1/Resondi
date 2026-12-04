@@ -1,4 +1,4 @@
-Every file in the Resondi folder on 04 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
+Every file in the Resondi folder on 05 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
 
 .gitignore
 CLAUDE-CHAT-BRIEF.md
@@ -849,6 +849,7 @@ notes/Daily/2026-11-30.md
 notes/Daily/2026-12-01.md
 notes/Daily/2026-12-02.md
 notes/Daily/2026-12-04.md
+notes/Daily/2026-12-05.md
 notes/Inbox/.gitkeep
 notes/Inbox/Untitled.md
 notes/Templates/App change.md

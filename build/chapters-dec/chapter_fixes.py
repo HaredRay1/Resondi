@@ -228,10 +228,7 @@ FIXES2 = {
          "The device recorded in all three settings, each of a kind found in primary care."),
         ("(computed from unrounded values) (95 percent CI 1.0 to 10.3)", "(95 percent CI 1.0 to 10.3; computed from unrounded values)"),
         ("Recall was 56 percent for crackles", "In cross-validation, recall was 56 percent for crackles"),
-        ("with a median top-class score of 41 percent (Figure 16), where the model it replaced had given only 27 to 34 "
-         "percent. It therefore separates the classes more clearly on device audio,",
-         "with top-class scores of 31 to 66 percent (median 41 percent; Figure 16), where the model it replaced had given "
-         "only 27 to 34 percent (median 30 percent). It therefore gives more confident top-class scores on device audio,"),
+        # (device top-class scores: now written in c4.py itself, so it follows the figure numbering)
         ("The null hypothesis was therefore rejected: classification performance differs",
          "The null hypothesis was therefore rejected for the single-branch MFCC network: classification performance differs"),
         ("analogue", "analog"),
