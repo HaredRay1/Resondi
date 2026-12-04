@@ -207,9 +207,9 @@ set_text(P[9], P[9].text
          .replace("led all causes at 19.1 percent, and pneumonia ranked fourth at 6.7 percent " + old9,
                   "led all causes at 19.1 percent (134,074 deaths), and pneumonia ranked fourth at 6.7 percent "
                   "(47,260 deaths); together the two accounted for 181,334 deaths, or 25.8 percent of the total "
-                  "(Philippine Statistics Authority [PSA], 2025b)"))
+                  "(Philippine Statistics Authority [PSA], 2026)"))
 log("Rationale ¶1", "…19.1 percent, … 6.7 percent (PSA, 2026)",
-    "Adds the death counts (134,074; 47,260; together 181,334 = 25.8%) and cites PSA 2025b",
+    "Adds the death counts (134,074; 47,260; together 181,334 = 25.8%) and cites PSA 2026 (the final 2024 figures)",
     "The citation year did not match the bibliography (both PSA entries are 2025). Counts make the percentages checkable.")
 
 set_text(P[12],
@@ -1501,8 +1501,9 @@ BIB = [
     "Oliveira, J., Renna, F., Costa, P. D., Nogueira, M., Oliveira, C., Ferreira, C., Jorge, A., Mattos, S., Hatem, T., Tavares, T., Elola, A., Rad, A. B., Sameni, R., Clifford, G. D., & Coimbra, M. T. (2022). The CirCor DigiScope dataset: From murmur detection to murmur classification. IEEE Journal of Biomedical and Health Informatics, 26(6), 2524–2535. https://doi.org/10.1109/JBHI.2021.3137048",
     "Park, J. S., Park, S.-Y., Moon, J. W., Kim, K., & Suh, D. I. (2025). Artificial intelligence models for pediatric lung sound analysis: Systematic review and meta-analysis. Journal of Medical Internet Research, 27, e66491. https://doi.org/10.2196/66491",
     "Philips, A. L., Sodhi, I., Warrier, J., & Sinha, V. (2016). Development of digital stethoscope for telemedicine. https://www.researchgate.net/publication/289489645",
-    "Philippine Statistics Authority. (2025a). 2024 causes of death in the Philippines (provisional as of 31 July 2025). https://psa.gov.ph/content/2024-causes-death-philippines-provisional-31-july-2025",
-    "Philippine Statistics Authority. (2025b, October 28). 2024 causes of death in the Philippines (provisional as of 31 August 2025). https://psa.gov.ph/system/files/vsd/1_Press%20Release%20_2024%20Cause%20of%20Death%20Statistics_as%20of31%20August%202025_ONS-%20signed.update.pdf",
+    # 4 Dec 2026: the counts are PSA's final 2024 figures, released in January 2026; the 2025 releases (2025a, 2025b)
+    # were provisional with lower counts, and are no longer cited.
+    "Philippine Statistics Authority. (2026). Registered deaths in the Philippines, 2024 [Statistical release]. https://psa.gov.ph/statistics/vital-statistics",
     "Pramono, R. X. A., Bowyer, S., & Rodriguez-Villegas, E. (2017). Automatic adventitious respiratory sound analysis: A systematic review. PLOS ONE, 12(5), e0177926. https://doi.org/10.1371/journal.pone.0177926",
     "Rocha, B. M., Filos, D., Mendes, L., Vogiatzis, I., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Paiva, R. P., Chouvarda, I., Carvalho, P., & Maglaveras, N. (2018). A respiratory sound database for the development of automated classification. In Precision Medicine Powered by pHealth and Connected Health (pp. 51–55). Springer. https://doi.org/10.1007/978-981-10-7419-6_6",
     "Rocha, B. M., Filos, D., Mendes, L., Serbes, G., Ulukaya, S., Kahya, Y. P., Jakovljevic, N., Turukalo, T. L., Vogiatzis, I. M., Perantoni, E., Kaimakamis, E., Natsiavas, P., Oliveira, A., Jácome, C., Marques, A., Maglaveras, N., Paiva, R. P., Chouvarda, I., & de Carvalho, P. (2019). An open access database for the evaluation of respiratory sound classification algorithms. Physiological Measurement, 40(3), 035001. https://doi.org/10.1088/1361-6579/ab03ea",
@@ -1773,7 +1774,7 @@ for row in tb.rows:
 L.add_heading("For the team to confirm (highlighted in the plan)", level=2)
 for t in ["Full references for 3M (2025), Park et al. (2025) and the review cited on noise (Shkarupylo et al., 2024, which is really Komaryshyn & Kogut, 2026): all completed on 14 Nov.",
           "Authors of the DeepRespNet (2024) article; the missing initials of 'Chang' in Choi et al. (2026); the SPRSound author list.",
-          "Which PSA release (2025a or 2025b) gives the 701,884 total; the plan now cites 2025b.",
+          "PSA release: the 701,884 total and the counts are the final 2024 figures, released January 2026; the plan cites PSA (2026). Confirm the release date on psa.gov.ph.",
           "Research question 9 lists user-friendliness, usability, durability, functionality and perceived usefulness, but the survey "
           "actually run (n = 27) used UTAUT constructs, including facilitating conditions. Align the question with the instrument used.",
           "The fusion design in Table 4 and Figure 4 follows the training script now running (three branches, concatenation, dense). "

@@ -295,7 +295,7 @@ para("Heart and lung disease are among the leading causes of mortality in the "
      "Philippines. Philippine Statistics Authority figures for 2024 place ischaemic heart "
      "disease first among all causes of death, with 134,074 deaths or 19.1 percent of the "
      "national total, and pneumonia fourth, with approximately 47,260 deaths or 6.7 "
-     "percent. Conditions of this kind are, in principle, detectable at the point of first "
+     "percent (Philippine Statistics Authority [PSA], 2026). Conditions of this kind are, in principle, detectable at the point of first "
      "contact: the adventitious sounds that accompany consolidation, airway narrowing, and "
      "fluid accumulation, and the murmurs that accompany many heart conditions, are "
      "audible through a conventional stethoscope, and auscultation remains the first instrumented "
@@ -1878,7 +1878,10 @@ REFS = [
  "Department of Health. (2020). Philippine health facility development plan 2020\u20132040.",
  "Department of Health. (2025). National Health Facility Registry [Database]. "
  "https://nhfr.doh.gov.ph",
- "Philippine Statistics Authority. (2025). Registered deaths in the Philippines, 2024.",
+ # 4 Dec 2026: the full-year 2024 counts (701,884; 134,074; 47,260) are PSA's final 2024 figures, released in
+ # January 2026 (news reports, 30 Jan to 2 Feb 2026); the 2025 releases were provisional and gave lower counts.
+ "Philippine Statistics Authority. (2026). Registered deaths in the Philippines, 2024 [Statistical release]. "
+ "https://psa.gov.ph/statistics/vital-statistics",
  "Rocha, B. M., Filos, D., Mendes, L., Serbes, G., Ulukaya, S., Kahya, Y. P., Jakovljevic, "
  "N., Turukalo, T. L., Vogiatzis, I. M., Perantoni, E., Kaimakamis, E., Natsiavas, P., "
  "Oliveira, A., Jácome, C., Marques, A., Maglaveras, N., Paiva, R. P., Chouvarda, I., & "

@@ -153,6 +153,10 @@ all 11 and 3 hypotheses. The unlabelled device-recording run is now under Resear
 
 ## 4. Numbers that may be quoted, and numbers that may not
 
+The 2024 death counts (701,884 total; 134,074 heart; 47,260 pneumonia) are cited as **PSA (2026)**, the final
+2024 figures, since 4 Dec 2026.
+
+
 **Lung model** (balanced accuracy; chance is 25%):
 
 | Model | Result | Status |
