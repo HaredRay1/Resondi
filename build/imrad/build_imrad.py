@@ -396,7 +396,7 @@ para("The study sought to answer the following questions. Question 6 tests the s
 # 4 Dec 2026 (user): the plan's questions on reference versus device recordings, conventional stethoscope versus
 # Resondi, and instructional support could not be answered with the data kept, and were removed from this paper.
 _RQ_DROPPED = (7, 8, 10)
-for n, (q, subs) in enumerate([x for i, x in enumerate([('What is the quality of cardiopulmonary sound recordings captured using Resondi in terms of', ['signal quality', 'clarity', 'noise level']), ('What are the specifications of the Resondi Smart Stethoscope in terms of', ['design', 'components', 'cost']), ('What are the specifications of the Resondi Cardiopulmonary Monitoring Platform in terms of', ['user interface', 'system architecture', 'role-based access', 'data management']), ('What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of', ['audio preprocessing method', 'feature representations', 'CNN branch architecture', 'feature-fusion architecture']), ('What is the response time of the Resondi system in terms of', ['smart-stethoscope Wi-Fi connection', 'sound recording', 'recording-quality assessment', 'signal preprocessing', 'classification output']), ('Is there a significant difference in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary sound recordings?', []), ('Is there a significant difference between the classification performance obtained from reference-dataset recordings and that obtained from Resondi device recordings?', []), ('Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?', []), ('What is the level of acceptance of end users toward Resondi in terms of', ['user-friendliness', 'usability', 'durability', 'functionality', 'perceived usefulness for community-based monitoring']), ('What are the preferences of end users regarding instructional support for Resondi in terms of', ['diagram-based auscultation-zone guidance', 'device manual clarity', 'overall ease of learning and self-use', 'app navigation flow']), ('How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?', [])], 1) if i not in _RQ_DROPPED], 1):
+for n, (q, subs) in enumerate([x for i, x in enumerate([('What is the quality of cardiopulmonary sound recordings captured using Resondi in terms of', ['signal quality', 'clarity', 'noise level']), ('What are the specifications of the Resondi Smart Stethoscope in terms of', ['design', 'components', 'cost']), ('What are the specifications of the Resondi Cardiopulmonary Monitoring Platform in terms of', ['user interface', 'system architecture', 'role-based access', 'data management']), ('What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of', ['audio preprocessing method', 'feature representations', 'CNN branch architecture', 'feature-fusion architecture', 'classification performance']), ('What is the response time of the Resondi system in terms of', ['smart-stethoscope connection', 'sound recording', 'recording-quality assessment', 'signal preprocessing', 'classification output']), ('Is there a significant difference in the classification performance of the CNN-fusion model between clean and noise-contaminated cardiopulmonary sound recordings?', []), ('Is there a significant difference between the classification performance obtained from reference-dataset recordings and that obtained from Resondi device recordings?', []), ('Is there a significant difference between the recording quality of a conventional stethoscope and Resondi?', []), ('What is the level of acceptance of end users toward Resondi in terms of', ['user-friendliness', 'usability', 'durability', 'functionality', 'perceived usefulness for community-based monitoring']), ('What are the preferences of end users regarding instructional support for Resondi in terms of', ['diagram-based auscultation-zone guidance', 'device manual clarity', 'overall ease of learning and self-use', 'app navigation flow']), ('How can Resondi support longitudinal cardiopulmonary monitoring and practitioner-supervised rehabilitation through repeated sound recordings, comparison of monitoring records, AI-assisted summaries, and practitioner-approved recommendations?', [])], 1) if i not in _RQ_DROPPED], 1):
     text = q + (": " + "; ".join(subs[:-1]) + (", and " if len(subs) > 2 else " and ") + subs[-1] + "?"
                 if subs else "")
     p = para(f"{n}. {text}", first=0, after=4, spacing=1.6)
@@ -2030,6 +2030,77 @@ print("  final fixes:", final_fixes.apply(doc, [
     ("had been trained on leaked data", "had been tested on leaked data"),
     ("Fifteen versions were tried,", "Fourteen versions were tried,"),
     ("found to have been trained on leaked data", "found to have been tested on leaked data"),
+    # second proofread, 4 Dec 2026
+    ("and to route every result to a practitioner for confirmation.",
+     "and to send results to a practitioner for review."),
+    ("and presents every result to a practitioner.", "and presents results sent for review to a practitioner."),
+    # abstract kept at 250 words after the fixes below lengthened it
+    ("and routes every result to a practitioner for confirmation.", "and sends results to a practitioner for review."),
+    ("Two heart-sound models trained on the public CirCor dataset", "Two heart-sound models trained on public CirCor data"),
+    ("All the models now run in the Resondi application, but none has been tested against labelled recordings from the "
+     "device.", "All the models now run in the application but are untested on labelled device recordings."),
+    ("The null hypothesis was therefore rejected: classification performance differs significantly",
+     "The null hypothesis was therefore rejected for the single-branch MFCC network: classification performance differs "
+     "significantly"),
+    ("The practitioner confirms, modifies, or rejects each AI-assisted classification.",
+     "The practitioner reviews each AI-assisted result and approves, disapproves, or returns its recommendations."),
+    ("Every classification is presented to a practitioner who confirms, modifies, or rejects it, and no result is "
+     "returned to a patient unreviewed.",
+     "Classifications sent for review are presented to a practitioner, who approves, disapproves, or returns their "
+     "recommendations; the patient sees each result labelled as a screening aid, and no exercise can start without a "
+     "practitioner's approval."),
+    ("All classifications are presented to a practitioner for confirmation and none is returned to a patient unreviewed.",
+     "Classifications sent for review are presented to a practitioner, the patient sees each result labelled as a "
+     "screening aid, and no exercise can start without a practitioner's approval."),
+    ("A queue of classified recordings to confirm, modify or reject; the diagnosis remains theirs",
+     "A queue of recordings sent for review, with recommendations to approve, disapprove or return; the diagnosis "
+     "remains theirs"),
+    ("how clearly it separates the classes,", "how confident its top-class scores are,"),
+    ("The fusion network therefore separates the classes more clearly on device audio.",
+     "The fusion network therefore gives more confident top-class scores on device audio."),
+    ("and separates the classes more clearly on device recordings than its predecessor,",
+     "and gives more confident top-class scores on device recordings than its predecessor,"),
+    ("Patterns matching none of the defined rules default to a recommendation for further clinical evaluation.",
+     "Patterns matching none of the defined rules default to a recommendation for further clinical evaluation. This "
+     "layer is part of the system's design and is not run by the current web application, which gives a plain-language "
+     "summary of each recording's sound pattern instead, framed as a possibility rather than a diagnosis."),
+    ("Every version was trained with three random seeds,", "Every version but one was trained with three random seeds (that one with two),"),
+    ("and the fusion network trained with SPRSound raised wheeze recall to 24 percent on those patients and to 38 "
+     "percent in cross-validation.",
+     "and the fusion network trained with SPRSound reached a wheeze recall of 24 percent on those patients, about the "
+     "same as the other rebuilt models, and 38 percent in cross-validation."),
+    ("The device produced a measurably stronger signal than a conventional acoustic stethoscope under matched conditions,",
+     "The device produced a stronger signal than a conventional acoustic stethoscope, by an indicative 13 dB,"),
+    ("Recordings remained usable at the highest ambient noise level tested, 42 dB in a community area, although against "
+     "a 45 dB signal that setting leaves only about 3 dB of margin.",
+     "Recordings were made at ambient noise levels up to 42 dB, in a community area; usability was not rated "
+     "separately for each setting."),
+    ("estimated heart rate within 3.0 beats per minute on 189 test patients",
+     "estimated heart rate with a mean absolute error of 3.0 beats per minute on 189 test patients"),
+    ("the device produced a signal about 13 dB stronger than a conventional stethoscope, 93 percent",
+     "the device produced a signal about 13 dB stronger than a conventional stethoscope (indicative), 93 percent"),
+    ("and it produced a signal about 13 dB stronger than a conventional stethoscope.",
+     "and it produced a signal about 13 dB stronger than a conventional stethoscope, an indicative margin."),
+    (", together with three patients at a private hospital under the supervision of an attending physician who reviewed "
+     "and consented to the procedure.",
+     ". Three patients at a private hospital were also recorded under the supervision of an attending physician, who "
+     "reviewed and consented to the procedure; the records do not show whether they are among the 27 respondents."),
+    ("Three items used a dichotomous response format and are reported as frequencies rather than means.",
+     "Four items had a yes/no or yes/maybe/no response format and are reported as frequencies rather than means."),
+    ("no change of architecture moved balanced accuracy clearly beyond the mid-thirties",
+     "no change of architecture among the pre-specified models moved balanced accuracy clearly beyond the mid-thirties"),
+    ("The gain appeared only when training data were added.",
+     "The gain came with adding a second training corpus to the fusion network."),
+    ("under the supervision of the research adviser, John Lemuel J. Noche,",
+     "under the supervision of the research advisers, John Lemuel J. Noche and Genelyn O. Bautista,"),
+    ("The section ends with the result for each of the study's nine objectives.",
+     "The results close with the outcome for each of the study's nine objectives."),
+    ("is not part of the planned classifier input.", "is not used as an input to the lung classifier."),
+    ("By patient (five-fold cross-validation): the reported figure", "By patient (five-fold cross-validation), single seed"),
+    ("with a mean onset error of 15 and 12 ms,", "with mean onset errors of 15 and 12 ms,"),
+    ("reviewed by three physicians, a pulmonologist, a paediatric pulmonologist and a paediatrician, so that",
+     "reviewed by three physicians (a pulmonologist, a paediatric pulmonologist and a paediatrician) so that"),
+    ("how the corpus results below should be read.", "how results on this corpus should be read."),
     ("models trained on adults alone scored near chance on children",
      "models trained on ICBHI alone scored near chance on the SPRSound children"),
 ]))

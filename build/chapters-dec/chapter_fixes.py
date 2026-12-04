@@ -93,9 +93,11 @@ FIXES = {
          "and built a recording-management workflow for organized review over time, which has not yet been evaluated "
          "with users."),
         ("to confirm or disagree with an AI prediction, modify their interpretation, or request another recording",
-         "to confirm, modify, or reject an AI prediction, or request another recording"),
+         "to review each AI result, record their own interpretation, approve, disapprove, or return its recommended "
+         "exercises, or request another recording"),
         ("a reviewer may confirm, disagree with, or request a repeat of a recording or classification",
-         "a reviewer may confirm, modify, or reject a classification, or request a repeat recording"),
+         "a reviewer examines the recording and its classification, records an interpretation, and approves, "
+         "disapproves, or returns the recommended exercises"),
         ("who confirms or rejects it and approves exercise plans", "who confirms, modifies, or rejects it, and approves exercise plans"),
         ("such as normal, wheeze, crackle, and wheeze with crackle.",
          "such as normal (healthy), wheezing, crackles, and wheezing with crackles."),
@@ -154,8 +156,97 @@ FIXES = {
 }
 
 # American spelling, as in the rest of the chapters (titles of cited works are not touched: none contains these words).
-US = [("analysed", "analyzed"), ("favourably", "favorably"), ("judgement", "judgment"), ("programme", "program"),
+US = [("ischaemic", "ischemic"), ("analysed", "analyzed"), ("favourably", "favorably"), ("judgement", "judgment"), ("programme", "program"),
       ("labelled", "labeled"), ("levelled", "leveled")]
+
+
+# Second proofread of the Final Papers folder (4 Dec 2026), applied after FIXES.
+PHYS_OLD = "Three physicians, a pulmonologist, a pediatric pulmonologist, and a pediatrician, reviewed"
+PHYS_NEW = "Three physicians (a pulmonologist, a pediatric pulmonologist, and a pediatrician) reviewed"
+FIXES2 = {
+    1: [
+        ("Through combining these functions", "By combining these functions"),
+        (PHYS_OLD, PHYS_NEW),
+        ("Every result is presented to a practitioner for confirmation, and exercise plans",
+         "Results are sent to a practitioner for review, and exercise plans"),
+    ],
+    2: [
+        ("This chapter presents the relevant literature and studies, local and foreign, taken from",
+         "This chapter presents the relevant foreign literature and studies, taken from"),
+        ("If practitioner assessments are included, the researchers should use a predefined review procedure and clearly "
+         "distinguish practitioner interpretations from the AI’s predictions.",
+         "Practitioner interpretations were kept separate from the AI’s predictions."),
+        ("These measures would provide a more complete evaluation", "These measures provide a more complete evaluation"),
+        ("whether the models' outputs agree with the reference labels", "whether the models' outputs agreed with the reference labels"),
+        ("Through these procedures, the study can determine the extent to which Resondi meets its technical objectives and "
+         "identify areas", "Through these procedures, the study determined the extent to which Resondi meets its technical "
+         "objectives and identified areas"),
+        ("Ultimately, the study must rely on measurable results", "Ultimately, the study relied on measurable results"),
+        ("the performance of this particular combination must be established through testing rather than assumed from "
+         "previous studies.", "the performance of this particular combination was established through testing rather "
+         "than assumed from previous studies."),
+        ("For these reasons, Resondi should be developed as a research prototype",
+         "For these reasons, Resondi was developed as a research prototype"),
+        ("Resondi's lung model investigated whether combining spectrogram, MFCC, and chroma-based representations supports",
+         "The study investigated whether combining spectrogram, MFCC, and chroma-based representations in Resondi's lung "
+         "model supports"),
+        ("literature review, where the statements of the problem were crafted.",
+         "literature review, from which the statements of the problem were drawn."),
+        ("converted each recording into three representations, mel-frequency cepstral coefficients (MFCCs), a "
+         "spectrogram, and a chromagram, processed",
+         "converted each recording into three representations (mel-frequency cepstral coefficients [MFCCs], a "
+         "spectrogram, and a chromagram), processed"),
+        ("In this study, every result is sent to a practitioner, who confirms, modifies, or rejects it, and approves "
+         "exercise plans", "In this study, results sent for review are examined by a practitioner, who records an "
+         "interpretation and approves, disapproves, or returns the recommended exercise plans"),
+    ],
+    3: [
+        ("Recordings made with the Resondi device were evaluated separately for recording quality and operation, because "
+         "none had an independent clinician-assigned label.",
+         "Recordings made with the Resondi device were evaluated separately for recording quality and operation, because "
+         "none had an independent clinician-assigned label; the reference labels of the fifteen field recordings were "
+         "confirmed by the reviewing physicians, not assigned independently."),
+        (PHYS_OLD + " the reference sound samples", PHYS_NEW + " the reference sound samples"),
+        (PHYS_OLD + " the respiratory reference samples together with the labels presented to them",
+         "For the August field evaluation, three physicians (a pulmonologist, a pediatric pulmonologist, and a "
+         "pediatrician) reviewed the respiratory reference samples used in that evaluation, together with the labels "
+         "presented to them,"),
+        ("Poor or invalid recordings were recommended for repetition rather than classified.",
+         "Poor or invalid recordings were recommended for repetition rather than classified; at a mean of 145 seconds per "
+         "recording, this check is too slow to run routinely in practice."),
+        ("and lets a practitioner confirm, modify, or reject each result.",
+         "and lets a practitioner comment on each result and approve, disapprove, or return its recommended exercises."),
+        ("and how clearly it separates the classes,", "and how confident its top-class scores are,"),
+        ("Twenty-five CirCor recordings were also drawn at random for",
+         "Twenty-five CirCor recordings were also drawn at random, five from each of five murmur groups, for"),
+        ("and facilitating conditions, with a further group of items on whether conformity with recognized medical-device "
+         "standards would influence use.",
+         "and facilitating conditions; items on medical-device standards were reported within facilitating conditions."),
+    ],
+    4: [
+        ("The device recorded in all three, settings of the kind found in primary care.",
+         "The device recorded in all three settings, each of a kind found in primary care."),
+        ("(computed from unrounded values) (95 percent CI 1.0 to 10.3)", "(95 percent CI 1.0 to 10.3; computed from unrounded values)"),
+        ("Recall was 56 percent for crackles", "In cross-validation, recall was 56 percent for crackles"),
+        ("with a median top-class score of 41 percent (Figure 16), where the model it replaced had given only 27 to 34 "
+         "percent. It therefore separates the classes more clearly on device audio,",
+         "with top-class scores of 31 to 66 percent (median 41 percent; Figure 16), where the model it replaced had given "
+         "only 27 to 34 percent (median 30 percent). It therefore gives more confident top-class scores on device audio,"),
+        ("The null hypothesis was therefore rejected: classification performance differs",
+         "The null hypothesis was therefore rejected for the single-branch MFCC network: classification performance differs"),
+        ("analogue", "analog"),
+        ("and presents every result for practitioner review", "and presents results sent for review to a practitioner"),
+    ],
+    5: [
+        ("Resondi acquires and organizes lung recordings at seven standardized sites and heart recordings at five, "
+         "recorded in all three ambient settings tested, and produced",
+         "Resondi acquires and organizes lung recordings at seven standardized sites and heart recordings at five; it "
+         "recorded in all three ambient settings tested and produced"),
+        ("Every result goes to a practitioner, and on this evidence that arrangement is a requirement, not a precaution.",
+         "Its results are meant for practitioner review, and on this evidence that review is a requirement, not a "
+         "precaution."),
+    ],
+}
 
 
 def _apply_pairs(c, pairs):
@@ -185,6 +276,7 @@ def _apply_pairs(c, pairs):
 def apply(c, n):
     c.sec("Proofread fixes")
     _apply_pairs(c, FIXES[n])
+    _apply_pairs(c, FIXES2[n])
     c.global_sub(US, "American spelling, as in the rest of the chapters.")
     if n == 4:   # table cells (ICBHI includes children)
         assert c.global_sub([("126 adults (ICBHI)", "126 patients (ICBHI)"), ("31 adults (ICBHI)", "31 patients (ICBHI)")],

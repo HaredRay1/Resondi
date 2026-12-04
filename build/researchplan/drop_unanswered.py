@@ -136,6 +136,25 @@ def apply(D):
     _set(Paragraph(note, keep_last._parent), NOTE)
     done.append("questions 7, 8, 10 removed; 9 -> 7, 11 -> 8; note added")
 
+    # Question 4 also asks for classification performance (4 Dec, second proofread): its results report it.
+    ps = _paras(D)
+    rq = _find(D, "RESEARCH QUESTIONS")
+    cnn = [p for p in ps[rq:rq + 60] if p.text.strip().endswith("CNN branch architecture; and")]
+    fus = [p for p in ps[rq:rq + 60] if p.text.strip().endswith("Feature-fusion architecture?")]
+    assert len(cnn) == 1 and len(fus) == 1, (len(cnn), len(fus))
+    for t in cnn[0]._p.iter(qn("w:t")):
+        if t.text and "; and" in t.text:
+            t.text = t.text.replace("; and", ";")
+    for t in fus[0]._p.iter(qn("w:t")):
+        if t.text and "architecture?" in t.text:
+            t.text = t.text.replace("architecture?", "architecture; and")
+    new = copy.deepcopy(fus[0]._p)
+    fus[0]._p.addnext(new)
+    for t in new.iter(qn("w:t")):
+        if t.text and "Feature-fusion architecture; and" in t.text:
+            t.text = t.text.replace("Feature-fusion architecture; and", "Classification performance?")
+    done.append("question 4: classification performance added")
+
     # 2. Hypotheses 2 and 3 with their alternatives
     h = _find(D, "Hypotheses")
     g = _find(D, "Goals", start=h)

@@ -1774,8 +1774,9 @@ print("  final fixes:", final_fixes.apply(D, [
      "read three times, once per round, each time with the primary model named in advance, and all three readings are "
      "reported.)"),
     ("All hypothesis tests will be two-tailed and evaluated at α = 0.05.",
-     "All hypothesis tests will be two-tailed and evaluated at α = 0.05, except the pre-specified one-sided paired "
-     "bootstrap comparing the fusion network with the MFCC network."),
+     "All hypothesis tests will be two-tailed and evaluated at α = 0.05, except two pre-specified one-sided tests: the "
+     "exact binomial test of field agreement against chance and the paired bootstrap comparing the fusion network with "
+     "the MFCC network."),
     ("compare reference and device-recording performance;",
      "compare reference and device-recording performance (left to the next phase, because no device recordings had "
      "clinician-assigned labels);"),
@@ -1792,9 +1793,53 @@ print("  final fixes:", final_fixes.apply(D, [
     ("126 ICBHI adults", "126 ICBHI patients"),
     ("31 ICBHI adults", "31 ICBHI patients"),
     ("785 of its 919 recordings (85 percent)", "793 of its 920 recordings (86 percent)"),
+    # second proofread, 4 Dec 2026
+    ("Diagnosis, 6 classes (COPD 85%)", "Diagnosis, 6 classes (COPD 86%)"),
+    ("The null hypothesis of no difference was therefore rejected:",
+     "The null hypothesis of no difference was therefore rejected for the single-branch MFCC network:"),
+    ("In addition to the severity score, Resondi applies a rule-based interpretation layer",
+     "In addition to the severity score, Resondi's design includes a rule-based interpretation layer"),
+    ("This formulation is deliberate.",
+     "This layer is not run by the current web application, which gives a plain-language summary of each recording's "
+     "sound pattern instead. This formulation is deliberate."),
+    ("which averaged 48.2 ± 2.9 percent, the only change that exceeded the MFCC baseline by more than the spread between "
+     "seeds.", "which averaged 48.2 ± 2.9 percent, the largest gain over the MFCC baseline, although smaller than the "
+     "spread between seeds."),
+    ("and was declared the primary model before any test patient was read.",
+     "and was declared the primary model before the test patients were read in that round."),
+    ("McNemar's test (exact when b + c < 25); odds ratio", "McNemar's exact test; odds ratio"),
+    ("and the exact binomial version will be used where b + c is less than 25.",
+     "and the exact binomial version will be used where b + c is less than 25 (in the event, the exact test was used "
+     "throughout)."),
+    ("on the I2S interface", "on the I²S interface"),
+    ("Balanced accuracy and the macro-averaged F1-score will be the primary summary measures.",
+     "Balanced accuracy will be the primary summary measure, with the macro-averaged F1-score reported alongside it."),
+    ("although it was the weakest model on validation (41.2 percent).",
+     "although it was the weakest of the six fusion-study models on validation (41.2 percent)."),
+    ("the one significant gain, about six points, came from adding a second corpus to training,",
+     "the one significant gain, about six points, came with adding a second corpus to the fusion network's training,"),
+    ("Smart-stethoscope Wi-Fi connection;", "Smart-stethoscope connection;"),
+    ("and presents every result to a practitioner.", "and presents results sent for review to a practitioner."),
+    ("will be labelled from these annotations", "will be labeled from these annotations"),
+    ("each patient labelled murmur", "each patient labeled murmur"),
+    ("Attribution licence", "Attribution license"),
+    ("Analysis system: preprocessing, features, branches, fusion", "Analysis system: preprocessing, features, branches, fusion, performance"),
     ("data collection ran from 20 July to 28 August 2026, the start and end of experimentation in the research logbook.",
      "data collection ran from 20 July to 28 August 2026, the start and end of experimentation in the research logbook; "
      "two physicians rated the prototype on the study's validation form afterwards, on 29 and 31 August 2026."),
+]))
+# 4 Dec 2026: the plan is mostly American spelling (the author's original text); British forms added in later
+# revisions are made American so the paper is consistent.
+print("  spelling:", final_fixes.spelling(D, [
+    ("labelled", "labeled"), ("labelling", "labeling"), ("recognised", "recognized"), ("recognise", "recognize"),
+    ("modelling", "modeling"), ("levelled", "leveled"), ("levelling", "leveling"), ("colours", "colors"),
+    ("colour", "color"), ("favour", "favor"), ("favourable", "favorable"), ("favourably", "favorably"),
+    ("normalised", "normalized"), ("normalise", "normalize"), ("cancelled", "canceled"), ("judgements", "judgments"),
+    ("judgement", "judgment"), ("paediatric", "pediatric"), ("organised", "organized"), ("organises", "organizes"),
+    ("standardised", "standardized"), ("analysed", "analyzed"), ("analyse", "analyze"), ("summarised", "summarized"),
+    ("characterised", "characterized"), ("quantised", "quantized"), ("optimised", "optimized"), ("centre", "center"),
+    ("centres", "centers"), ("behaviour", "behavior"), ("programme", "program"), ("ischaemic", "ischemic"),
+    ("analogue", "analog"),
 ]))
 D.save(OUT)
 print("wrote", OUT)

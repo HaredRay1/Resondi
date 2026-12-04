@@ -147,7 +147,8 @@ def apply(c):
 
     # ---------------- Problem 4 ----------------
     H("Problem 4. What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of audio "
-      "preprocessing method, feature representations, CNN branch architecture, and feature-fusion architecture?")
+      "preprocessing method, feature representations, CNN branch architecture, feature-fusion architecture, and "
+      "classification performance?")
     L("Audio Preprocessing and Feature Representations.", "The analysis system resamples audio to 16 kHz mono and cuts it into "
       "1-second windows, each band-limited to 100 to 3,900 Hz and levelled before its features are computed. Its feature "
       "representations are mel-frequency cepstral coefficients (MFCCs), a log-power spectrogram, and a chromagram.")
@@ -208,7 +209,7 @@ def apply(c):
     FIG("r5_device.png", 6.0, "Top-Class Score of the Deployed Fusion Network on 26 Resondi Device Recordings")
 
     # ---------------- Problem 5 ----------------
-    H("Problem 5. What is the response time of the Resondi system in terms of smart-stethoscope Wi-Fi connection, sound recording, "
+    H("Problem 5. What is the response time of the Resondi system in terms of smart-stethoscope connection, sound recording, "
       "recording-quality assessment, signal preprocessing, and classification output?")
     t = nt()
     P(f"Table {t} and Figure {nf()} give the mean time of each stage in the field system. The recording-quality check is the stage "

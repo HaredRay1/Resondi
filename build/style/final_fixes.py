@@ -29,3 +29,22 @@ def apply(doc, fixes):
             raise SystemExit(f"final fix matched nothing: {old[:80]!r}")
         done.append(n)
     return done
+
+
+def spelling(doc, pairs, keep=("SJTU",)):
+    """Whole-word spelling changes in every text node, skipping nodes that contain a proper name in `keep`
+    (e.g. the SJTU Paediatric Respiratory Sound Database). Returns the number of changes."""
+    import re
+    n = 0
+    for t in doc.element.body.iter(qn("w:t")):
+        if not t.text or any(k in t.text for k in keep):
+            continue
+        new = t.text
+        for old, rep in pairs:
+            new, k = re.subn(rf"\b{old}\b", rep, new)
+            n += k
+            cap_old, cap_rep = old[0].upper() + old[1:], rep[0].upper() + rep[1:]
+            new, k = re.subn(rf"\b{cap_old}\b", cap_rep, new)
+            n += k
+        t.text = new
+    return n

@@ -36,6 +36,9 @@ FINDINGS = [
 CONCLUSIONS = [
     "Resondi acquires and organizes lung recordings at seven standardized sites and heart recordings at five, works across the "
     "ambient conditions found in primary care, and produced a signal about 13 dB stronger than a conventional acoustic stethoscope.",
+    "The device can be built for ₱2,775 in materials, and the platform files every recording by site with separate "
+    "patient, practitioner, and administrator roles; the 145-second recording-quality check is the main limit on "
+    "response time, and the longitudinal and rehabilitation functions are built but not yet evaluated with users.",
     "The classification component is not yet demonstrated on the device. The original model's 40 percent agreement on fifteen "
     "recordings establishes neither that it works nor that it does not, and that model was trained on leaked data. Rebuilt with a "
     "patient-wise division, the three-branch fusion network reached 40.0 percent balanced accuracy on unseen patients against 25 "
