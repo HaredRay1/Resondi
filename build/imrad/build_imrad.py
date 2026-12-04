@@ -2028,6 +2028,7 @@ print("  final fixes:", final_fixes.apply(doc, [
     ("ICBHI 2017 was collected from adults in Portugal and Greece,",
      "ICBHI 2017 was collected mostly from adults in Portugal and Greece,"),
     ("had been trained on leaked data", "had been tested on leaked data"),
+    ("Fifteen versions were tried,", "Fourteen versions were tried,"),
     ("found to have been trained on leaked data", "found to have been tested on leaked data"),
     ("models trained on adults alone scored near chance on children",
      "models trained on ICBHI alone scored near chance on the SPRSound children"),

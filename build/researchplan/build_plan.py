@@ -1791,6 +1791,7 @@ print("  final fixes:", final_fixes.apply(D, [
     ("ICBHI test, 31 adults", "ICBHI test, 31 patients"),
     ("126 ICBHI adults", "126 ICBHI patients"),
     ("31 ICBHI adults", "31 ICBHI patients"),
+    ("785 of its 919 recordings (85 percent)", "793 of its 920 recordings (86 percent)"),
     ("data collection ran from 20 July to 28 August 2026, the start and end of experimentation in the research logbook.",
      "data collection ran from 20 July to 28 August 2026, the start and end of experimentation in the research logbook; "
      "two physicians rated the prototype on the study's validation form afterwards, on 29 and 31 August 2026."),
