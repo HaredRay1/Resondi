@@ -20,6 +20,9 @@ answer under the item, and AI can carry it through the papers or the app.
 - **Choices:** (a) name both advisers everywhere; (b) name one.
 - **Recommendation:** (a), if both advised the project. Ask the school whether one person may hold both roles, and
   never edit the signed forms.
+- **DECIDED 5 Dec 2026 (user): both advisers, John Lemuel J. Noche and Genelyn O. Bautista** ("our adviser name is
+  John Lemuel J. Noche", "ms bautista stays"). The IMRaD already named both; Chapter 3 now does too, and the AI
+  disclosure says "two research advisers". Still open: whether Ms. Bautista may also be the IRB nurse (ask the school).
 
 ### 3. The wording of Research Question 7 (acceptance)
 - **Question:** Research Question 7 names five aspects of acceptance. The survey measured four UTAUT constructs, so

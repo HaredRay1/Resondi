@@ -262,7 +262,7 @@ patients, while the IMRaD analyses n = 27.
 
 - **Decisions:**
   - APA or MLA: **decided 5 Dec (user): APA**, which all the papers already use.
-  - Genelyn O. Bautista's two roles: she is listed as an adviser and also signed as the IRB nurse.
+  - Genelyn O. Bautista's two roles: she is listed as an adviser and also signed as the IRB nurse. **Decided 5 Dec (user): both advisers stay** (Noche and Bautista), now named in the IMRaD and Chapter 3; the dual role is still to be checked with the school.
 - **Form fixes:**
   - Form 1A item 10.
   - The Form 2C tick.

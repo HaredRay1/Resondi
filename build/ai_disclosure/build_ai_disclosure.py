@@ -252,7 +252,7 @@ bullets([
     "student's decision (\"keep needs review hidden\").",
     "Which of the reviewer agents' findings to fix in the papers and the business plan: the student approved the "
     "fixes.",
-    "The questions left open for the team: the author line, the advisers, the wording of research question 7, the "
+    "The questions left open for the team: the author line, the wording of research question 7, the "
     "caption style, the wording of the status badge after \"Mark as reviewed\", and whether same-site comparison "
     "belongs in the Essential or the Clinical tier.",
     "Placing the heart-sound models in the application before they were tested on the device: the team's decision; "
@@ -407,7 +407,7 @@ head("Personal information")
 para("No fieldwork audio was sent to an AI service. To test the models, the AI read recordings stored in the "
      "Resondi application without copying any personal details from them. On 14 November it read the team's ISEF "
      "forms, certificates and letters to fill facts in the papers. The only personal details it copied into the papers "
-     "are the names of the research adviser and consultants, which the fair requires on the IMRaD cover page. Phone "
+     "are the names of the two research advisers and the consultants, which the fair requires on the IMRaD cover page. Phone "
      "numbers and e-mail addresses were kept out of every document it wrote; the compiled submission holds them only "
      "because it contains the team's signed forms. On 15 November it read the scanned logbook. On 18 November it saw "
      "patient, practitioner and administrator pages of the application while a team member was signed in; the names, the "

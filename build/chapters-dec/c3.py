@@ -267,8 +267,9 @@ def apply(c):
           "The study was reviewed before any data were collected. The school's Institutional Review Board, a three-member panel of a "
           "registered nurse, an educator, and the school administrator, approved it after full committee review on 16 July 2026 as "
           "minimal risk, with written informed consent required from participants aged 18 or over and no minors enrolled. The school's "
+          # 5 Dec 2026 (user): "our adviser name is John Lemuel J. Noche", "ms bautista stays": both advisers, as in the IMRaD.
           "Scientific Review Committee approved the research plan on 17 July 2026. The study was conducted under the supervision of "
-          "the research adviser. Participation was voluntary, written consent forms and data recording sheets were used, and the "
+          "the research advisers, John Lemuel J. Noche and Genelyn O. Bautista. Participation was voluntary, written consent forms and data recording sheets were used, and the "
           "purpose and stated limitations of the system were explained before any recording was made or any survey administered. "
           "Resondi was presented as a research prototype and decision-support platform rather than an independent diagnostic device, "
           "and AI-generated results remained subject to professional interpretation. This was review at school level under the science "

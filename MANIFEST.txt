@@ -904,6 +904,7 @@ papers-support/README.md
 papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.docx
 papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.pdf
 papers-support/Resondi-Title-Page-and-Contents-FINAL.pdf
+papers-support/Team-Decisions.md
 pricing/subscription-tiers-spec.md
 research-plan/README.md
 research-plan/Resondi-Research-Plan-Revised-Heart-and-Lung-2026-11-13.docx
