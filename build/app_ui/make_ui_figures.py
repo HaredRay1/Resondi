@@ -13,6 +13,11 @@ The 18 Nov raw screens (pre-redesign look) are still in the raw folder but no lo
 screen was not retaken (no administrator account is signed in on the work browser), so Figure (e) of the old
 practitioner panel was dropped.
 
+Three screens retaken again on the evening of 5 Dec 2026 after the wording fixes were published (checkpoint
+6b13e78b; app-changes/app-fixes-2026-12-05.md): the device transfer page (no AUSCULTA example file name), Trends
+("Score change · Higher score") and the practitioner's patient record ("AI flag" instead of "Severity"). They are
+the "-2026-12-05b" files; the afternoon versions stay in the raw folder, unused.
+
     python build/app_ui/make_ui_figures.py
 """
 import os
@@ -29,13 +34,14 @@ FONT_R = "C:/Windows/Fonts/segoeui.ttf"
 FONT_SERIF = "C:/Windows/Fonts/times.ttf"
 INK = (43, 29, 36)
 D = "-2026-12-05.png"
+DB = "-2026-12-05b.png"     # retaken after the evening wording fixes
 
 # Masks in CSS pixels of the 375 x 812 viewport: (box, replacement text or None, font size in CSS px, bold, colour)
 MASKS = {
     "31-pract-dashboard" + D: [((76, 694, 170, 717), "Patient", 15, False, INK),
                                (("circle", 49, 714, 18.5), "P", 15, False, (175, 30, 100))],
     "29-pat-held" + D: [((25, 243, 350, 274), "Recorded file: (name masked)", 10, False, (120, 100, 110))],
-    "32-pract-patient" + D: [((30, 172, 200, 194), "Patient", 17, False, INK),
+    "32-pract-patient" + DB: [((30, 172, 200, 194), "Patient", 17, False, INK),
                              ((30, 199, 200, 219), None, 0, False, INK)],
 }
 
@@ -45,13 +51,13 @@ PANELS = {
                         ("23-pat-full-exam" + D, "(c) Full examination"),
                         ("24-pat-lung-guide" + D, "(d) Lung Mode guide"),
                         ("25-pat-heart-guide" + D, "(e) Heart Mode guide")],
-    "ui2_records.png": [("26-pat-device-transfer" + D, "(a) Transfer from device"),
+    "ui2_records.png": [("26-pat-device-transfer" + DB, "(a) Transfer from device"),
                         ("27-pat-history" + D, "(b) History"),
                         ("28-pat-reviewed-heart" + D, "(c) Result after review"),
                         ("29-pat-held" + D, "(d) Result held for review"),
-                        ("30-pat-trends" + D, "(e) Trends over time")],
+                        ("30-pat-trends" + DB, "(e) Trends over time")],
     "ui3_practitioner.png": [("31-pract-dashboard" + D, "(a) Practitioner dashboard"),
-                             ("32-pract-patient" + D, "(b) Patient record"),
+                             ("32-pract-patient" + DB, "(b) Patient record"),
                              ("33-pract-heart-review" + D, "(c) Heart recording review"),
                              ("34-pract-exercises" + D, "(d) Exercise approval")],
 }

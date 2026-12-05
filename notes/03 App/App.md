@@ -33,7 +33,8 @@ practitioner review (confirm, change, repeat); English and Filipino; light and d
 | 2 Dec 05:36 PHT | `6b0f3dcecbe47abde5451301` | sound-pattern score drop-down + exercises in order ([[scores-and-exercise-order-2026-12-02]]) (published; restore point for 5 Dec) |
 | 5 Dec | `6b1322e257bbc6268f2e9679` | safety gating: results and plans shown to patients only after practitioner review; no automatic plan for a flagged murmur; Mark as reviewed (saved; never published on its own, contained in the next two) |
 | 5 Dec 14:24 PHT | `6b13adbf9fbff20da433c84c` | safety gating + needs-review hold: a recording whose latest review asks for further review stays hidden from the patient, the practitioner's note shown ([[safety-gating-2026-12-05]]) (published; restore `6b0f3dce`) |
-| 5 Dec 15:21 PHT | `6b13bab4df591e6add680b15` | + heart same-site comparison (heart rate + murmur flag; "Result after review" before review) (published, **current**; restore `6b0f3dce`) |
+| 5 Dec 15:21 PHT | `6b13bab4df591e6add680b15` | + heart same-site comparison (heart rate + murmur flag; "Result after review" before review) (published; restore `6b0f3dce`) |
+| 5 Dec 18:29 PHT | `6b13e78b973ff864fc0a6722` | + wording fixes: "AI flag" label instead of "Severity", Trends "Score change · Higher score", "AI notes on this recording" and screening-language prompt, no AUSCULTA example file name (published, **current**; restore `6b13bab4`; [[app-fixes-2026-12-05]]) |
 
 ## Open
 - [x] Security limits live 28 Nov: 5 admin password tries per 15 min; 40 AI calls per user per hour

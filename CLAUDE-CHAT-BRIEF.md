@@ -78,7 +78,8 @@ Keep it current: any Claude Code session that changes the project's state update
 - **Second paper check:** three agents (IMRaD; plan; Chapters 1-5) found 1/5/9, 1/3/16 and 1/5/11 (critical/important/minor); all 47 verified and fixed (user: "yes, fix the paper findings too"; `build/style/fixes_2026_12_05b.py`). Final Papers: IMRaD 41 pages, plan 76, chapters 10/48/14/19/8.
 - **Business plan:** `Final Papers/Resondi-Business-Plan-2026-12-05` (27 pages), AI-drafted from the 14 template photos the user supplied, every peso figure from `build/finpack/model.py`, checked by two reviewer agents, about 40 fixes. Vision, mission, tagline, Year 1 operating assumptions and the seed's balance-sheet treatment are AI drafts, marked as such; same-site comparison kept in Clinical pending the team; unknowns written "not recorded". `business-plan/README.md`, `business-plan/GUIDE-MAP.md` (team questions).
 - **App screenshots** in IMRaD Figures 13-15 and Chapter 4 Figures 10-12 retaken from the published app (test accounts, masked; administrator panel dropped).
-- **AI usage disclosure** updated to the late afternoon of 5 Dec (9 pages, also in `Final Papers/`); compiled PDF **215 pages**.
+- **AI usage disclosure** updated to the evening of 5 Dec (10 pages, also in `Final Papers/`); compiled PDF **216 pages**.
+- **5 Dec evening, app wording fixes (PUBLISHED 18:29 PHT, checkpoint `6b13e78b973ff864fc0a6722`, the live version; restore `6b13bab4`):** "Severity · Normal" became "No abnormal sound flagged" / "AI flag · Low/Medium/High"; Trends "Change · Improving" became "Score change · Higher score" with a note that the score does not show lung health; "Relevant Observations" became "AI notes on this recording" (not a diagnosis) and the `assessSeverity` prompt now writes screening language; the transfer page no longer quotes AUSCULTA0012.WAV (the device firmware still names its files that way). Three screenshots retaken (`*-2026-12-05b.png`); IMRaD Figures 14-15 and Chapter 4 Figures 11-12 rebuilt. See `app-changes/app-fixes-2026-12-05.md`.
 
 **2 Dec, app (PUBLISHED 05:36 PHT, checkpoint `6b0f3dcecbe47abde5451301`; restore point `6b0e9c2db3b5ab11e28a5725`):**
 - A drop-down shows the model's score for each of the four sound patterns, captioned "Model score (not accuracy)". It is on the patient recording page, the practitioner review card and the exam summary.
@@ -100,7 +101,7 @@ Keep it current: any Claude Code session that changes the project's state update
 |---|---|
 | `Resondi-IMRaD-Heart-and-Lung-FINAL` (.docx, .pdf) | **The IMRaD paper, 39 pages, two columns**, covering lung and heart. Title: *Resondi: An IoT-Based AI-Assisted Auscultation Instrument for Cardiopulmonary Monitoring, Longitudinal Tracking, and Rehabilitation-Support System*. The introduction lists 8 research questions (3 removed on 4 Dec, see section 3); the Results answer them in order, one heading each, then give "Results by Objective" for the nine objectives. It has a 250-word abstract. |
 | `Resondi-Research-Plan-Heart-and-Lung-FINAL` (.docx, .pdf) | **The research plan, 75 pages**, revised from Ahnycca's original. Sections: A Rationale, B Research Questions (numbered 1–11), C Hypotheses, Goals and Expected Outcomes, D Procedures, E Risk and Safety, F Data Analysis, G Results and Discussion, H Bibliography. Its 47 changes from the original are listed in `research-plan/…Revision-Log…`. |
-| `Resondi-Compiled-RSTF-FINAL.pdf` | **The full submission, 215 pages (5 Dec)**, with bookmarks. Order: title page, checklist and contents; I. Research Plan; II. ISEF Forms (the signed set, the 5 Dec AI disclosure, and last year's paper *SmartSteth* (2025) after Form 7); III. ISEF Abstract; IV. the IMRaD; V. Project Data Book (the scanned logbook, 13 pages, added 15 Nov; 20 Jul to 28 Aug, the dates both papers now use; the signed Form 1A says 17 Jul to 20 Aug); VI. SRC Evaluation. **It contains phone numbers and e-mail addresses from the ISEF forms. Do not share it.** |
+| `Resondi-Compiled-RSTF-FINAL.pdf` | **The full submission, 216 pages (5 Dec)**, with bookmarks. Order: title page, checklist and contents; I. Research Plan; II. ISEF Forms (the signed set, the 5 Dec AI disclosure, and last year's paper *SmartSteth* (2025) after Form 7); III. ISEF Abstract; IV. the IMRaD; V. Project Data Book (the scanned logbook, 13 pages, added 15 Nov; 20 Jul to 28 Aug, the dates both papers now use; the signed Form 1A says 17 Jul to 20 Aug); VI. SRC Evaluation. **It contains phone numbers and e-mail addresses from the ISEF forms. Do not share it.** |
 | `Resondi-AI-Usage-Disclosure-2026-12-05` | What AI did and did not do in the project. Ahnycca still has to read it and correct it. |
 
 **Format of both papers** (set 14–15 November at Ahnycca's request):
@@ -197,7 +198,7 @@ the murmur result as 80%.
 
 ## 5. The live app
 
-- **Live version (5 Dec 15:21 PHT):** checkpoint `6b13bab4df591e6add680b15`; restore point `6b0f3dcecbe47abde5451301`.
+- **Live version (5 Dec 18:29 PHT):** checkpoint `6b13e78b973ff864fc0a6722` (wording fixes); restore points `6b13bab4df591e6add680b15` (15:21) and `6b0f3dcecbe47abde5451301` (2 Dec).
 - **Safety gating (5 Dec):** a patient sees an AI result or exercise plan only after a practitioner has reviewed the
   recording; a "further review" decision keeps it hidden (the note is shown); a flagged murmur gets no automatic
   activity plan; practitioners can "Mark as reviewed". `app-changes/safety-gating-2026-12-05.md`.
@@ -208,7 +209,10 @@ the murmur result as 80%.
   and that the Filipino wording reads well (B13).
 - **The next real gain needs data:** clinician-labelled Resondi device recordings of Filipino patients.
 
-## 6. What is still missing (the to-do list in `papers-support/`)
+## 6. What is still missing
+
+**Since 5 Dec evening, the open team decisions are in one file: `papers-support/Team-Decisions.md`.** The old
+to-do list in `papers-support/` was removed on 5 Dec (user), so older references to it in this section are out of date.
 
 **Both papers are submission-ready (15 Nov, late evening).** Ahnycca can no longer answer questions, so no
 `[[TO FILL]]` marker, CONFIRM note or highlight may be added back to either paper; anything unknown is written as

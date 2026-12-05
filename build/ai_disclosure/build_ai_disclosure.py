@@ -65,9 +65,9 @@ def table(rows, widths):
 # ================================================================== PART 1: DISCLOSURE (item 1)
 para("AI Usage Disclosure — Resondi", size=18, bold=True, after=1)
 para("Attachment to the ISEF Student Support Disclosure Form (2A), AI Usage Disclosure, item 1. "
-     "Updated 5 December 2026, late afternoon. It replaces the attachment dated 29 August 2026, which no longer "
+     "Updated 5 December 2026, evening. It replaces the attachment dated 29 August 2026, which no longer "
      "describes the project correctly (section 3), and this document's earlier versions of 14, 25 and 27 November and "
-     "of the morning of 5 December.", size=10, italic=True, color=GREY, after=6)
+     "of the morning and late afternoon of 5 December.", size=10, italic=True, color=GREY, after=6)
 para("Read this before submitting. Like the August attachment, this document was written by the AI assistant it "
      "describes, from the project's own records: the git history, the handoff notes and the build scripts. It cannot "
      "see who did what away from the computer. The research team must check every statement about its own work and "
@@ -85,7 +85,7 @@ table([
     ["Models", "Claude Opus 5 (August); Opus-class Claude models in November and December, including Claude Opus 5.5"],
     ["Periods of use", "28–29 August 2026; 2 November–5 December 2026"],
     ["Where the work is recorded", "The August application repository (144 commits); the Resondi project repository "
-     "(110 commits, 10 November–5 December, followed by the commit that records this update) and the document "
+     "(111 commits, 10 November–5 December, followed by the commit that records this update) and the document "
      "folders; the Resondi web application's version history"],
     ["Separate AI agents", "On 4 and 5 December, Claude Code also ran separate AI agents (sub-agents), each assigned "
      "one task: checking one paper, drafting or checking the business plan, testing or changing the application, or "
@@ -216,6 +216,15 @@ bullets([
     "5 December, afternoon, screenshots: an AI agent retook the application screenshots in IMRaD Figures 13 to 15 and "
     "Chapter 4 Figures 10 to 12 from the published application with the test accounts, masking names, age, sex and "
     "file names; the administrator panel was left out.",
+    "5 December, evening: at the student's request (\"fix 1-3\" and \"also fix the AUSCULTA file name on the transfer "
+    "page\"), AI changed four pieces of wording in the application. The lung result label \"Severity · Normal\" became "
+    "\"No abnormal sound flagged\" or \"AI flag · Low/Medium/High\". The Trends page's \"Change · Improving\" became "
+    "\"Score change · Higher score\", with a line saying the score does not show whether the lungs are better or worse. "
+    "The AI-written paragraph is now headed \"AI notes on this recording\" and marked as not a diagnosis, and its "
+    "instructions limit it to what was flagged in that recording. The transfer page no longer quotes a file name with "
+    "the former project name. The student said \"publish\", and the change went live at 18:29 Philippine time. AI then "
+    "retook three screenshots (the transfer page, the Trends page and the practitioner's patient record) and rebuilt "
+    "IMRaD Figures 14 and 15 and Chapter 4 Figures 11 and 12.",
     "Earlier in November (2–9 November): business-competition documents (concept note, pitch script, question bank), "
     "revisions of Chapters 1 to 3 with a revision log, unsigned re-issue copies of the physicians' certificates under "
     "the new project name, and the blinded set of 25 heart recordings prepared for a cardiologist's review. The names "
@@ -238,7 +247,7 @@ bullets([
 head("5. What AI did not decide")
 bullets([
     "Publishing changes to the live application: each publish was requested by a team member. On 5 December the "
-    "student said \"publish\" before each of the two releases.",
+    "student said \"publish\" before each of the three releases.",
     "The rule that a recording whose latest review asks for further review stays hidden from the patient: the "
     "student's decision (\"keep needs review hidden\").",
     "Which of the reviewer agents' findings to fix in the papers and the business plan: the student approved the "
@@ -267,17 +276,16 @@ bullets([
     "The heart-sound models were tested only on the CirCor recordings of Brazilian children; murmur sensitivity was "
     "66.7 percent, short of the 80 percent target.",
     "Nothing has been clinically validated. Every result in the application is a screening aid for a practitioner.",
-    "Open issues in the application, found by the AI agents on 5 December and not yet fixed: lung results carry the "
-    "label \"Severity · Normal\"; the Trends page's \"Improving\" wording needs revising; on a held "
-    "recording, the top card's wording needs revising and the same-site comparison card still appears; the status badge reads "
-    "\"Approved\" after \"Mark as reviewed\"; the transfer page shows an old example file name with the former "
-    "project name; and the AI-written observations are worded more strongly than a screening aid should be.",
+    "Open issues in the application, found by the AI agents on 5 December and not yet fixed: on a held recording, the "
+    "top card's wording needs revising and the same-site comparison card still appears; the status badge reads "
+    "\"Approved\" after \"Mark as reviewed\"; the device itself still names its files with the former project name; "
+    "and the AI-written notes saved before the evening of 5 December keep their older, stronger wording.",
 ])
 
 # ================================================================== PART 2: PROMPT LOG SUMMARY (item 1b)
 doc.add_page_break()
 para("AI Prompt Log — Summary (updated)", size=18, bold=True, after=1)
-para("Attachment to the ISEF AI Usage Disclosure form, item 1b. Updated 5 December 2026, late afternoon. It covers the work from 2 "
+para("Attachment to the ISEF AI Usage Disclosure form, item 1b. Updated 5 December 2026, evening. It covers the work from 2 "
      "November to 5 December; the August summary still describes the August sessions. The form permits a summary where the full log is "
      "unavailable. The full transcripts exist and can be exported from Claude Code if the fair requires them.",
      size=10, italic=True, color=GREY, after=6)
@@ -328,6 +336,8 @@ bullets([
     "photographed, then check it and \"fix the fixes in the business plan\"; test the app's safety change as the test "
     "patient and the test practitioner, \"keep needs review hidden\", \"publish\"; finish the heart same-site "
     "comparison (\"finish it\") and publish it; retake the app screenshots in the papers; update this disclosure.",
+    "5 December, evening: commit and push everything; \"fix 1-3\" of the screenshot findings and \"also fix the "
+    "AUSCULTA file name on the transfer page\"; \"publish\"; retake the affected screenshots and rebuild the papers.",
 ])
 
 head("The instructions that shaped the work")
