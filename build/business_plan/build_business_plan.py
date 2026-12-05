@@ -769,7 +769,7 @@ def build(toc_pages=None):
          "reviewed by a practitioner; not FDA-registered", "Cleared medical devices; heart AI only",
          "Cleared medical device; murmur AI only", "Proven acoustic instrument; keeps no recording"],
         ["Main strength", "Guided lung and heart sites, offline capture, low price; same-site comparison over visits "
-         "(Clinical tier, after the funded build)",
+         "(from the Essential tier; already in the app)",
          "Brand, regulatory clearance, cardiac AI", "Brand trusted by clinicians",
          "Cheap, familiar, universal"],
         ["Main weakness", "Unregistered; AI not yet tested on device recordings; manual device-to-platform "
@@ -805,12 +805,12 @@ def build(toc_pages=None):
       "under Heart or Lungs and serves its own page at 192.168.4.1. The **platform** guides the health worker "
       "through seven lung and five heart sites, stores each recording by patient and site, suggests one of four "
       "lung-sound patterns or, for the heart, a heart rate and a murmur flag, and "
-      f"{GATE_FLOW}; on the Clinical tier it also shows the same site from an earlier visit beside today's. The "
+      f"{GATE_FLOW}; on every tier it also shows the same site from an earlier visit beside today's. The "
       "**subscription** pays for the platform, model updates, backup and device replacement, and the customers "
       "(rural health units, health centres, clinics and schools) get a recording a second clinician can hear and "
       "compare, rather than a line of handwriting.")
     P("What makes it different is guided recording at fixed chest sites, offline capture with no app install, "
-      "practitioner review built into the workflow and, on the Clinical tier, comparison of the same site across "
+      "practitioner review built into the workflow and, on every tier, comparison of the same site across "
       "visits. Its limits are stated plainly: the AI results are modest (lung model 40.0% balanced accuracy in "
       "cross-validation against 25% chance; murmur sensitivity 66.7%, short of the 80% target) and untested on "
       "Resondi recordings with clinician labels; the quality check takes about 145 seconds per recording; and the "
@@ -826,11 +826,11 @@ def build(toc_pages=None):
         ["Device", peso(PRICE) + " one time", "Any buying institution", "The Resondi smart stethoscope",
          "Built; clinical sale after FDA notification"],
         ["Essential", peso(TIER_PRICES[0]) + " per facility per month", "One facility, 1 device, 2 users",
-         "Guided capture, quality check, AI suggestion, practitioner review, offline capture, backup, model updates",
+         "Guided capture, quality check, AI suggestion, practitioner review, same-site (longitudinal) comparison, "
+         "offline capture, backup, model updates",
          "Built; clinical sale after FDA notification"],
         ["Clinical", peso(TIER_PRICES[1]) + " per facility per month", "One facility, 3 devices, 8 users",
-         "Essential plus same-site (longitudinal) comparison, rehabilitation module, role-based access and audit log, "
-         "monthly facility report", "After the funded build"],
+         "Essential plus rehabilitation module, role-based access and audit log, monthly facility report", "After the funded build"],
         ["Network", peso(TIER_PRICES[2]) + " per facility per month (3 facilities minimum)",
          "A cluster of facilities", "Clinical plus routing to a remote clinician, cluster dashboard, DOH/LGU data "
          "export, quarterly clinical review, yearly refresher training", "After the funded build"],
@@ -839,7 +839,7 @@ def build(toc_pages=None):
          "Built (education use)"],
     ], [0.95, 1.2, 1.15, 2.2, 1.0], size=8.5, title="Products, Services and Prices",
           note="Note. Prices from the concept note (Tables 5 and 7); the tiers are a proposal no buyer has agreed "
-               "to yet. Some Clinical features (same-site comparison, exercise plans) already run in the app but "
+               "to yet. Same-site comparison (Essential) and exercise plans (Clinical) already run in the app but "
                "have not been evaluated with users. No clinical sale is made before FDA notification. Four health "
                "workers are trained per facility (Section VIII) for cover; Essential has two user accounts, so a "
                "facility needing more moves to Clinical, which the revenue model does not count.")
@@ -1060,8 +1060,8 @@ def build(toc_pages=None):
     table(["Marketing Element", "Guide Question", "Proposed Strategy or Activity"], [
         ["Product", "What products or services will you offer, and what benefits will customers receive?",
          "The device, the platform subscription and the school licence: guided, offline recording at fixed chest "
-         "sites, AI suggestions and practitioner review; same-site comparison over visits on the Clinical tier "
-         f"({peso(PRICE)} + {peso(TIER_PRICES[1])} a month, after the funded build)."],
+         "sites, AI suggestions and practitioner review; same-site comparison over visits on every tier, "
+         f"from Essential ({peso(PRICE)} + {peso(TIER_PRICES[0])} a month)."],
         ["Price", "How will you set affordable and profitable prices?",
          f"Device {peso(PRICE)} (cost {peso(UNIT_COST)}); Essential {peso(TIER_PRICES[0])} a month; school "
          f"licence {peso(LIC_PRICE)} a year; prepaid bundles; a limited trial of 14 days or 25 examinations. "
@@ -1081,7 +1081,7 @@ def build(toc_pages=None):
         ["Positioning", "How will you make your business stand out from competitors?",
          "\"The record, not the stethoscope\": no option reviewed at an RHU's price guides the site, keeps the "
          "sound and compares it with the last visit. Resondi captures offline and routes the recording to a "
-         "practitioner once uploaded; comparison comes with the Clinical tier."],
+         "practitioner once uploaded; comparison comes with every tier, from Essential."],
     ], [1.1, 2.1, 3.3], size=9, title="Marketing Strategies and Action Programs (7Ps)",
           note="Note. The trial terms are from the concept note's text on onboarding offers and the bundle terms from "
                "its pricing section; both are a proposal, not tested with buyers.")
@@ -1342,7 +1342,7 @@ def build(toc_pages=None):
         if name == "Resondi":
             ai = ("Yes — four lung-sound patterns; 40.0% balanced accuracy in cross-validation (chance 25%); "
                   "not tested on device recordings")
-            same = f"{same} (Clinical tier, {peso(TIER_PRICES[1])} a month, after the funded build)"
+            same = f"{same} (Essential tier, {peso(TIER_PRICES[0])} a month; already in the app)"
             avail = "Not yet: research prototype; sale after FDA notification"
         dev_rows.append([r[0], r[1], ai, same, avail])
     table(["Device", "List price", "AI on lung sounds", "Same-site comparison across visits",

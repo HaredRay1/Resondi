@@ -85,7 +85,7 @@ table([
     ["Models", "Claude Opus 5 (August); Opus-class Claude models in November and December, including Claude Opus 5.5"],
     ["Periods of use", "28–29 August 2026; 2 November–5 December 2026"],
     ["Where the work is recorded", "The August application repository (144 commits); the Resondi project repository "
-     "(111 commits, 10 November–5 December, followed by the commit that records this update) and the document "
+     "(116 commits, 10 November–5 December, followed by the commit that records this update) and the document "
      "folders; the Resondi web application's version history"],
     ["Separate AI agents", "On 4 and 5 December, Claude Code also ran separate AI agents (sub-agents), each assigned "
      "one task: checking one paper, drafting or checking the business plan, testing or changing the application, or "
@@ -199,7 +199,8 @@ bullets([
     "treatment of the seed funding; the plan marks each of these as a draft or an assumption. Two choices were made by "
     "the AI and are labelled in the plan for the team to confirm: the ₱18,000 cloud line is counted once, not as a "
     "separate expense as well; and same-site comparison stays in the Clinical tier, as in the concept note, pending "
-    "the team's confirmation. Details the project has no record of (street address, suppliers, payment terms, share "
+    "the team's confirmation. The team then decided (5 December) that it belongs in the Essential tier, and the "
+    "plan was changed to match. Details the project has no record of (street address, suppliers, payment terms, share "
     "split, seed terms and others) are written as \"not recorded\" and listed for the team.",
     "5 December, afternoon, testing and publishing the application: AI agents tested the saved change on the preview "
     "as the test patient and the test practitioner, with the student signing in to each account herself. They "
@@ -225,6 +226,17 @@ bullets([
     "the former project name. The student said \"publish\", and the change went live at 18:29 Philippine time. AI then "
     "retook three screenshots (the transfer page, the Trends page and the practitioner's patient record) and rebuilt "
     "IMRaD Figures 14 and 15 and Chapter 4 Figures 11 and 12.",
+    "5 December, late evening: at the student's decisions, AI carried the team's answers through the papers. Chapter 3 "
+    "names both research advisers; the school copies of the IMRaD and the research plan (Final Papers) list the whole "
+    "team as authors, while the fair copies keep the single author registered on the signed Form 1A; the business plan "
+    "puts same-site comparison in the Essential tier. At the student's request (\"fix all remaining app issues\", "
+    "\"keep recordings\"), AI changed the application: a recording's status reads \"Reviewed\" instead of "
+    "\"Approved\" after \"Mark as reviewed\"; a held recording says \"Result on hold\" and no longer shows the "
+    "same-site comparison; older notes show the practitioner's verified name; the History page's PDF now follows the "
+    "review rules and lists only approved exercises; and smaller wording and layout fixes. These changes were saved "
+    "and checked on the preview; they go live only when a team member says \"publish\". At the student's choice, "
+    "six test practitioner accounts were set back to unverified, so only the two demonstration accounts appear "
+    "when a patient chooses a practitioner; no account or recording was deleted.",
     "Earlier in November (2–9 November): business-competition documents (concept note, pitch script, question bank), "
     "revisions of Chapters 1 to 3 with a revision log, unsigned re-issue copies of the physicians' certificates under "
     "the new project name, and the blinded set of 25 heart recordings prepared for a cardiologist's review. The names "
@@ -237,8 +249,8 @@ bullets([
     "The physicians' review of the reference recordings, and the instrument validation.",
     "The hardware design and physical build, the original model trained in Edge Impulse Studio in August, and the "
     "original research paper and research plan that the November revisions started from.",
-    "The facts about the fieldwork in the papers. Where the team had not supplied one, AI left a visible [[TO FILL]] "
-    "note rather than invent it. Facts filled on 14 November came from the team's own signed forms and certificates, "
+    "The facts about the fieldwork in the papers. Where the team had not supplied one, AI left a visible "
+    "note marked to be filled rather than invent it. Facts filled on 14 November came from the team's own signed forms and certificates, "
     "and on 15 November from the team's answers and the original research paper. At the student's request, the last "
     "four notes were filled on 15 November from the earlier papers and Edge Impulse's default settings, or by stating "
     "that the detail was not recorded; the to-do list asks the team to check them.",
@@ -252,9 +264,10 @@ bullets([
     "student's decision (\"keep needs review hidden\").",
     "Which of the reviewer agents' findings to fix in the papers and the business plan: the student approved the "
     "fixes.",
-    "The questions left open for the team: the author line, the wording of research question 7, the "
-    "caption style, the wording of the status badge after \"Mark as reviewed\", and whether same-site comparison "
-    "belongs in the Essential or the Clinical tier.",
+    "The team's decisions of 5 December: APA citation, both research advisers, the whole team as authors in the "
+    "school copies, \"Reviewed\" as the status after \"Mark as reviewed\", same-site comparison in the Essential "
+    "tier, and keeping the test recordings. Left with the team: the wording of research question 7 and the "
+    "caption style.",
     "Placing the heart-sound models in the application before they were tested on the device: the team's decision; "
     "both papers disclose that this reverses the order the plan had set.",
     "The leaky-split comparison: run at a team member's request; AI declined to present its scores as the model's "
@@ -276,10 +289,10 @@ bullets([
     "The heart-sound models were tested only on the CirCor recordings of Brazilian children; murmur sensitivity was "
     "66.7 percent, short of the 80 percent target.",
     "Nothing has been clinically validated. Every result in the application is a screening aid for a practitioner.",
-    "Open issues in the application, found by the AI agents on 5 December and not yet fixed: on a held recording, the "
-    "top card's wording needs revising and the same-site comparison card still appears; the status badge reads "
-    "\"Approved\" after \"Mark as reviewed\"; the device itself still names its files with the former project name; "
-    "and the AI-written notes saved before the evening of 5 December keep their older, stronger wording.",
+    "Open issues in the application: the fixes of 5 December, late evening, were saved but not yet published when "
+    "this was written; the device itself still names its files with the former project name (its firmware source is "
+    "not on the computer used); and the AI-written notes saved before the evening of 5 December keep their older, "
+    "stronger wording.",
 ])
 
 # ================================================================== PART 2: PROMPT LOG SUMMARY (item 1b)
@@ -338,6 +351,10 @@ bullets([
     "comparison (\"finish it\") and publish it; retake the app screenshots in the papers; update this disclosure.",
     "5 December, evening: commit and push everything; \"fix 1-3\" of the screenshot findings and \"also fix the "
     "AUSCULTA file name on the transfer page\"; \"publish\"; retake the affected screenshots and rebuild the papers.",
+    "5 December, late evening: keep APA format; name both advisers (\"ms bautista stays\"); \"whole team for the "
+    "author line\" in the school copies only; \"fix all remaining app issues\", \"keep recordings\", keep the two "
+    "demonstration practitioner accounts; move same-site comparison to Essential in the business plan; update this "
+    "disclosure.",
 ])
 
 head("The instructions that shaped the work")
@@ -353,7 +370,7 @@ bullets([
     "Presenting the score from a split where test patients also appear in training as the model's accuracy. It was "
     "run instead as a labelled demonstration of the flaw.",
     "Inventing fieldwork facts (raters, microphone, recruitment and others) that no record held. They were left as "
-    "[[TO FILL]] notes until the team answered them; where no earlier paper held a detail either, the IMRaD now says "
+    "visible notes marked to be filled until the team answered them; where no earlier paper held a detail either, the IMRaD now says "
     "it was not recorded.",
     "Editing the names on the signed physicians' certificates.",
     "Entering passwords into any website, and publishing the application without a team member's request. During "

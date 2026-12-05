@@ -56,7 +56,7 @@ answer under the item, and AI can carry it through the papers or the app.
 - **Recommendation:** (a). It needs a change to the app's main text file, which must be done in the Base44 editor
   (it is too large to save through the code interface).
 
-### 7. Same-site comparison: Essential or Clinical tier (DECIDED 5 Dec: Essential; the app's plan page now lists it there; the business plan still says Clinical)
+### 7. Same-site comparison: Essential or Clinical tier (DECIDED 5 Dec: Essential; the app's plan page and the business plan now list it there, and the AI disclosure records it)
 - **Question:** On 2 November the user decided it belongs in Essential. The 6 November concept note, and the
   business plan that follows it, put it in Clinical ("₱2,900 a month, after the funded build").
 - **Recommendation:** confirm the 2 November decision. Then the business plan's tier table and every mention of the

@@ -51,6 +51,8 @@ Order of the files as supplied (01-14): b41b9362, b9a144ed, b1cbbfb8, ac69453b, 
 6. Founders' individual achievements for the management table.
 7. Same-site comparison: Essential or Clinical tier? (User decision of 2 Nov says Essential; the 6 Nov concept note,
    followed here, says Clinical: every mention reads "Clinical tier, ₱2,900 a month, after the funded build".)
+   **DECIDED 5 Dec 2026: Essential.** The plan now lists it in the Essential tier ("already in the app"); prices and
+   the money figures are unchanged.
 8. The ₱38,000 mobile-application line also builds the device-to-platform link (the one tier not built), so the plan
    says it should not be reallocated. Two AI lines, patient-wise evaluation (₱7,000) and feature-fusion training and
    ablation (₱5,000), were done unfunded in November: keep the ₱12,000 for repeating them on Filipino recordings, or move it?

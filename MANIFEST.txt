@@ -24,6 +24,7 @@ Ahnyccas papers/Resondi-IMRaD-Heart-and-Lung-FINAL.pdf
 Ahnyccas papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.docx
 Ahnyccas papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.pdf
 app-changes/app-fixes-2026-12-05.md
+app-changes/app-fixes-2026-12-05b.md
 app-changes/DeviceTransfer.jsx
 app-changes/end-to-end-test-2026-11-28.md
 app-changes/exercises-rebuild-2026-11-30.md
@@ -45,6 +46,22 @@ app-changes/app-fixes-2026-12-05/src/lib/screeningFlag.js
 app-changes/app-fixes-2026-12-05/src/pages/patient/DeviceTransfer.jsx
 app-changes/app-fixes-2026-12-05/src/pages/patient/SessionDetail.jsx
 app-changes/app-fixes-2026-12-05/src/pages/patient/Trends.jsx
+app-changes/app-fixes-2026-12-05b/src/components/Disclaimer.jsx
+app-changes/app-fixes-2026-12-05b/src/components/NotificationBell.jsx
+app-changes/app-fixes-2026-12-05b/src/components/brand/InferenceLoader.jsx
+app-changes/app-fixes-2026-12-05b/src/components/brand/ReviewCard.jsx
+app-changes/app-fixes-2026-12-05b/src/components/brand/StatusBadge.jsx
+app-changes/app-fixes-2026-12-05b/src/components/patient/AwaitingReview.jsx
+app-changes/app-fixes-2026-12-05b/src/components/patient/ExportPdfButton.jsx
+app-changes/app-fixes-2026-12-05b/src/components/patient/SiteComparisonCard.jsx
+app-changes/app-fixes-2026-12-05b/src/components/practitioner/SessionReviewCard.jsx
+app-changes/app-fixes-2026-12-05b/src/lib/reviewGate.js
+app-changes/app-fixes-2026-12-05b/src/lib/screeningFlag.js
+app-changes/app-fixes-2026-12-05b/src/lib/subscriptionPlans.js
+app-changes/app-fixes-2026-12-05b/src/pages/patient/DeviceTransfer.jsx
+app-changes/app-fixes-2026-12-05b/src/pages/patient/RecordingHistory.jsx
+app-changes/app-fixes-2026-12-05b/src/pages/patient/SessionDetail.jsx
+app-changes/app-fixes-2026-12-05b/src/pages/practitioner/PractitionerPatientDetail.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/components/brand/ExerciseCard.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/BreathingSessionPlayer.jsx
 app-changes/exercises-rebuild-2026-11-30-src/src/components/patient/ExerciseFigure.jsx
