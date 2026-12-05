@@ -12,6 +12,10 @@ answer under the item, and AI can carry it through the papers or the app.
 - **Choices:** (a) one author in all papers; (b) the whole team in all papers.
 - **Recommendation:** whichever matches the fair's registration. The papers must agree with each other and with the
   signed forms.
+- **DECIDED 5 Dec 2026 (user): the whole team, in the school copies only.** `Final Papers/` IMRaD and research plan
+  list Ahnycca Krish N. Malimban · Hared Ray A. Cabrera · Jarred Paul G. Llacuna and say "the researchers", like
+  Chapters 1 to 5. The fair copies (`Ahnyccas papers/` and the compiled PDF) keep Ahnycca alone, because the signed
+  Form 1A registers the fair project to her with the team-member lines blank. Made by `build/style/school_copy.py`.
 
 ### 2. The advisers
 - **Question:** The IMRaD names two advisers (John Lemuel J. Noche and Genelyn O. Bautista). Chapter 3 says "the

@@ -209,6 +209,8 @@ the murmur result as 80%.
   and that the Filipino wording reads well (B13).
 - **The next real gain needs data:** clinician-labelled Resondi device recordings of Filipino patients.
 
+**Author line (5 Dec evening, user: "whole team for the author line", school copies only):** `Final Papers/` IMRaD and research plan are now *school copies* with three authors (Malimban · Cabrera · Llacuna) and "the researchers"; `Ahnyccas papers/` and the compiled PDF keep the *fair copies* with Ahnycca alone, matching the signed Form 1A (team-member lines blank). **After any rebuild of the IMRaD or plan:** copy to `Ahnyccas papers/` under the FINAL names, run `python build/style/school_copy.py` (writes the `Final Papers/` copies; stops if any edit misses), then export both PDFs. Never copy the fair docx straight into `Final Papers/`.
+
 ## 6. What is still missing
 
 **Since 5 Dec evening, the open team decisions are in one file: `papers-support/Team-Decisions.md`.** The old

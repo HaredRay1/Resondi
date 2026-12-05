@@ -6,7 +6,10 @@ CLAUDE.md
 HANDOFF-2026-11-10-model.md
 MANIFEST.txt
 README.md
+skills-lock.json
 START-HERE-PROMPTS.md
+.agents/skills/find-skills/SKILL.md
+.claude/skills/find-skills/SKILL.md
 .obsidian/app.json
 .obsidian/appearance.json
 .obsidian/bookmarks.json
@@ -266,6 +269,7 @@ build/style/fixes_2026_12_05b.py
 build/style/house_style.py
 build/style/review_fixes.py
 build/style/rose_tables.py
+build/style/school_copy.py
 build/style/two_column.py
 business-plan/GUIDE-MAP.md
 business-plan/README.md
