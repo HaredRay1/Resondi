@@ -49,20 +49,23 @@ answer under the item, and AI can carry it through the papers or the app.
 
 ## B. The app
 
-### 6. The "Approved" badge after "Mark as reviewed"
+### 6. The "Approved" badge after "Mark as reviewed" (DECIDED 5 Dec: "Reviewed", done in the app)
 - **Question:** When a practitioner marks a recording as reviewed, its badge reads "Approved". This means "the review
   is done", not "the result is normal", but a patient could read it as the second.
 - **Choices:** (a) change it to "Reviewed"; (b) keep "Approved".
 - **Recommendation:** (a). It needs a change to the app's main text file, which must be done in the Base44 editor
   (it is too large to save through the code interface).
 
-### 7. Same-site comparison: Essential or Clinical tier
+### 7. Same-site comparison: Essential or Clinical tier (DECIDED 5 Dec: Essential; the app's plan page now lists it there; the business plan still says Clinical)
 - **Question:** On 2 November the user decided it belongs in Essential. The 6 November concept note, and the
   business plan that follows it, put it in Clinical ("₱2,900 a month, after the funded build").
 - **Recommendation:** confirm the 2 November decision. Then the business plan's tier table and every mention of the
   feature must change together.
 
-### 8. Remaining app issues (found 5 December, not fixed)
+### 8. Remaining app issues (found 5 December)
+- **DECIDED 5 Dec 2026 (user): "fix all remaining app issues", "keep recordings".** All fixed and saved (see
+  `app-changes/app-fixes-2026-12-05b.md`); six test practitioner accounts un-verified, the two demo accounts kept. The device
+  firmware still names files AUSCULTA00xx.WAV (its source is not on this computer).
 For each, decide whether to fix it:
 - On a recording held for further review, the top card's wording and the same-site comparison card.
 - The practitioner's note is signed with a username rather than a name.
