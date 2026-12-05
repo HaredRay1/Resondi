@@ -408,3 +408,8 @@ def apply(c, n):
                     "Reference Cardiopulmonary Sound Collection and Validation", "Data Organization and Preparation for Analysis"):
                 first.text = first.text.lstrip()
         c.log.append((c.section, "Revised", "stray soft hyphen and leading spaces", "removed", WHY))
+    # 5 Dec 2026, second round of reviewer fixes (build/style/fixes_2026_12_05b.py).
+    import fixes_2026_12_05b
+    c.sec("Reviewer fixes, second round")
+    _apply_pairs(c, fixes_2026_12_05b.CHAPTERS[n])
+    print("  reviewer fixes (2):", c.label, fixes_2026_12_05b.chapters_layout(c, n))

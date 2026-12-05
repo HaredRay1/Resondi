@@ -24,7 +24,7 @@ import FollowUpScheduler from "@/components/patient/FollowUpScheduler";
 import { modeOf, practitionersForMode } from "@/lib/specialization";
 import { sendForReview } from "@/lib/sendForReview";
 import { withTimeout } from "@/lib/withTimeout";
-import { seesAllResults, isReviewed, gateText } from "@/lib/reviewGate";
+import { seesAllResults, isReviewed, releasedIdsFrom, gateText } from "@/lib/reviewGate";
 
 // 1 Dec 2026 redesign: the exercise plan comes first (it is the daily habit),
 // recording is two compact buttons, the latest recording keeps its status and
@@ -110,7 +110,8 @@ export default function PatientDashboard() {
           if (rec) rvMap[s.id] = allReviews.find((rv) => rv.recommendation_id === rec.id);
         });
         setAnalyses(aMap); setRecommendations(rMap); setReviews(rvMap);
-        setReviewedIds(new Set(allReviews.map((rv) => rv.session_id).filter(Boolean)));
+        // Reviewed and not on hold (Requires Further Review keeps it hidden).
+        setReviewedIds(releasedIdsFrom(allReviews));
       }
     } catch (e) {
       setError(e);

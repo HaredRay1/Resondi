@@ -1,6 +1,12 @@
 # Patient-safety gating, 5 Dec 2026
 
-**SAVED, NOT PUBLISHED.** Checkpoint `6b1322e257bbc6268f2e9679` ("safety gating 5 Dec (not published)", git `98d894f9`). Restore point: `6b0f3dcecbe47abde5451301`, the live version since 2 Dec (the app had no changes since that checkpoint, so no new restore point was needed). The live app is unchanged until someone publishes.
+**PUBLISHED 5 Dec (user: "publish").**
+- **14:24 PHT:** checkpoint `6b13adbf9fbff20da433c84c` (the gating below plus the needs-review hold) went live.
+- **15:21 PHT:** checkpoint `6b13bab4df591e6add680b15` (plus the heart same-site comparison) went live. **This is the live version.**
+- **Restore point:** `6b0f3dcecbe47abde5451301` (live 2 Dec to 5 Dec).
+- The first checkpoint of the day, `6b1322e257bbc6268f2e9679` ("safety gating 5 Dec (not published)", git `98d894f9`), was never published on its own; the two above contain it.
+
+The sections below were written while the change was saved but not yet published; the test and the publish are recorded in "Test and publish, 5 Dec afternoon" at the end.
 
 The user asked on 5 Dec: "for the app safety, change the app". A clinical reviewer of the team's papers found two risks:
 1. Patients saw each AI result (lung pattern and its score drop-down; heart rate and murmur flag) as soon as it was computed, before any practitioner review. The lung model is about 40% balanced accuracy and misses most wheezes; the murmur model misses about one murmur in three. An unreviewed "no abnormal pattern" or "no murmur" can falsely reassure.
@@ -77,3 +83,92 @@ Only on the user's explicit "publish": `POST /api/apps/6a927c5e8ee8ac619e690f90/
 Restore checkpoint `6b0f3dcecbe47abde5451301` in the editor, or deploy it.
 - The `no_plan` field is harmless to the old code; leave it.
 - The redeployed function accepts the old frontend's requests unchanged, so the function needs no rollback. To be exact, redeploy the 2 Dec source from that checkpoint.
+
+## Needs-review hold (added 5 Dec, user decision)
+
+**PUBLISHED 5 Dec 14:24 PHT** (user: "publish"). Checkpoint `6b13adbf9fbff20da433c84c` ("safety gating + needs-review hold 5 Dec (not published)"; the label predates the publish). It contains everything above plus this hold, and was published instead of `6b1322e257bbc6268f2e9679`; the restore point is still `6b0f3dcecbe47abde5451301`.
+
+The user decided that a recording whose review says "Requires Further Review" must keep its result and plan hidden from the patient.
+
+**Rule.** A recording is *on hold* when its most recent review batch contains any `needs_review` decision. The batch is the set of reviews that share the newest `reviewed_at`, or `created_date` when `reviewed_at` is missing. A later batch with no `needs_review`, from the same practitioner or another, releases the recording. The hold is decided from the review decisions, not from `submission_status`, because `submitPractitionerReview` also sets `needs_review` when a completed review mixes approved and disapproved exercises. Such a mixed review is complete and is released.
+
+**What changed** (frontend only; no schema, access-rule or function change):
+- `src/lib/reviewGate.js`
+  - `REVIEWED_STATUSES` is now approved/disapproved.
+  - New `latestReviewBatch`, `heldFromReviews` and `releasedIdsFrom`. The last returns the released ids as a Set, with the held ids attached as `.held`.
+  - `reviewedSessionIds` now returns released ids.
+  - `isReviewed` returns false for a held id. Without review records, it needs `status === "reviewed"` and an approved/disapproved status.
+  - New `wasReviewed`, the old broad rule. It is used only to block new analyses and plans after any review.
+  - New strings `held` and `heldNote`, in English and Filipino.
+- `src/pages/patient/SessionDetail.jsx`
+  - `held` is computed from this recording's reviews. The results show only when the recording was reviewed and is not held.
+  - When held, a card shows "Your practitioner wants to look at this recording again before the result is shown". It also shows the comments from the latest batch ("Note from your practitioner · name", quoted, at most three) and the "if you feel unwell" line.
+  - The AI result, the plan, and the review and exercise cards stay hidden. The analysis card shows the waiting panel.
+  - No new analysis is offered and no cardiac plan is attached (`wasReviewed`).
+- `src/pages/patient/PatientDashboard.jsx`
+  - Uses `releasedIdsFrom(allReviews)`, so a held recording's summary, pattern and plan stay hidden. The summary card shows the waiting message.
+- `src/pages/patient/ExamSummary.jsx`
+  - A held site reads "Result after review".
+  - `canRunFor` blocks new analyses on any reviewed site, including a held one (`!wasReviewed(s) && !reviewedIds.has(id) && !reviewedIds.held.has(id)`).
+- The charts, the Trends page and the site comparison (`visibleAnalyses`) exclude held recordings automatically. Those files were not changed.
+
+**Checked.**
+- The four files were read back from the editor and match the local copies byte for byte.
+- All four compile on the preview. The unchanged importers (AwaitingReview, HeartAnalysisCard, the trend and history charts, SiteComparisonCard, Trends) also still compile.
+- The helper logic was unit-tested in Node on these cases: held; released by a later batch; mixed approved/disapproved, which is released; re-held by a later batch; and the status-only fallback.
+
+**Not checked.**
+- Nothing was clicked through.
+- Suggested test: as the test practitioner, review a recording with one exercise set to "Requires Further Review" and a note. As the test patient, confirm the hold card and note appear with no result or plan. Then review it again with no needs_review and confirm the result appears.
+
+**Wording caveats.**
+- In the held state the analysis card still shows the general waiting panel, including "You will get a notification when it has been reviewed". The hold card below it explains the hold.
+- The status badge still reads "Requires Further Review" (from `submission_status`). After a release by a later batch, the session's `submission_status` stays as the first review set it, because the function updates the session only on the first review.
+
+## Heart same-site comparison (added 5 Dec)
+
+User: "do not include unable to determine on the same site comparison heart, it seems unfinished, finish it". Saved in the editor and checkpointed as **6b13bab4df591e6add680b15** ("heart same-site comparison 5 Dec (not published)"; the label predates the publish). **PUBLISHED 5 Dec 15:21 PHT** (made at the user's request "finish it"); the live version.
+
+- `src/components/patient/SiteComparisonCard.jsx` (the only file changed). The card read only lung `AIAnalysis`, so every heart capture read "Unable to determine". For a heart recording (`modeOf(session) === "heart"`) it now compares the two most recent heart captures of the site and reads each one's `HeartAnalysis`.
+  - Released capture with an analysis: heart rate ("94 BPM", or "No regular heartbeat found" / "Walang nakitang regular na tibok") and the murmur flag, "Possible murmur" / "Posibleng murmur" (red) or "No murmur flagged" / "Walang na-flag na murmur" (grey), the short forms HeartAnalysisCard's compact view shows.
+  - Released capture with no analysis: "Not analysed" / "Hindi nasuri".
+  - Not released (unreviewed or on hold): the gate's "Result after review" / "Resulta pagkatapos ng pagsusuri". Released = admin (`seesAllResults`) or `isReviewed(session, reviewedSessionIds(user))`, the same rule as `visibleAnalyses`. The HeartAnalysis is not even fetched for an unreleased capture.
+  - When both captures show a result, one line under the columns: "Heart rate N BPM higher/lower than the previous capture." / "Same heart rate as the previous capture." (Filipino "Mas mataas/Mas mababa nang N BPM ang heart rate kaysa sa nakaraang kuha." / "Pareho ang heart rate sa nakaraang kuha."), then "Murmur flag unchanged." / "Walang pagbabago sa murmur flag.", or "Possible murmur now flagged: a practitioner should listen to this recording." / "Na-flag na ngayon ang posibleng murmur: dapat itong pakinggan ng isang praktisyuner.", or "Murmur no longer flagged. This does not rule out a murmur." / "Hindi na na-flag ang murmur. Hindi ito nangangahulugang walang murmur." The rate sentence is left out when either rate is missing.
+  - Strings are inline (English and Filipino); i18n.jsx is unchanged. Lung sites run the same code path as before (only the date sort was moved into a shared helper).
+
+**Checked.** Editor copy equals the local file; it compiles on the preview (200, HMR wrapper). **Not checked:** no click-through (the work-browser preview tab was signed in as a practitioner, and this card is on the patient's session page). Suggested test as the test patient: open heart session 6b13a40cae739f135ccf84f5 and the 30 Nov aortic recording.
+
+## Test and publish, 5 Dec afternoon
+
+AI agents ran the suggested test on the preview in the work browser, as the test patient and the test practitioner. The user signed in to each account herself every time; Claude entered no credentials.
+
+**Test data created** (public datasets only, no personal data):
+- ICBHI lung recording `149_1b1_Al`, uploaded on the test patient.
+- CirCor heart recording `49627_AV`, uploaded on the test patient.
+- Both reviewed by the test practitioner (reviews and notes now exist on them).
+
+**Results:**
+
+| Check | Where | Result |
+|---|---|---|
+| Patient side: unreviewed result, scores, observations and plan hidden; waiting panel and "Result after review" shown | preview | **PASS** |
+| Flagged murmur gets no activity plan | preview | **PASS** |
+| "Mark as reviewed" | preview | **FAIL**: the preview calls the *published* backend functions, so it ran the old `submitPractitionerReview`, which has no `markReviewed` path |
+| "Mark as reviewed" | live, after the 14:24 publish | **PASS** |
+| Patient release: after review the patient sees the result and the practitioner's note | live | **PASS** |
+
+**Lesson:** a redeployed backend function is not used by the preview until the app is published, so a frontend change that needs a new function path can only be tested end to end on the live app (or tested in parts before publishing).
+
+**Needs-review hold.** Added during the test at the user's decision ("keep needs review hidden"; section above), then published with the gating at 14:24 PHT.
+
+**Heart same-site comparison.** Finished at the user's request ("finish it"; section above) and published at 15:21 PHT.
+
+**Screenshots.** The app figures in the papers (IMRaD Figures 13-15, Chapter 4 Figures 10-12) were retaken from the published app with the test accounts on 5 Dec; names, age, sex and file names masked; the administrator panel dropped.
+
+## Open issues found by the agents (not fixed)
+- Lung results show the label "Severity · Normal".
+- The Trends page's "Improving" wording.
+- On a held recording: the top card's wording, and the same-site comparison card still shown on the held page.
+- The status badge reads "Approved" after "Mark as reviewed" (see "For the team to decide").
+- The device transfer page still shows an old example file name with "AUSCULTA".
+- The AI-written observations are worded more strongly than the screening framing.

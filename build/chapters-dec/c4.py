@@ -133,7 +133,9 @@ def apply(c):
     L("User Interface.", "The platform is a web application in English and Filipino with separate Lung and Heart modes, each "
       "guiding the user through its sites on a body diagram and filing every recording by site, with a recording history, a "
       f"same-site comparison, and trend charts (Figure {f1}). The welcome screen states, before sign-in, that the analysis is a "
-      "screening aid produced by a model that has not completed clinical validation.")
+      "screening aid produced by a model that has not completed clinical validation. The screens in Figures "
+      f"{f1} to {f1 + 2} were captured from the application on 5 December 2026 at phone size from test patient and test "
+      "practitioner accounts, with names, age, sex, and file names masked.")
     L("System Architecture.", "The system has three tiers: the device, which records to its MicroSD card; the transfer, in which a "
       "phone joins the device's Wi-Fi network, downloads the recordings from the device page, and uploads them through the "
       "application's transfer page, since an automatic gateway is not yet built; and the platform, which stores each recording "
@@ -141,15 +143,17 @@ def apply(c):
       f"practitioner review (Figure {f1 + 1}).")
     L("Role-Based Access.", "Patients see their own recordings and exercise plans. A verified practitioner sees only the recordings "
       "sent for review and the patients assigned to them, and approves, disapproves, or requests further review of each recommended "
-      "exercise before the patient can start it. The administrator manages accounts, verifies practitioners' credentials, and "
-      f"reviews an activity log, and is stated on screen not to act as a medical practitioner (Figure {f1 + 2}).")
+      "exercise before the patient can start it; when a possible murmur is flagged, no exercise plan is suggested "
+      f"automatically and the practitioner's note takes its place (Figure {f1 + 2}). The administrator, whose screens are not "
+      "shown, manages accounts, verifies practitioners' credentials, and reviews an activity log.")
     L("Data Management.", "Each recording is stored with its anatomical site, date, analysis, and review status. The history lists "
-      "every recording by site and shows whether it has been sent to a practitioner, and the trend view plots a recording score "
+      "every recording by site with its review status; a recording's result appears to the patient only after review, and a "
+      "recording the practitioner holds for further review shows only that the result will follow. The trend view plots a recording score "
       "from 0 to 100 over time, which the screen describes as a tracking summary of the model's classification, not a medical "
       "assessment of lung function. Model scores are labelled as scores, not as accuracy.")
     FIG("ui1_patient.png", 6.0, "Patient Screens of the Resondi Application")
     FIG("ui2_records.png", 6.0, "Recording Transfer, History, Result, and Trend Screens")
-    FIG("ui3_practitioner.png", 6.0, "Practitioner and Administrator Screens")
+    FIG("ui3_practitioner.png", 6.0, "Practitioner Screens")
 
     # ---------------- Problem 4 ----------------
     H("Problem 4. What are the specifications of the Resondi cardiopulmonary sound analysis system in terms of audio "

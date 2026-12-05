@@ -229,7 +229,7 @@ def figures(result):
     ROSE, DEEP, MUTED, PALE = "#E91E76", "#8E2A52", "#9E8892", "#F7D6E4"
     S = result["sets"]["icbhi"]
     M, CI = S["metrics"], S["ci"]
-    labels = ["Deployed MFCC\n(11 Nov)"] + [NAMES[r].replace(" (3 views)", "").replace("FDC-FS three-branch fusion", "FDC-FS\nthree-branch").replace(" alone", "").replace("Fusion without chromagram", "Fusion, no\nchromagram") for r in ORDER]
+    labels = ["Deployed design,\nretrained (11 Nov)"] + [NAMES[r].replace(" (3 views)", "").replace("FDC-FS three-branch fusion", "FDC-FS\nthree-branch").replace(" alone", "").replace("Fusion without chromagram", "Fusion, no\nchromagram") for r in ORDER]
     vals = [0.3504] + [M[r]["balanced_accuracy"] for r in ORDER]
     lo = [0.246] + [CI[r][0] for r in ORDER]
     hi = [0.403] + [CI[r][1] for r in ORDER]

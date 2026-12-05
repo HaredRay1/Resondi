@@ -9,6 +9,7 @@
 #           build/imrad/jamovi-output.txt (every jamovi table, as text)
 #
 # Run:  "C:\Program Files\R\R-4.6.2\bin\Rscript.exe" build\imrad\jamovi_figures.R   (from the Resondi folder)
+#       then python build\imrad\label_jamovi_axes.py, which adds the y-axis titles (5 Dec 2026)
 
 .libPaths(file.path(Sys.getenv("LOCALAPPDATA"), "R/win-library/4.6"))
 suppressPackageStartupMessages(library(jmv))

@@ -30,7 +30,7 @@ import { ArrowLeft, Loader2, Sparkles, Clock, Check, X, Activity, Trash2, Rotate
 import { audioFileName, hasAudio, resolveAudioSrc, useAudioSrc } from "@/lib/audioSource";
 import { modeOf, practitionersForMode } from "@/lib/specialization";
 import { sendForReview } from "@/lib/sendForReview";
-import { seesAllResults, isReviewed, gateText } from "@/lib/reviewGate";
+import { seesAllResults, wasReviewed, heldFromReviews, latestReviewBatch, gateText } from "@/lib/reviewGate";
 import AwaitingReview from "@/components/patient/AwaitingReview";
 
 // 28 Nov 2026 test fixes: heart recordings get heart headings; "1 Minute" in the
@@ -41,6 +41,9 @@ import AwaitingReview from "@/components/patient/AwaitingReview";
 // scores, heart rate and murmur flag) and the suggested exercises only after a
 // practitioner has reviewed this recording (src/lib/reviewGate.js). The
 // recording itself (audio, site, date) stays visible. Admins see everything.
+// 5 Dec 2026 needs-review hold: when the latest review asks for further
+// review, the result and plan stay hidden and the patient sees only the
+// practitioner's message.
 const HEART_L = {
   en: { title: "Heart Sound Analysis", exercises: "Recommended Heart Exercises", note: "Practitioner's note", minute: "Minute", breath: "Breath", why: "Why this was suggested", rounds: "Jog rounds", round: "Jog round", reps: "Repetitions", step: (i, n) => `Exercise ${i} of ${n}`, order: "Do the exercises in order, one at a time.", locked: (x) => `Starts after: ${x}`, busy: "Finish or close the exercise that is running first.", doneToday: "Done today", again: "Do it again", next: "Next" },
   fil: { title: "Pagsusuri ng Tunog ng Puso", exercises: "Mga Inirerekomendang Ehersisyo para sa Puso", note: "Tala ng practitioner", minute: "Minuto", breath: "Paghinga", why: "Bakit ito iminungkahi", rounds: "Ikot ng jog", round: "Ikot ng jog", reps: "Ulit", step: (i, n) => `Ehersisyo ${i} sa ${n}`, order: "Gawin ang mga ehersisyo nang sunod-sunod, isa-isa.", locked: (x) => `Magsisimula pagkatapos ng: ${x}`, busy: "Tapusin o isara muna ang ehersisyong tumatakbo.", doneToday: "Tapos na ngayong araw", again: "Ulitin", next: "Susunod" },
@@ -118,7 +121,7 @@ export default function SessionDetail() {
       // plan is rebuilt when the analysis changes; a reviewed one never is.
       // Never once the recording has been reviewed: a plan made after the
       // review would reach the patient unreviewed (5 Dec 2026).
-      const reviewedNow = (sRevs || []).length > 0 || isReviewed(s);
+      const reviewedNow = (sRevs || []).length > 0 || wasReviewed(s);
       if (modeOf(s) === "heart" && user?.id && s.created_by_id === user.id && !reviewedNow) {
         const heart = hearts[0] || null;
         try {
@@ -317,8 +320,11 @@ export default function SessionDetail() {
   // Safety gate: results and plans only after a practitioner's review.
   const G = gateText(lang);
   const seesAll = seesAllResults(user);
-  const reviewed = sessionReviews.length > 0 || isReviewed(session);
-  const showResults = seesAll || reviewed;
+  const reviewed = sessionReviews.length > 0 || wasReviewed(session);
+  // Requires Further Review: the result and plan stay hidden until a later
+  // review releases them; the practitioner's message is shown instead.
+  const held = !seesAll && heldFromReviews(sessionReviews);
+  const showResults = seesAll || (reviewed && !held);
   // A new analysis after the review would show an unreviewed result, so it is
   // not offered then.
   const canAnalyze = seesAll || !reviewed;
@@ -438,8 +444,32 @@ export default function SessionDetail() {
 
       <Disclaimer text={t("ai.disclaimer")} />
 
+      {/* On hold (Requires Further Review): only the practitioner's message. */}
+      {held && (() => {
+        const notes = latestReviewBatch(sessionReviews)
+          .filter((rv) => rv.review_comment && String(rv.review_comment).trim())
+          .filter((rv, i, arr) => arr.findIndex((x) => x.review_comment === rv.review_comment && x.practitioner_id === rv.practitioner_id) === i);
+        return (
+          <div className="card-base p-4 sm:p-5">
+            <div className="flex items-start gap-2.5">
+              <Clock className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "var(--brand-primary)" }} strokeWidth={1.8} />
+              <div className="min-w-0 space-y-2">
+                <p className="text-sm font-bold" style={{ color: "var(--brand-text)" }}>{G.held}</p>
+                {notes.slice(0, 3).map((rv) => (
+                  <div key={`h-${rv.id}`} className="p-3 rounded-xl" style={{ background: "var(--brand-muted)" }}>
+                    <p className="text-xs font-bold uppercase mb-1" style={{ color: "var(--brand-muted-foreground)" }}>{G.heldNote}{rv.practitioner_name ? ` · ${rv.practitioner_name}` : ""}</p>
+                    <p className="text-sm italic whitespace-pre-wrap break-words" style={{ color: "var(--brand-text)" }}>"{rv.review_comment}"</p>
+                  </div>
+                ))}
+                <p className="text-xs" style={{ color: "var(--brand-muted-foreground)" }}>{G.unwell}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Before review: no exercise plan is suggested to the patient. */}
-      {rec && !showResults && (
+      {rec && !showResults && !held && (
         <div className="card-base p-4 sm:p-5">
           <div className="flex items-center gap-2 mb-2">
             <Activity className="w-5 h-5" style={{ color: "var(--brand-primary)" }} strokeWidth={1.8} />

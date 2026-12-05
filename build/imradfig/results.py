@@ -47,7 +47,8 @@ def noise():
     ax.set_xlabel("Ambient noise (dB)", fontsize=9.5, color=GREY, labelpad=6)
     strip(ax, keep=(), grid="x")
     ax.set_xticks([0, 10, 20, 30, 40, 50]); ax.tick_params(labelsize=9)
-    ax.text(0, 1.20, "The margin below the 45 dB signal falls from 21 dB to 3 dB",
+    # 5 Dec 2026 (reviewer): the 45 dB signal was not measured against the same reference, so no margin is drawn
+    ax.text(0, 1.20, "Ambient noise in three settings (device signal about 45 dB, not measured against the same reference)",
             transform=ax.transAxes, fontsize=9.5, color=GREY, style="italic")
     save(fig, OUT + "r2_noise.png")
 
@@ -146,7 +147,7 @@ def device():
     y_of = {r: len(rows) - 1 - i for i, r in enumerate(rows)}
 
     ax.axvspan(27, 34, color=PALE, zorder=1)
-    ax.text(30.5, len(rows), "previous build\n27–34%", ha="center",
+    ax.text(30.5, len(rows), "previous model\n27–34%", ha="center",
             va="top", fontsize=8.3, color=GREY, style="italic", linespacing=1.15)
     ax.axvline(25, color=TEAL, lw=1.6, ls=(0, (4, 2.5)), zorder=2)
     ax.text(25.4, -0.62, "chance 25%", ha="left", va="bottom", fontsize=8.3,

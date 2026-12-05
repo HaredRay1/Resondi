@@ -78,6 +78,7 @@ assess/Resondi_Concept_Note_PSC_XI_Assessment.docx
 build/accept/build_guide.py
 build/ai_disclosure/build_ai_disclosure.py
 build/app_ui/make_ui_figures.py
+build/business_plan/build_business_plan.py
 build/chapters-dec/build.py
 build/chapters-dec/c1.py
 build/chapters-dec/c2.py
@@ -199,6 +200,7 @@ build/imrad/build_imrad.py
 build/imrad/build_open_items.py
 build/imrad/jamovi-output.txt
 build/imrad/jamovi_figures.R
+build/imrad/label_jamovi_axes.py
 build/imradfig/anatfigs.py
 build/imradfig/blocks.py
 build/imradfig/device.py
@@ -252,10 +254,15 @@ build/srcfix/install_2026_11_06.py
 build/stats/build_jamovi_guide.py
 build/style/final_fixes.py
 build/style/fixes_2026_12_05.py
+build/style/fixes_2026_12_05b.py
 build/style/house_style.py
 build/style/review_fixes.py
 build/style/rose_tables.py
 build/style/two_column.py
+business-plan/GUIDE-MAP.md
+business-plan/README.md
+business-plan/Resondi-Business-Plan-2026-12-05.docx
+business-plan/Resondi-Business-Plan-2026-12-05.pdf
 chapters/Resondi-Chapters-1-5-Changes-2026-12-04.docx
 data/83-page-paper-extracted-text.txt
 data/dataset920.csv
@@ -351,6 +358,11 @@ figures/slide_results.png
 figures/ui1_patient.png
 figures/ui2_records.png
 figures/ui3_practitioner.png
+figures/business-plan/bp-cumulative-contribution.png
+figures/business-plan/bp-org-chart.png
+figures/business-plan/bp-seed-allocation.png
+figures/business-plan/logo-mark.png
+figures/business-plan/logo-wordmark.png
 figures/paperfix/Figure-4.4-Response-Time.png
 figures/paperfix/Figure-4.6-Classification-Agreement.png
 figures/paperfix/Figure-4.7-Signal-Strength.png
@@ -406,6 +418,8 @@ Final Papers/RESONDI - C5.docx
 Final Papers/RESONDI - C5.pdf
 Final Papers/Resondi-AI-Usage-Disclosure-2026-12-05.docx
 Final Papers/Resondi-AI-Usage-Disclosure-2026-12-05.pdf
+Final Papers/Resondi-Business-Plan-2026-12-05.docx
+Final Papers/Resondi-Business-Plan-2026-12-05.pdf
 Final Papers/Resondi-IMRaD-Heart-and-Lung-FINAL.docx
 Final Papers/Resondi-IMRaD-Heart-and-Lung-FINAL.pdf
 Final Papers/Resondi-Research-Plan-Heart-and-Lung-FINAL.docx

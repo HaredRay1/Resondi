@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { useT, useLanguage } from "@/lib/i18n";
-import { seesAllResults, reviewedSessionIds, isReviewed, gateText } from "@/lib/reviewGate";
+import { seesAllResults, reviewedSessionIds, isReviewed, wasReviewed, gateText } from "@/lib/reviewGate";
 import { base44 } from "@/api/base44Client";
 import StatusBadge from "@/components/brand/StatusBadge";
 import ModeIdentity from "@/components/brand/ModeIdentity";
@@ -23,6 +23,7 @@ const MODES = ["lung", "heart"];
 // practitioner has reviewed that recording (src/lib/reviewGate.js); before
 // that the site reads "Result after review". A site reviewed without an
 // analysis is not analysed afterwards, so no unreviewed result appears.
+// A site whose latest review is Requires Further Review stays hidden.
 
 export default function ExamSummary() {
   const { groupId } = useParams();
@@ -104,7 +105,8 @@ export default function ExamSummary() {
 
   const seesAll = seesAllResults(user);
   const showFor = (s) => seesAll || isReviewed(s, reviewedIds);
-  const canRunFor = (s) => seesAll || !isReviewed(s, reviewedIds);
+  // No new analysis after any review, including one on hold.
+  const canRunFor = (s) => seesAll || (!wasReviewed(s) && !reviewedIds.has(s.id) && !reviewedIds.held?.has(s.id));
 
   const runAll = async () => {
     setRunningAll(true);

@@ -455,8 +455,12 @@ t4 = table(c._p, [
                          "kernel 3), max pooling, dropout 0.25; dense softmax over 4 classes"],
     ["Fusion network", "One CNN branch per representation; 64 features per branch concatenated (3 × 64); dense layer; "
                        "softmax over 4 classes (about 190,000 parameters)"],
-    ["Training", "Adam optimizer, learning rate 0.001; class weighting; early stopping on the validation subset; "
-                 "three random seeds (11, 22, 33) per configuration"],
+    # 5 Dec 2026 (reviewer): the scripts use AdamW with weight decay and a cosine schedule (fusion.py, cv.py,
+    # experiment.py); band-limiting, leveling and per-corpus normalization were used from the SPRSound round on.
+    ["Band-limiting and leveling", "Second round (with SPRSound): each window cut to 100–3,900 Hz and leveled to "
+                                   "−20 dBFS RMS; features normalized separately for each corpus"],
+    ["Training", "AdamW optimizer, learning rate 0.001, weight decay 0.001, cosine learning-rate schedule; class "
+                 "weighting; early stopping on the validation subset; three random seeds (11, 22, 33) per configuration"],
     ["Output", "Crackles, Healthy, Wheezing, Wheezing with Crackles; window scores averaged per respiratory cycle"],
     ["Deployment", "Edge Impulse int8 WebAssembly library loaded by the platform; a fusion model would need an ONNX or "
                    "custom-block route, because Edge Impulse has no chromagram block"],
@@ -887,7 +891,7 @@ para("The representations failed in different places, which is the condition und
      f"the combined Wheezing with Crackles class reliably; the best recall for it was "
      f"{max(FM[r]['recall'][3] for r in FORD)*100:.1f} percent ({FN[_top[3]]}).")
 tab("Table 13", "Per-Class Test Recall of the Individual and Fusion Models",
-    [["Model", "Crackles", "Healthy", "Wheezing", "Wheezing with Crackles", "Specificity for Healthy"]] +
+    [["Model", "Crackles", "Healthy", "Wheezing", "Wheezing with Crackles", "ICBHI specificity (= Healthy recall)"]] +
     [[FN[r]] + [f"{x*100:.1f}%" for x in FM[r]["recall"]] + [f"{FM[r]['icbhi_sp']*100:.1f}%"] for r in FORD],
     [2.2, 0.8, 0.8, 0.8, 1.2, 1.0],
     "Recall is the share of each class's test cycles classified correctly. The class sizes are Crackles 268, Healthy "
@@ -1863,6 +1867,10 @@ print("  spelling:", final_fixes.spelling(D, [
 # 5 Dec 2026: fixes from the five-reviewer check (build/style/fixes_2026_12_05.py).
 import fixes_2026_12_05  # noqa: E402
 print("  reviewer fixes:", final_fixes.apply(D, fixes_2026_12_05.PLAN))
+# 5 Dec 2026: second round of reviewer fixes (build/style/fixes_2026_12_05b.py).
+import fixes_2026_12_05b  # noqa: E402
+print("  reviewer fixes (2):", final_fixes.apply(D, fixes_2026_12_05b.PLAN))
+print("  layout (2):", fixes_2026_12_05b.plan_layout(D))
 # 5 Dec 2026 (user): tables in the same rose style as Chapter 4.
 import rose_tables  # noqa: E402
 print("  rose tables:", rose_tables.apply(D))

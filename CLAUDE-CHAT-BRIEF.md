@@ -1,4 +1,4 @@
-# Resondi: current state, for a Claude chat session (15 November 2026)
+# Resondi: current state, for a Claude chat session (15 November 2026, kept current to 5 December 2026)
 
 This is a one-file summary of the whole project, written on 15 November 2026 from the project folder. It is the
 **newest** status file. Where it disagrees with `CLAUDE.md` or `HANDOFF-2026-11-10-model.md`, this file wins. On
@@ -70,9 +70,15 @@ Keep it current: any Claude Code session that changes the project's state update
 - Details: `app-changes/patient-redesign-2026-12-01.md`.
 - Next: the Trends page, the long recording page, the profile.
 
-**5 Dec, app safety gating (SAVED, NOT PUBLISHED; checkpoint `6b1322e257bbc6268f2e9679`, live still `6b0f3dce...`):** after the clinical reviewer's finding (user: "for the app safety, change the app"), patients see AI results and exercise plans only after a practitioner reviews the recording; a flagged murmur gets no automatic activity plan; practitioners can "Mark as reviewed". The papers (5 Dec rebuild) already describe this, so publish after a click-through test. `app-changes/safety-gating-2026-12-05.md`.
+**5 Dec, app safety gating (PUBLISHED 14:24 PHT, checkpoint `6b13adbf9fbff20da433c84c`; then 15:21 PHT, checkpoint `6b13bab4df591e6add680b15`, the live version; restore point `6b0f3dcecbe47abde5451301`):** after the clinical reviewer's finding (user: "for the app safety, change the app"), patients see AI results and exercise plans only after a practitioner reviews the recording; a flagged murmur gets no automatic activity plan; practitioners can "Mark as reviewed". A recording whose latest review asks for further review stays hidden from the patient, with the practitioner's note shown (user: "keep needs review hidden"). The heart same-site comparison now shows heart rate and the murmur flag ("Result after review" before review). Tested by AI agents as the test patient and test practitioner (the user signed in each time): patient side, murmur no-plan, Mark as reviewed (on live; it fails on the preview, which calls the published functions) and patient release all PASS. Test data: ICBHI 149_1b1_Al and CirCor 49627_AV on the test patient. Open: "Severity · Normal" label on lung results; Trends "Improving" wording; held page's top card and comparison card; "Approved" badge after Mark as reviewed; old "AUSCULTA" example file name on the transfer page; AI observations worded too strongly. `app-changes/safety-gating-2026-12-05.md`.
 
 **5 Dec, five-reviewer check of the final papers:** methods, citations, consistency, clinical/ethics, writing; every finding verified and fixed (`build/style/fixes_2026_12_05.py`); team questions listed for the student.
+
+**5 Dec, afternoon:**
+- **Second paper check:** three agents (IMRaD; plan; Chapters 1-5) found 1/5/9, 1/3/16 and 1/5/11 (critical/important/minor); all 47 verified and fixed (user: "yes, fix the paper findings too"; `build/style/fixes_2026_12_05b.py`). Final Papers: IMRaD 41 pages, plan 76, chapters 10/48/14/19/8.
+- **Business plan:** `Final Papers/Resondi-Business-Plan-2026-12-05` (27 pages), AI-drafted from the 14 template photos the user supplied, every peso figure from `build/finpack/model.py`, checked by two reviewer agents, about 40 fixes. Vision, mission, tagline, Year 1 operating assumptions and the seed's balance-sheet treatment are AI drafts, marked as such; same-site comparison kept in Clinical pending the team; unknowns written "not recorded". `business-plan/README.md`, `business-plan/GUIDE-MAP.md` (team questions).
+- **App screenshots** in IMRaD Figures 13-15 and Chapter 4 Figures 10-12 retaken from the published app (test accounts, masked; administrator panel dropped).
+- **AI usage disclosure** updated to the late afternoon of 5 Dec (9 pages, also in `Final Papers/`); compiled PDF **215 pages**.
 
 **2 Dec, app (PUBLISHED 05:36 PHT, checkpoint `6b0f3dcecbe47abde5451301`; restore point `6b0e9c2db3b5ab11e28a5725`):**
 - A drop-down shows the model's score for each of the four sound patterns, captioned "Model score (not accuracy)". It is on the patient recording page, the practitioner review card and the exam summary.
@@ -94,7 +100,7 @@ Keep it current: any Claude Code session that changes the project's state update
 |---|---|
 | `Resondi-IMRaD-Heart-and-Lung-FINAL` (.docx, .pdf) | **The IMRaD paper, 39 pages, two columns**, covering lung and heart. Title: *Resondi: An IoT-Based AI-Assisted Auscultation Instrument for Cardiopulmonary Monitoring, Longitudinal Tracking, and Rehabilitation-Support System*. The introduction lists 8 research questions (3 removed on 4 Dec, see section 3); the Results answer them in order, one heading each, then give "Results by Objective" for the nine objectives. It has a 250-word abstract. |
 | `Resondi-Research-Plan-Heart-and-Lung-FINAL` (.docx, .pdf) | **The research plan, 75 pages**, revised from Ahnycca's original. Sections: A Rationale, B Research Questions (numbered 1–11), C Hypotheses, Goals and Expected Outcomes, D Procedures, E Risk and Safety, F Data Analysis, G Results and Discussion, H Bibliography. Its 47 changes from the original are listed in `research-plan/…Revision-Log…`. |
-| `Resondi-Compiled-RSTF-FINAL.pdf` | **The full submission, 208 pages**, with bookmarks. Order: title page, checklist and contents; I. Research Plan; II. ISEF Forms (the signed set, the 25 Nov AI disclosure, and last year's paper *SmartSteth* (2025) after Form 7); III. ISEF Abstract; IV. the IMRaD; V. Project Data Book (the scanned logbook, 13 pages, added 15 Nov; 20 Jul to 28 Aug, the dates both papers now use; the signed Form 1A says 17 Jul to 20 Aug); VI. SRC Evaluation. **It contains phone numbers and e-mail addresses from the ISEF forms. Do not share it.** |
+| `Resondi-Compiled-RSTF-FINAL.pdf` | **The full submission, 215 pages (5 Dec)**, with bookmarks. Order: title page, checklist and contents; I. Research Plan; II. ISEF Forms (the signed set, the 5 Dec AI disclosure, and last year's paper *SmartSteth* (2025) after Form 7); III. ISEF Abstract; IV. the IMRaD; V. Project Data Book (the scanned logbook, 13 pages, added 15 Nov; 20 Jul to 28 Aug, the dates both papers now use; the signed Form 1A says 17 Jul to 20 Aug); VI. SRC Evaluation. **It contains phone numbers and e-mail addresses from the ISEF forms. Do not share it.** |
 | `Resondi-AI-Usage-Disclosure-2026-12-05` | What AI did and did not do in the project. Ahnycca still has to read it and correct it. |
 
 **Format of both papers** (set 14–15 November at Ahnycca's request):
@@ -191,6 +197,10 @@ the murmur result as 80%.
 
 ## 5. The live app
 
+- **Live version (5 Dec 15:21 PHT):** checkpoint `6b13bab4df591e6add680b15`; restore point `6b0f3dcecbe47abde5451301`.
+- **Safety gating (5 Dec):** a patient sees an AI result or exercise plan only after a practitioner has reviewed the
+  recording; a "further review" decision keeps it hidden (the note is shown); a flagged murmur gets no automatic
+  activity plan; practitioners can "Mark as reviewed". `app-changes/safety-gating-2026-12-05.md`.
 - **Lung analysis:** the fusion network runs in the browser (13 November).
 - **Heart analysis:** "Analyse heart sound" gives the heart rate and a murmur flag, with on-screen caveats. It was
   published on 14 November together with the device Wi-Fi transfer page.
@@ -301,7 +311,8 @@ patients, while the IMRaD analyses n = 27.
   - `imrad/` and `research-plan/`: working copies, fill-ins and the revision log.
   - `model-rebuild/results/`: every model result.
   - `app-changes/`: every app change.
-  - `Final Papers/`: the final Chapters 1–5, the final IMRaD and the final research plan (Word + PDF), for the team's
+  - `Final Papers/`: the final Chapters 1–5, the final IMRaD and the final research plan (Word + PDF), plus the AI usage
+    disclosure and (since 5 Dec) the business plan (`business-plan/` holds the builder's output and `GUIDE-MAP.md`), for the team's
     **research subject** (not the DICT competition; user, 4 Dec). The chapters, revised in the team's format (4 Dec):
     8 research questions, past tense, Chapter 4 results and Chapter 5 written from the IMRaD, reference list of 20
     sources checked online. Builder `build/chapters-dec/build.py`; change log in `chapters/`. The team's Google

@@ -1108,33 +1108,42 @@ para("The platform's user interface is a web application in English and Filipino
      "can be exported as a PDF report.", first=0)
 
 # 18 Nov 2026 (user: "in theirs, they have the app ui in the results and discussion"): the application's
-# screens, captured from the live app at phone size; names, ages and file names masked (build/app_ui/).
-para("Figure 13 shows the screens a patient uses. The welcome screen states, before sign-in, that the analysis is"
-     " a screening aid produced by a model that has not completed clinical validation. The dashboard offers the "
-     "two modes, Lung Auscultation and Heart Auscultation, each with its own placement guide. A full examination "
-     "is chosen as the standard seven lung sites or the full cardiopulmonary set of twelve sites, and the guides "
-     "number each site on a body diagram, from the trachea through the six lung fields and from the aortic area "
-     "to the mitral area, with the landmark and what to listen for at each.", first=0)
-FIG(11, "Patient Screens of the Resondi Application", "ui1_patient.png", 6.3,
-    note="Captured from the live application at phone size; the patient's name is masked.")
-para("Figure 14 shows how recordings enter the platform and are kept. The transfer page walks the user through "
-     "joining the device's RESONDI_WIFI network, downloading the recordings from the device page at "
-     "192.168.4.1 and uploading them once the phone is back online. The history lists every recording by site and "
-     "shows whether it has been sent to a practitioner; each recording opens to its audio and its sound analysis; "
-     "and the trend view plots a recording score from 0 to 100 over time, which the screen itself describes as a "
-     "tracking summary of the model's classification, not a medical assessment of lung function.", first=0)
-FIG(12, "Recording Transfer, History, Result and Trend Screens", "ui2_records.png", 6.3,
-    note="Captured from the live application at phone size; the recording's file name is masked.")
-para("Figure 15 shows the practitioner and administrator side. A verified practitioner sees the recordings "
-     "waiting for review and the patients assigned to them; a patient's record shows the profile and every "
-     "recording with its analysis, labelled as a model score rather than an accuracy and, for recordings scored by"
-     " the withdrawn first model, marked as such. The practitioner approves, disapproves or requests further "
-     "review of each recommended breathing exercise before the patient can start it. The administrator manages "
-     "accounts, verifies practitioners' credentials and reviews an activity log, and is stated on screen not to "
-     "act as a medical practitioner.", first=0)
-FIG(13, "Practitioner and Administrator Screens", "ui3_practitioner.png", 6.3,
-    note="Captured from the live application at phone size; account and patient names and the patient's age are "
-         "masked.")
+# screens at phone size; names, ages and file names masked (build/app_ui/). Retaken 5 Dec 2026 after the safety-gating
+# publish (results and plans shown to the patient only after practitioner review).
+para("Figure 13 shows the screens a patient uses. The welcome screen states at its foot, before sign-in, that the "
+     "analysis is a screening aid produced by a model that has not completed clinical validation. The dashboard shows "
+     "the exercise plan a practitioner has approved, with the practitioner's note, and the two modes, lung recording at"
+     " seven sites and heart recording at five. A full examination is chosen as the standard seven lung sites or the "
+     "full cardiopulmonary set of twelve, and the guides number each site on a body diagram with the landmark and what "
+     "to listen for at each.", first=0)
+FIG(11, "Patient Screens of the Resondi Application", "ui1_patient.png", 5.4,
+    note="Captured from the application on 5 December 2026 at phone size (375 by 812 pixels), signed in as a test "
+         "patient account; no name appears on these screens.")
+para("Figure 14 shows how recordings enter the platform and how results reach the patient. The transfer page walks "
+     "the user through joining the device's RESONDI_WIFI network, downloading the recordings from the device page at "
+     "192.168.4.1 and uploading them once the phone is back online. The history lists every recording by site and mode"
+     " with its review status. A patient sees a recording's result only after a practitioner has reviewed it: the "
+     "reviewed heart recording shows the estimated heart rate, the murmur screen and a comparison with the earlier "
+     "recording at the same site, while a recording that the practitioner has not released shows only that the result"
+     " will appear after review. The trend view plots a recording score from 0 to 100 over time for lung recordings, "
+     "which the screen itself describes as a tracking summary of the model's classification, not a medical assessment "
+     "of lung function.", first=0)
+FIG(12, "Recording Transfer, History, Result and Trend Screens", "ui2_records.png", 5.6,
+    note="Captured from the application on 5 December 2026 at phone size, signed in as a test patient account. Panel "
+         "(c) is a heart recording after practitioner review; panel (d) is a heart recording the practitioner marked "
+         "for further review, whose result is held. The recordings are public dataset recordings uploaded for testing, "
+         "and the file name is masked.")
+para("Figure 15 shows the practitioner side. A verified practitioner sees the recordings waiting for review and the "
+     "patients assigned to them; a patient's record shows the profile and every recording with its analysis, the lung "
+     "analysis labelled as a model score rather than an accuracy. For a heart recording the practitioner sees the "
+     "estimated heart rate and the murmur screen; when a possible murmur is flagged, no exercise plan is suggested "
+     "automatically, and the practitioner's note to the patient takes its place. The practitioner approves, "
+     "disapproves or requests further review of each recommended exercise before the patient can start it. The "
+     "administrator, whose screens are not shown, manages accounts, verifies practitioners' credentials and reviews an"
+     " activity log.", first=0)
+FIG(13, "Practitioner Screens", "ui3_practitioner.png", 5.2,
+    note="Captured from the application on 5 December 2026 at phone size, signed in as a test practitioner account; "
+         "the test patient's name, age and sex are masked.")
 
 H2("Research Question 4: Specifications and Performance of the Sound Analysis System")
 para("The analysis system preprocesses audio to 16 kHz mono and cuts it into 1-second "
@@ -2041,8 +2050,8 @@ print("  final fixes:", final_fixes.apply(doc, [
      "patient-level condition labels (asthma, bronchiolitis, pneumonia, and healthy; the 793 of 920 recordings from "
      "patients with chronic obstructive pulmonary disease fall under none of these, and how they were labelled was not "
      "recorded)"),
-    ("approves, disapproves or requests further review of each recommended breathing exercise",
-     "approves, disapproves or returns for further review each recommended breathing exercise"),
+    ("approves, disapproves or requests further review of each recommended exercise",
+     "approves, disapproves or returns for further review each recommended exercise"),
     ("presents the result to a practitioner for confirmation", "presents the result to a practitioner for review"),
     ("capture writes to local storage and synchronises later", "capture writes to local storage and is transferred later"),
     ("so those patients are routed to the quality pathway rather than treated as a class.",
@@ -2130,6 +2139,9 @@ print("  final fixes:", final_fixes.apply(doc, [
 # 5 Dec 2026: fixes from the five-reviewer check (build/style/fixes_2026_12_05.py).
 import fixes_2026_12_05  # noqa: E402
 print("  reviewer fixes:", final_fixes.apply(doc, fixes_2026_12_05.IMRAD))
+# 5 Dec 2026: second round of reviewer fixes (build/style/fixes_2026_12_05b.py).
+import fixes_2026_12_05b  # noqa: E402
+print("  reviewer fixes (2):", final_fixes.apply(doc, fixes_2026_12_05b.IMRAD))
 print("  lead-ins:", fixes_2026_12_05.add_lead_ins(doc))
 print("  cost header:", fixes_2026_12_05.cost_table_header(doc))
 # 5 Dec 2026 (user): tables in the same rose style as Chapter 4.

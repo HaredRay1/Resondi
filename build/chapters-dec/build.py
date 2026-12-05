@@ -45,7 +45,7 @@ COLS = [
                  "2. Preprocessing: 16 kHz, band-limiting, normalization, 1-second windows",
                  "3. MFCC, spectrogram and chromagram; three-branch CNN fusion model; heart timing and murmur models",
                  "4. Mean, SD, weighted mean, Cronbach's alpha; Wilson interval and exact binomial test",
-                 "5. Balanced accuracy with patient bootstrap CIs; McNemar's exact test for added noise (0.05 level)"]),
+                 "5. Balanced accuracy with patient bootstrap CIs; McNemar's exact and Wilcoxon signed-rank tests for added noise (0.05 level)"]),
     ("Output", ["1. A documented Resondi smart stethoscope and platform with guided auscultation at seven lung and five cardiac sites",
                 "2. Recording quality and response times",
                 "3. Performance of the lung and heart sound models",
