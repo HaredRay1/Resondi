@@ -261,7 +261,7 @@ patients, while the IMRaD analyses n = 27.
 **Part B, before the fair** (17 items):
 
 - **Decisions:**
-  - APA or MLA: the fair's form says MLA; both papers use APA.
+  - APA or MLA: **decided 5 Dec (user): APA**, which all the papers already use.
   - Genelyn O. Bautista's two roles: she is listed as an adviser and also signed as the IRB nurse.
 - **Form fixes:**
   - Form 1A item 10.

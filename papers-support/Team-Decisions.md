@@ -38,6 +38,7 @@ answer under the item, and AI can carry it through the papers or the app.
 ### 5. Citation style
 - **Question:** The fair's form says MLA. Both papers use APA.
 - **Recommendation:** ask the fair or the adviser which style is required before changing anything.
+- **DECIDED 5 Dec 2026 (user): APA.** All the papers already use APA, so nothing changes.
 
 ## B. The app
 
