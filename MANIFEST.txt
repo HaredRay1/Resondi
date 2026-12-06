@@ -1,4 +1,4 @@
-Every file in the Resondi folder on 05 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
+Every file in the Resondi folder on 06 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
 
 .gitignore
 CLAUDE-CHAT-BRIEF.md
@@ -255,6 +255,7 @@ build/paradigm/build_paradigm.py
 build/qa/build_qa.py
 build/qa/part5.py
 build/qa/part_model.py
+build/qa_defense/build_qa_defense.py
 build/qa_tech/gen.py
 build/researchplan/build_plan.py
 build/researchplan/drop_unanswered.py
@@ -924,6 +925,8 @@ notes/Templates/Meeting.md
 papers-support/README.md
 papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.docx
 papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.pdf
+papers-support/Resondi-Defense-QA-Guide.docx
+papers-support/Resondi-Defense-QA-Guide.pdf
 papers-support/Resondi-Title-Page-and-Contents-FINAL.pdf
 papers-support/Team-Decisions.md
 pricing/subscription-tiers-spec.md

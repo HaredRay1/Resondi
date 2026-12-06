@@ -46,3 +46,5 @@ The lung-only versions are in `../imrad/old-lung-only/` and `../research-plan/ol
 - the heart models run in the app (published 14 Nov);
 - they went in before the device test the plan had put first;
 - every heart result in the app is marked as a screening aid.
+
+- `Resondi-Defense-QA-Guide.docx/.pdf` (6 Dec 2026): 41 likely defense questions with short answers, numbers to know, never-say list and items to settle first. For the team only, not part of the submission. Builder: `build/qa_defense/build_qa_defense.py`; every figure is from the final papers, so rebuild it if a paper changes.
