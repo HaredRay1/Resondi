@@ -86,7 +86,7 @@ Keep it current: any Claude Code session that changes the project's state update
 - **PUBLISHED 19 Dec 17:15 PHT** (user: "publish"): checkpoint `6b264b1bba1cf2f3a33d933e` holds the 5 Dec late-evening fixes plus today's page change and a build fix. Restore point `6b13e78b`.
 - **Paper fixes are proposed, not applied:** `papers-support/Paper-Fixes-Proposed-2026-12-19.md` (18 items; the user picks which to apply).
 
-**19 Dec, front-end motion (SAVED, NOT PUBLISHED, checkpoint `6b26502ad400ff287e25c16e`):** four agents gave Tibok a new animation engine (13 moods, pointer follow, tap reaction, heartbeat) and added purposeful motion to the patient, welcome/auth/shell and practitioner/admin screens. Tibok never reacts to a result. The welcome example no longer says "Healthy". See `app-changes/frontend-motion-2026-12-19.md`.
+**19 Dec, front-end motion (SAVED, NOT PUBLISHED, checkpoint `6b26502ad400ff287e25c16e`):** four agents gave Tibok a new animation engine (13 moods, pointer follow, tap reaction, heartbeat) and added purposeful motion to the patient, welcome/auth/shell and practitioner/admin screens. Tibok never reacts to a result. The welcome example card now says "Status: Sent for review" instead of "Pattern: Healthy" (user's choice). See `app-changes/frontend-motion-2026-12-19.md`.
 
 **5 Dec, five-reviewer check of the final papers:** methods, citations, consistency, clinical/ethics, writing; every finding verified and fixed (`build/style/fixes_2026_12_05.py`); team questions listed for the student.
 

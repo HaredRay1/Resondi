@@ -4,7 +4,7 @@ The user asked: "can you make it more better, front end wise. I want the stethos
 
 Four agents worked in parallel, each owning separate files. The shared brief set the design rules (unslop look kept, reduced motion respected, 375 px) and the safety rules (Tibok never reacts to a result; nothing about what is shown or hidden changes; no new claims).
 
-- **Checkpoint:** `6b26502ad400ff287e25c16e`.
+- **Checkpoint:** `6b26502ad400ff287e25c16e`, then `6b266a767b8d08b06338ad18` (welcome example card wording).
 - **Live:** still `6b264b1bba1cf2f3a33d933e`, which is the restore point.
 - **Build:** the full production build passes (`vite build`, 115 assets). eslint reports only unused imports, most of them older.
 - **Not seen on screen:** the preview needs the owner's Base44 sign-in, so the new motion has not been looked at in a browser. Look at it in the Base44 editor preview before publishing.
@@ -55,7 +55,7 @@ One animation clock per Tibok, with springs and no React re-render per frame. It
   - Tibok is bigger, drops in, waves, follows the pointer, responds to taps and has the heartbeat.
   - The headline and buttons rise in a stagger.
   - The radial gradient and the endless shine and float loops were removed.
-  - The example card no longer says "Pattern: Healthy". It now says "AI flag: No crackle or wheeze" (Filipino "Walang crackle o wheeze").
+  - The example card no longer says "Pattern: Healthy". After a first change to "AI flag: No crackle or wheeze", the user chose **"Status: Sent for review"** (Filipino "Ipinadala para suriin"), so the card shows no AI result at all (checkpoint `6b266a767b8d08b06338ad18`).
 - **Login and Register:**
   - Tibok nods when an email or password becomes valid, follows the pointer, and keeps covering its eyes during the password.
   - Register's step slide direction was fixed.
