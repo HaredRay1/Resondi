@@ -1,0 +1,28 @@
+--- a/base44/functions/verifyAdminAccess/entry.ts
++++ b/base44/functions/verifyAdminAccess/entry.ts
+@@ -36,6 +36,25 @@
+     }
+ 
+     const sr = base44.asServiceRole;
++
++    // 19 Dec 2026 (expert review): the password alone no longer makes an account an
++    // admin. Sign-up is open, so any new account could guess it. Only user IDs listed
++    // in the ADMIN_USER_IDS secret (comma-separated) may be granted the role, and the
++    // password is then a second check. With no list set, nobody new can be granted it;
++    // accounts that are already admins keep the role.
++    let allowed = [];
++    try { allowed = String(secrets.get('ADMIN_USER_IDS') || '').split(',').map((s) => s.trim()).filter(Boolean); } catch (_) { allowed = []; }
++    if (!allowed.includes(user.id)) {
++      await sr.entities.AuditLog.create({
++        actor_id: user.id,
++        actor_name: user.full_name,
++        actor_role: user.app_role || 'unset',
++        action: 'admin_access_denied',
++        details: 'Account not on the admin allowlist',
++      });
++      return Response.json({ success: false }, { status: 403 });
++    }
++
+     if ((await recentFailures(sr, user.id)) >= MAX_FAILS) {
+       return Response.json({ success: false, error: 'too_many_attempts', retry_after_minutes: 15 }, { status: 429 });
+     }

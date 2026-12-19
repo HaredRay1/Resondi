@@ -1,0 +1,38 @@
+{
+ "g1_seed33": {
+  "balanced": 0.5723057133536935,
+  "per_class": {
+   "Crackles": 0.5305755395683454,
+   "Healthy": 0.6988636363636364,
+   "Wheezing": 0.5486725663716814,
+   "Wheezing with Crackles": 0.5111111111111111
+  }
+ },
+ "g1_ensemble3": {
+  "balanced": 0.5630286258975523,
+  "per_class": {
+   "Crackles": 0.5539568345323741,
+   "Healthy": 0.6871448863636364,
+   "Wheezing": 0.5221238938053098,
+   "Wheezing with Crackles": 0.4888888888888889
+  }
+ },
+ "g0_seed33": {
+  "balanced": 0.4035917131891832,
+  "per_class": {
+   "Crackles": 0.5377697841726619,
+   "Healthy": 0.04296875,
+   "Wheezing": 0.4336283185840708,
+   "Wheezing with Crackles": 0.6
+  }
+ },
+ "g0_ensemble3": {
+  "balanced": 0.36678620548854557,
+  "per_class": {
+   "Crackles": 0.37410071942446044,
+   "Healthy": 0.032670454545454544,
+   "Wheezing": 0.415929203539823,
+   "Wheezing with Crackles": 0.6444444444444445
+  }
+ }
+}

@@ -1,4 +1,4 @@
-Every file in the Resondi folder on 06 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
+Every file in the Resondi folder on 19 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
 
 .gitignore
 CLAUDE-CHAT-BRIEF.md
@@ -33,6 +33,7 @@ app-changes/heart-models-v1.md
 app-changes/HeartAnalysisCard.jsx
 app-changes/model-4-class-labels.md
 app-changes/patient-redesign-2026-12-01.md
+app-changes/review-fixes-2026-12-19.md
 app-changes/safety-gating-2026-12-05.md
 app-changes/scores-and-exercise-order-2026-12-02.md
 app-changes/seven-sites.md
@@ -78,6 +79,9 @@ app-changes/exercises-rebuild-2026-11-30-src/src/pages/practitioner/Practitioner
 app-changes/patient-redesign-2026-12-01-src/src/components/patient/PlanCard.jsx
 app-changes/patient-redesign-2026-12-01-src/src/pages/patient/PatientDashboard.jsx
 app-changes/patient-redesign-2026-12-01-src/src/pages/patient/RecordingHistory.jsx
+app-changes/review-fixes-2026-12-19/assessSeverity.entry.ts
+app-changes/review-fixes-2026-12-19/SessionDetail.patch
+app-changes/review-fixes-2026-12-19/verifyAdminAccess.patch
 app-changes/safety-gating-2026-12-05/base44/entities/AIRecommendation.jsonc
 app-changes/safety-gating-2026-12-05/base44/functions/submitPractitionerReview/entry.ts
 app-changes/safety-gating-2026-12-05/src/components/brand/ (empty)
@@ -649,6 +653,10 @@ model-rebuild/results/leakage-demo.md
 model-rebuild/results/live-app-device-test-2026-11-10.md
 model-rebuild/results/live-app-device-test-fusion-2026-11-13.md
 model-rebuild/results/prespec-icbhi-sprs-round.md
+model-rebuild/results/review-check-heart_twins.json
+model-rebuild/results/review-check-kappa.json
+model-rebuild/results/review-check-sprs_appnorm.json
+model-rebuild/results/review-checks-2026-12-19.md
 model-rebuild/results/sprs-summary.json
 model-rebuild/results/test-report-model-wider.json
 model-rebuild/results/test-report-model-wider.txt
@@ -736,6 +744,10 @@ model-rebuild/scripts/run_sprs_full.cmd
 model-rebuild/scripts/run_sprs_round.cmd
 model-rebuild/scripts/test_saved.py
 model-rebuild/scripts/train.py
+model-rebuild/scripts/review_checks/ci.py
+model-rebuild/scripts/review_checks/heart_twins.py
+model-rebuild/scripts/review_checks/kappa.py
+model-rebuild/scripts/review_checks/sprs_appnorm.py
 model-rebuild/work/features_test.npz
 model-rebuild/work/features_train.npz
 model-rebuild/work/features_validation.npz
@@ -916,17 +928,20 @@ notes/Daily/2026-12-01.md
 notes/Daily/2026-12-02.md
 notes/Daily/2026-12-04.md
 notes/Daily/2026-12-05.md
+notes/Daily/2026-12-19.md
 notes/Inbox/.gitkeep
 notes/Inbox/Untitled.md
 notes/Templates/App change.md
 notes/Templates/Daily note.md
 notes/Templates/Experiment log.md
 notes/Templates/Meeting.md
+papers-support/Paper-Fixes-Proposed-2026-12-19.md
 papers-support/README.md
 papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.docx
 papers-support/Resondi-AI-Usage-Disclosure-2026-12-05.pdf
 papers-support/Resondi-Defense-QA-Guide.docx
 papers-support/Resondi-Defense-QA-Guide.pdf
+papers-support/Resondi-Expert-Review-2026-12-19.md
 papers-support/Resondi-Title-Page-and-Contents-FINAL.pdf
 papers-support/Team-Decisions.md
 pricing/subscription-tiers-spec.md

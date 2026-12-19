@@ -1,0 +1,29 @@
+--- a/src/pages/patient/SessionDetail.jsx
++++ b/src/pages/patient/SessionDetail.jsx
+@@ -218,7 +218,8 @@
+       const confidence = Math.min(99, Math.round((top?.value ?? 0) * 100));
+       const classification = mapClassification(label);
+ 
+-      // LLM-based severity + observations, with rule-based fallback
++      // Rule-based flag + fixed-text note from the classifier output only (19 Dec 2026:
++      // no language model, no patient data sent; see base44/functions/assessSeverity).
+       let severity = deriveSeverity(classification, confidence);
+       let obs = results.map((r) => `${r.label}: ${(r.value * 100).toFixed(0)}%`).join("; ");
+       let ageForPlan = null;
+@@ -227,16 +228,9 @@
+         const profiles = await base44.entities.PatientProfile.filter({ created_by_id: user.id });
+         const profile = profiles[0];
+         ageForPlan = profile?.age ?? null;
+-        const historyText = (answers) =>
+-          (answers || []).map((a) => `${trHistory(t, a.question)}: ${trHistory(t, a.answer)}`).join("; ");
+         const res = await base44.functions.invoke("assessSeverity", {
+           classification,
+           confidence,
+-          symptoms: session.symptoms || "",
+-          age: profile?.age,
+-          sex: profile?.sex || "",
+-          medicalHistory: historyText(profile?.medical_history_answers),
+-          familyHistory: historyText(profile?.family_history_answers),
+           language: lang,
+         });
+         if (res.data?.severity) severity = res.data.severity;

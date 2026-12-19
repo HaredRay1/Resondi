@@ -48,3 +48,5 @@ The lung-only versions are in `../imrad/old-lung-only/` and `../research-plan/ol
 - every heart result in the app is marked as a screening aid.
 
 - `Resondi-Defense-QA-Guide.docx/.pdf` (6 Dec 2026): 41 likely defense questions with short answers, numbers to know, never-say list and items to settle first. For the team only, not part of the submission. Builder: `build/qa_defense/build_qa_defense.py`; every figure is from the final papers, so rebuild it if a paper changes.
+- `Resondi-Expert-Review-2026-12-19.md` (19 Dec 2026): seven AI expert reviewers' findings on the final papers, the app and the business plan, ranked, with fixes, experiments and panel answers.
+- `Paper-Fixes-Proposed-2026-12-19.md` (19 Dec 2026): 18 proposed wording fixes from that review, NOT applied; the team chooses which to apply.
