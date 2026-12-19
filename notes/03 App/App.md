@@ -34,7 +34,8 @@ practitioner review (confirm, change, repeat); English and Filipino; light and d
 | 5 Dec | `6b1322e257bbc6268f2e9679` | safety gating: results and plans shown to patients only after practitioner review; no automatic plan for a flagged murmur; Mark as reviewed (saved; never published on its own, contained in the next two) |
 | 5 Dec 14:24 PHT | `6b13adbf9fbff20da433c84c` | safety gating + needs-review hold: a recording whose latest review asks for further review stays hidden from the patient, the practitioner's note shown ([[safety-gating-2026-12-05]]) (published; restore `6b0f3dce`) |
 | 5 Dec 15:21 PHT | `6b13bab4df591e6add680b15` | + heart same-site comparison (heart rate + murmur flag; "Result after review" before review) (published; restore `6b0f3dce`) |
-| 5 Dec 18:29 PHT | `6b13e78b973ff864fc0a6722` | + wording fixes: "AI flag" label instead of "Severity", Trends "Score change · Higher score", "AI notes on this recording" and screening-language prompt, no AUSCULTA example file name (published, **current**; restore `6b13bab4`; [[app-fixes-2026-12-05]]) |
+| 5 Dec 18:29 PHT | `6b13e78b973ff864fc0a6722` | + wording fixes: "AI flag" label instead of "Severity", Trends "Score change · Higher score", "AI notes on this recording" and screening-language prompt, no AUSCULTA example file name (published; restore `6b13bab4`; [[app-fixes-2026-12-05]]) |
+| 19 Dec 17:15 PHT | `6b264b1bba1cf2f3a33d933e` | + the 5 Dec late-evening fixes (Reviewed badge, held page, device note, transfer button, History PDF, notification title) + 19 Dec review fixes: page stops sending patient history; build fix in DeviceTransfer. Backend (live on save): severity without an AI language model, admin allowlist; demo practitioners pending (published, **current**; restore `6b13e78b`; [[review-fixes-2026-12-19]]) |
 
 ## Open
 - [x] Security limits live 28 Nov: 5 admin password tries per 15 min; 40 AI calls per user per hour

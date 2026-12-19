@@ -1,6 +1,6 @@
 # Remaining app issues, 5 December 2026 (late evening)
 
-**State: SAVED, NOT PUBLISHED.** Publishing needs the user's "publish". Live is still checkpoint `6b13e78b973ff864fc0a6722` (the evening wording fixes).
+**State: PUBLISHED 19 Dec 2026, 17:15 PHT** (user: "publish"), checkpoint `6b264b1bba1cf2f3a33d933e`, together with the 19 Dec review fixes (`review-fixes-2026-12-19.md`). The restore point is `6b13e78b973ff864fc0a6722`. The first deploy attempt failed to build: Tailwind read the regex in `DeviceTransfer.jsx` (`storedFile`) as a CSS class, so the regex was rewritten without brackets.
 
 The user asked (5 Dec): "for the app part, do it. keep recordings. fix alll remaining app isues". The items come from the screenshot agent's report of 5 Dec and `papers-support/Team-Decisions.md` section B. Every changed file is in `app-fixes-2026-12-05b/`. Each file was saved through the code API, then downloaded from the preview server and compared with the local copy line by line: **all 16 are identical, and all compile**.
 

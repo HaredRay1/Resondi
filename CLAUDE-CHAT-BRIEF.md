@@ -82,7 +82,8 @@ Keep it current: any Claude Code session that changes the project's state update
   - `assessSeverity` no longer calls an AI language model and uses no patient data. It is live, because backend functions go live on save.
   - Admin can be granted only to IDs in the `ADMIN_USER_IDS` secret, which is not set, so nobody new can become admin. Live.
   - The two demo practitioners were set to pending, so no verified practitioner remains. Live.
-  - The patient page stops sending history. Saved, NOT published.
+  - The patient page stops sending history.
+- **PUBLISHED 19 Dec 17:15 PHT** (user: "publish"): checkpoint `6b264b1bba1cf2f3a33d933e` holds the 5 Dec late-evening fixes plus today's page change and a build fix. Restore point `6b13e78b`.
 - **Paper fixes are proposed, not applied:** `papers-support/Paper-Fixes-Proposed-2026-12-19.md` (18 items; the user picks which to apply).
 
 **5 Dec, five-reviewer check of the final papers:** methods, citations, consistency, clinical/ethics, writing; every finding verified and fixed (`build/style/fixes_2026_12_05.py`); team questions listed for the student.
@@ -211,7 +212,7 @@ the murmur result as 80%.
 
 ## 5. The live app
 
-- **Live version (5 Dec 18:29 PHT):** checkpoint `6b13e78b973ff864fc0a6722` (wording fixes); restore points `6b13bab4df591e6add680b15` (15:21) and `6b0f3dcecbe47abde5451301` (2 Dec).
+- **Live version (19 Dec 17:15 PHT):** checkpoint `6b264b1bba1cf2f3a33d933e` (5 Dec late-evening fixes + 19 Dec review fixes); before that `6b13e78b973ff864fc0a6722` (wording fixes, now the restore point); restore points `6b13bab4df591e6add680b15` (15:21) and `6b0f3dcecbe47abde5451301` (2 Dec).
 - **Safety gating (5 Dec):** a patient sees an AI result or exercise plan only after a practitioner has reviewed the
   recording; a "further review" decision keeps it hidden (the note is shown); a flagged murmur gets no automatic
   activity plan; practitioners can "Mark as reviewed". `app-changes/safety-gating-2026-12-05.md`.
