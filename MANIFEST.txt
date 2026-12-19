@@ -28,6 +28,7 @@ app-changes/app-fixes-2026-12-05b.md
 app-changes/DeviceTransfer.jsx
 app-changes/end-to-end-test-2026-11-28.md
 app-changes/exercises-rebuild-2026-11-30.md
+app-changes/frontend-motion-2026-12-19.md
 app-changes/fusion-model-v2-and-device-transfer.md
 app-changes/heart-models-v1.md
 app-changes/HeartAnalysisCard.jsx
