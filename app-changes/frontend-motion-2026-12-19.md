@@ -1,11 +1,11 @@
-# Front-end motion and Tibok animation (19 Dec 2026): SAVED, NOT PUBLISHED
+# Front-end motion and Tibok animation (19 Dec 2026): PUBLISHED 20 Dec 20:45 PHT
 
 The user asked: "can you make it more better, front end wise. I want the stethoscope to have more movements etc, swarm with agents to improve the front end".
 
 Four agents worked in parallel, each owning separate files. The shared brief set the design rules (unslop look kept, reduced motion respected, 375 px) and the safety rules (Tibok never reacts to a result; nothing about what is shown or hidden changes; no new claims).
 
 - **Checkpoint:** `6b26502ad400ff287e25c16e`, then `6b266a767b8d08b06338ad18` (welcome example card wording).
-- **Live:** still `6b264b1bba1cf2f3a33d933e`, which is the restore point.
+- **Published** inside checkpoint `6b27c64056e81a43b1b40f2b` with the modern web pass; restore point `6b264b1bba1cf2f3a33d933e`.
 - **Build:** the full production build passes (`vite build`, 115 assets). eslint reports only unused imports, most of them older.
 - **Not seen on screen:** the preview needs the owner's Base44 sign-in, so the new motion has not been looked at in a browser. Look at it in the Base44 editor preview before publishing.
 

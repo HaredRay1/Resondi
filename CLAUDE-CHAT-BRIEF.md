@@ -72,9 +72,9 @@ Keep it current: any Claude Code session that changes the project's state update
 
 **5 Dec, app safety gating (PUBLISHED 14:24 PHT, checkpoint `6b13adbf9fbff20da433c84c`; then 15:21 PHT, checkpoint `6b13bab4df591e6add680b15`, the live version; restore point `6b0f3dcecbe47abde5451301`):** after the clinical reviewer's finding (user: "for the app safety, change the app"), patients see AI results and exercise plans only after a practitioner reviews the recording; a flagged murmur gets no automatic activity plan; practitioners can "Mark as reviewed". A recording whose latest review asks for further review stays hidden from the patient, with the practitioner's note shown (user: "keep needs review hidden"). The heart same-site comparison now shows heart rate and the murmur flag ("Result after review" before review). Tested by AI agents as the test patient and test practitioner (the user signed in each time): patient side, murmur no-plan, Mark as reviewed (on live; it fails on the preview, which calls the published functions) and patient release all PASS. Test data: ICBHI 149_1b1_Al and CirCor 49627_AV on the test patient. Open: "Severity · Normal" label on lung results; Trends "Improving" wording; held page's top card and comparison card; "Approved" badge after Mark as reviewed; old "AUSCULTA" example file name on the transfer page; AI observations worded too strongly. `app-changes/safety-gating-2026-12-05.md`.
 
-**20 Dec, modern web pass on the app (SAVED, NOT PUBLISHED, checkpoint `6b27c64056e81a43b1b40f2b`):** Google Chrome's
+**20 Dec, modern web pass on the app (PUBLISHED 20 Dec 20:45 PHT, checkpoint `6b27c64056e81a43b1b40f2b`, restore `6b264b1b`):** Google Chrome's
 `modern-web-guidance` skill applied: contrast, text size, page titles, labels, keyboard use, faster History screen, one font.
-It includes the unpublished 19 Dec motion work, so one "publish" sends both. Accessibility check on 35 page views: 238 flagged
+The 19 Dec motion work went live with it. Accessibility check on 35 page views: 238 flagged
 spots before, 43 after, all white on the brand pink (the user decides whether to darken it to `#DC1A6E`). Never say the app
 "meets WCAG": only an automated check was run. Details: `app-changes/modern-web-pass-2026-12-20.md`.
 
@@ -97,7 +97,7 @@ and that the inside layout is illustrative. Builder: `build/interactive/build_de
 - **PUBLISHED 19 Dec 17:15 PHT** (user: "publish"): checkpoint `6b264b1bba1cf2f3a33d933e` holds the 5 Dec late-evening fixes plus today's page change and a build fix. Restore point `6b13e78b`.
 - **Paper fixes are proposed, not applied:** `papers-support/Paper-Fixes-Proposed-2026-12-19.md` (18 items; the user picks which to apply).
 
-**19 Dec, front-end motion (SAVED, NOT PUBLISHED, checkpoint `6b26502ad400ff287e25c16e`):** four agents gave Tibok a new animation engine (13 moods, pointer follow, tap reaction, heartbeat) and added purposeful motion to the patient, welcome/auth/shell and practitioner/admin screens. Tibok never reacts to a result. The welcome example card now says "Status: Sent for review" instead of "Pattern: Healthy" (user's choice). See `app-changes/frontend-motion-2026-12-19.md`.
+**19 Dec, front-end motion (PUBLISHED 20 Dec 20:45 PHT inside `6b27c640`):** four agents gave Tibok a new animation engine (13 moods, pointer follow, tap reaction, heartbeat) and added purposeful motion to the patient, welcome/auth/shell and practitioner/admin screens. Tibok never reacts to a result. The welcome example card now says "Status: Sent for review" instead of "Pattern: Healthy" (user's choice). See `app-changes/frontend-motion-2026-12-19.md`.
 
 **5 Dec, five-reviewer check of the final papers:** methods, citations, consistency, clinical/ethics, writing; every finding verified and fixed (`build/style/fixes_2026_12_05.py`); team questions listed for the student.
 
@@ -225,7 +225,7 @@ the murmur result as 80%.
 
 ## 5. The live app
 
-- **Live version (19 Dec 17:15 PHT):** checkpoint `6b264b1bba1cf2f3a33d933e` (5 Dec late-evening fixes + 19 Dec review fixes); before that `6b13e78b973ff864fc0a6722` (wording fixes, now the restore point); restore points `6b13bab4df591e6add680b15` (15:21) and `6b0f3dcecbe47abde5451301` (2 Dec).
+- **Live version (20 Dec 20:45 PHT):** checkpoint `6b27c64056e81a43b1b40f2b` (19 Dec motion + modern web pass); before that, and the restore point, `6b264b1bba1cf2f3a33d933e` (5 Dec late-evening fixes + 19 Dec review fixes); before that `6b13e78b973ff864fc0a6722` (wording fixes, now the restore point); restore points `6b13bab4df591e6add680b15` (15:21) and `6b0f3dcecbe47abde5451301` (2 Dec).
 - **Safety gating (5 Dec):** a patient sees an AI result or exercise plan only after a practitioner has reviewed the
   recording; a "further review" decision keeps it hidden (the note is shown); a flagged murmur gets no automatic
   activity plan; practitioners can "Mark as reviewed". `app-changes/safety-gating-2026-12-05.md`.

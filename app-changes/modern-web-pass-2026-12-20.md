@@ -1,9 +1,10 @@
-# Modern web pass with Google's guidance (20 Dec 2026): SAVED, NOT PUBLISHED
+# Modern web pass with Google's guidance (20 Dec 2026): PUBLISHED 20 Dec 20:45 PHT
 
 The user asked: "install the skill/library by google 'modern-web-guidance' and apply it to the base44 resondi website".
 
-- **Checkpoint:** `6b27c64056e81a43b1b40f2b`. It also contains the unpublished 19 Dec motion work, so publishing it publishes both.
-- **Live:** still `6b264b1bba1cf2f3a33d933e`, which is the restore point.
+- **Checkpoint:** `6b27c64056e81a43b1b40f2b`. Published on the user's word ("publish"), together with the 19 Dec motion work and the "Sent for review" Welcome card, which it contains.
+- **Restore point:** `6b264b1bba1cf2f3a33d933e` (19 Dec).
+- **Live check:** the stylesheet matches the tested build by name, the new logo and the 24 kB History file are served, and `/welcome`, `/login` and `/register` open with their new titles, no script errors and no failed requests. Signed-in screens were not opened on the live site.
 - **Skill:** github.com/GoogleChrome/modern-web-guidance, commit `f86bda736bdb`, npm 1.0.5, in `~/.claude/skills/modern-web-guidance`. The npm package was compared with GitHub first (same guides, plus the search tool). It sends anonymous usage data to Google unless told not to, so that is switched off in `~/.mwgrc`.
 - **Not changed:** the brand pink, the layout, Tibok, any wording about results, what is shown or hidden, sign-in calls, data and backend functions.
 
@@ -36,7 +37,7 @@ The user asked: "install the skill/library by google 'modern-web-guidance' and a
 **Two older faults fixed on the way:** the logo was squashed when the header was tight, and the numbers beside two charts were cut off.
 
 ## Looked at and left alone
-- **White on the brand pink** (main buttons, active tab) is 4.27:1; the guideline is 4.5:1. `#DC1A6E` would pass at 4.76:1. Not changed, because `#E91E76` is the fixed theme colour. The user decides.
+- **White on the brand pink** (main buttons, active tab) is 4.27:1; the guideline is 4.5:1. `#DC1A6E` would pass at 4.76:1. Not changed, because `#E91E76` is the fixed theme colour. Raised with the user on 20 Dec; not answered, so left as it is.
 - `Object.groupBy` in `SessionDetail.jsx` (the scanner's suggestion): phones with an older Chrome would lose the page.
 - Google's phone-wide text scaling tag: the guide says not to use it while the page sets its own base size, which this app does on phones.
 
