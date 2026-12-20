@@ -1,4 +1,4 @@
-# Resondi: current state, for a Claude chat session (15 November 2026, kept current to 19 December 2026)
+# Resondi: current state, for a Claude chat session (15 November 2026, kept current to 20 December 2026)
 
 This is a one-file summary of the whole project, written on 15 November 2026 from the project folder. It is the
 **newest** status file. Where it disagrees with `CLAUDE.md` or `HANDOFF-2026-11-10-model.md`, this file wins. On
@@ -71,6 +71,11 @@ Keep it current: any Claude Code session that changes the project's state update
 - Next: the Trends page, the long recording page, the profile.
 
 **5 Dec, app safety gating (PUBLISHED 14:24 PHT, checkpoint `6b13adbf9fbff20da433c84c`; then 15:21 PHT, checkpoint `6b13bab4df591e6add680b15`, the live version; restore point `6b0f3dcecbe47abde5451301`):** after the clinical reviewer's finding (user: "for the app safety, change the app"), patients see AI results and exercise plans only after a practitioner reviews the recording; a flagged murmur gets no automatic activity plan; practitioners can "Mark as reviewed". A recording whose latest review asks for further review stays hidden from the patient, with the practitioner's note shown (user: "keep needs review hidden"). The heart same-site comparison now shows heart rate and the murmur flag ("Result after review" before review). Tested by AI agents as the test patient and test practitioner (the user signed in each time): patient side, murmur no-plan, Mark as reviewed (on live; it fails on the preview, which calls the published functions) and patient release all PASS. Test data: ICBHI 149_1b1_Al and CirCor 49627_AV on the test patient. Open: "Severity · Normal" label on lung results; Trends "Improving" wording; held page's top card and comparison card; "Approved" badge after Mark as reviewed; old "AUSCULTA" example file name on the transfer page; AI observations worded too strongly. `app-changes/safety-gating-2026-12-05.md`.
+
+**20 Dec, interactive 3D page of the version 2.0 prototype:** `interactive/Resondi-Prototype-3D.html`, one offline file
+made with the `visualize` skill. It opens the device into 13 parts (what each does, and its cost from `bom_v2.py`, total
+₱2,775) and follows a recording in seven steps. The page says that version 2.0 was not the build evaluated in the study
+and that the inside layout is illustrative. Builder: `build/interactive/build_device_page.py`. Not published online.
 
 **19 Dec, seven-expert review, checks and app fixes:**
 - **Review:** seven AI reviewers (hardware, ML, statistics, clinical/regulatory, health-IT, academic, health economics) read the final papers; findings and panel answers are in `papers-support/Resondi-Expert-Review-2026-12-19.md`.

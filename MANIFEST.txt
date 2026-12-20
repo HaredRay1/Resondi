@@ -1,4 +1,4 @@
-Every file in the Resondi folder on 19 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
+Every file in the Resondi folder on 20 December 2026, written by tools/make_manifest.py. A folder with more than 100 files of its own is one line (folder/*). Not listed: .git, __pycache__, node_modules.
 
 .gitignore
 CLAUDE-CHAT-BRIEF.md
@@ -137,6 +137,7 @@ build/dev2/compose_exploded.py
 build/dev2/compose_podium.py
 build/dev2/device_fig.py
 build/dev2/encode_video.py
+build/dev2/export_glb.py
 build/dev2/label_render.py
 build/dev2/make_video.ps1
 build/dev2/probe_iso.png
@@ -150,6 +151,7 @@ build/dev2/resume_video.ps1
 build/dev2/specs.docx
 build/dev2/out/podium_full.png
 build/dev2/out/podium_mask.png
+build/dev2/out/resondi-v2.glb
 build/dev2/out/video.log
 build/dev2/out/layers/battery.png
 build/dev2/out/layers/board.png
@@ -241,6 +243,24 @@ build/imradfig/diagrams1.py
 build/imradfig/diagrams2.py
 build/imradfig/results.py
 build/imradfig/theme.py
+build/interactive/build_device_page.py
+build/interactive/device.html
+build/interactive/resondi-v2.glb
+build/interactive/vendor/BufferGeometryUtils.js
+build/interactive/vendor/GLTFLoader.js
+build/interactive/vendor/latin-400.woff2
+build/interactive/vendor/latin-500.woff2
+build/interactive/vendor/latin-600.woff2
+build/interactive/vendor/latin-700.woff2
+build/interactive/vendor/latin-ext-400.woff2
+build/interactive/vendor/latin-ext-500.woff2
+build/interactive/vendor/latin-ext-600.woff2
+build/interactive/vendor/latin-ext-700.woff2
+build/interactive/vendor/OrbitControls.js
+build/interactive/vendor/Poppins-OFL.txt
+build/interactive/vendor/RoomEnvironment.js
+build/interactive/vendor/three-LICENSE.txt
+build/interactive/vendor/three.module.min.js
 build/manual/manual.html
 build/manual/render.py
 build/manual/resondi-front-panel.jpg
@@ -525,6 +545,7 @@ history/final-2026-11-02/source-material__RESONDI_Product_Specifications.docx
 imrad/README.md
 imrad/Resondi-IMRaD-Heart-and-Lung-2026-11-13.docx
 imrad/Resondi-IMRaD-Heart-and-Lung-2026-11-13.pdf
+interactive/Resondi-Prototype-3D.html
 model-rebuild/README.md
 model-rebuild/requirements.txt
 model-rebuild/app/fusionFeatures.js
@@ -930,6 +951,7 @@ notes/Daily/2026-12-02.md
 notes/Daily/2026-12-04.md
 notes/Daily/2026-12-05.md
 notes/Daily/2026-12-19.md
+notes/Daily/2026-12-20.md
 notes/Inbox/.gitkeep
 notes/Inbox/Untitled.md
 notes/Templates/App change.md

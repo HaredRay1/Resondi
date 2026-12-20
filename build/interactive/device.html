@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resondi Prototype 3D</title>
+<style>
+/*FONTS*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html.theme-light{--bg:#FFF5F9;--surface:#fff;--surface-hover:#FDEAF2;--border:#EBD3DE;--text:#2B1A22;--text-secondary:#6B5560;
+  --accent:#8E2A52;--accent-secondary:#E91E76;--on-accent:#fff;--bar:#E91E76;--track:#F7D6E4;--stage:#FBEEF4;--positive:#2E7D5B;--negative:#B3261E;--warning:#8A5A00;color-scheme:light}
+html.theme-dark{--bg:#1B1116;--surface:#261820;--surface-hover:#33212B;--border:#4A3540;--text:#F8ECF1;--text-secondary:#C9B1BC;
+  --accent:#F7A8C6;--accent-secondary:#F0569A;--on-accent:#2B1A22;--bar:#F0569A;--track:#43303A;--stage:#261820;--positive:#7FD1AE;--negative:#F2B8B5;--warning:#F0C36D;color-scheme:dark}
+body{font-family:Poppins,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent-secondary);outline-offset:2px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:700}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600}
+h3{font-size:1.35rem;font-weight:600}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:100;background:var(--accent);color:var(--on-accent);padding:8px 16px;border-radius:8px}
+.secondary{color:var(--text-secondary)}
+
+header.top{padding:28px 0 18px}
+header.top .wrap{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+header.top .wrap>div:first-child{flex:1 1 420px}
+header.top p{margin-top:6px;max-width:56ch}
+
+.seg{display:inline-flex;background:var(--track);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;padding:9px 18px;border-radius:9px;font-weight:500;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--accent);font-weight:600;box-shadow:0 1px 3px rgba(60,20,40,.16)}
+
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) 352px;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.stage{position:relative;background:var(--stage);height:clamp(460px,calc(100vh - 200px),780px);overflow:hidden;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.leaders path{fill:none;stroke:var(--text-secondary);stroke-width:1;opacity:.55}
+.leaders path.on{stroke:var(--accent-secondary);stroke-width:2;opacity:1}
+.leaders circle{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.leaders circle.on{fill:var(--accent-secondary)}
+.labels{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}
+.labels.off,.leaders.off{opacity:0;visibility:hidden}
+.leaders{transition:opacity .25s}
+.lab{position:absolute;top:0;width:max-content;max-width:172px;pointer-events:auto;background:none;border:0;border-radius:8px;padding:5px 8px;min-height:34px;font-size:14px;font-weight:500;line-height:1.25}
+.lab.l{right:calc(100% - 184px);text-align:right}.lab.r{left:calc(100% - 184px);text-align:left}
+.lab:hover{background:var(--surface-hover)}
+.lab[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.tools{position:absolute;left:16px;right:16px;bottom:14px;display:flex;gap:12px;align-items:center;justify-content:center;pointer-events:none}
+.tools>*{pointer-events:auto}
+.slide{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 16px;font-size:14px;font-weight:500;min-height:46px}
+.slide input{width:min(240px,32vw);accent-color:var(--accent-secondary);height:24px}
+.round{width:46px;height:46px;border-radius:12px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center}
+.round:hover{background:var(--surface-hover)}
+.round svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.oops{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:32px}
+
+.panel{border-left:1px solid var(--border);padding:26px 26px 22px;display:flex;flex-direction:column}
+.panel .count{font-size:14px;color:var(--text-secondary);font-weight:500}
+.panel h2{margin:4px 0 12px;font-size:1.6rem}
+.panel p{max-width:44ch}
+.nb{white-space:nowrap}
+.facts{margin-top:20px;border-top:1px solid var(--border)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--border);font-size:15px}
+.facts dt{color:var(--text-secondary);flex:none}
+.facts dd{font-weight:500;text-align:right}
+.steps{list-style:none;margin-top:20px;display:grid;gap:2px}
+.steps button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;font-size:15px;min-height:38px}
+.steps button:hover{background:var(--surface-hover)}
+.steps span{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--text-secondary)}
+.steps [aria-current=step]{font-weight:600}
+.steps [aria-current=step] span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.nav{margin-top:auto;padding-top:22px;display:flex;gap:10px}
+.btn{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;padding:8px 16px}
+.btn:hover{background:var(--surface-hover)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.main:hover{filter:brightness(1.08)}
+.chips{display:none}
+.note{font-size:14px;color:var(--text-secondary);margin-top:12px;max-width:100ch}
+
+section.block{padding-top:72px}
+.cost{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start;margin-top:8px}
+.big{font-size:clamp(2.8rem,6vw,4.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:10px 0 6px}
+.bars{list-style:none;display:grid;gap:2px}
+.bars button{width:100%;display:grid;grid-template-columns:190px minmax(0,1fr) 64px;gap:16px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:6px 10px;min-height:38px;font-size:15px}
+.bars button:hover,.bars button[aria-pressed=true]{background:var(--surface-hover)}
+.bars button[aria-pressed=true]{font-weight:600}
+.bars i{display:block;height:16px;background:var(--bar);border-radius:0 4px 4px 0}
+.bars b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.know{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:24px 0 72px}
+.know h3{margin-bottom:8px;font-size:1.15rem}
+
+.viz-menu{position:relative;z-index:50}
+.viz-menu-dropdown{position:absolute;top:54px;right:0;width:210px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(60,20,40,.16);display:none}
+.viz-menu-dropdown.open{display:block}
+.viz-menu-dropdown button{width:100%;text-align:left;padding:10px 14px;border:0;background:none;border-radius:8px;font-size:15px;min-height:44px}
+.viz-menu-dropdown button:hover{background:var(--surface-hover)}
+
+@media(max-width:1180px){.lab{max-width:140px;font-size:13px}.lab.l{right:calc(100% - 152px)}.lab.r{left:calc(100% - 152px)}}
+@media(max-width:940px){
+  .wrap{padding:0 16px}
+  .explorer{grid-template-columns:minmax(0,1fr)}
+  .stage{height:min(62vh,520px);min-height:360px}
+  .panel{border-left:0;border-top:1px solid var(--border);padding:20px;min-height:330px}
+  .tools{left:10px;right:10px;gap:8px}.round{flex:none}.slide{flex:1 1 0;min-width:0;padding:8px 12px;gap:8px}.slide input{flex:1 1 0;width:0;min-width:0}
+  .labels,.leaders{display:none}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;border-top:1px solid var(--border);scrollbar-width:thin}
+  .chips button{flex:none;border:1px solid var(--border);background:none;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:500;min-height:44px}
+  .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .chips.off{display:none}
+  .cost{grid-template-columns:minmax(0,1fr);gap:28px}
+  .know{grid-template-columns:minmax(0,1fr);gap:28px}
+  .bars button{grid-template-columns:minmax(0,9.2rem) minmax(0,1fr) 54px;gap:10px;font-size:14px;padding:6px 4px}
+  section.block{padding-top:52px}
+  header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+  .seg{grid-row:2;grid-column:1/-1}.seg button{flex:1;padding:9px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.viz-menu,.tools,.nav,.seg,.chips{display:none!important}body{background:#fff}.stage{height:480px}.block{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<script type="importmap">__IMPORTS__</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<main id="main-content">
+<header class="top"><div class="wrap">
+  <div>
+    <h1>Inside the Resondi stethoscope</h1>
+    <p class="secondary">Turn it, open it, and pick a part to see what it does and what it costs.</p>
+  </div>
+  <div class="seg" role="group" aria-label="What to look at">
+    <button id="mParts" aria-pressed="true" onclick="setMode('parts')">Take it apart</button>
+    <button id="mRec" aria-pressed="false" onclick="setMode('rec')">Follow a recording</button>
+  </div>
+  <div class="viz-menu">
+    <button class="round viz-menu-toggle" onclick="toggleMenu()" aria-label="Page menu" aria-expanded="false" id="menuBtn">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="viz-menu-dropdown" id="vizMenuDropdown">
+      <button onclick="cycleTheme()" id="themeLabel">Dark background</button>
+      <button onclick="downloadImage()">Save the 3D view as a picture</button>
+      <button onclick="window.print()">Print or save as PDF</button>
+    </div>
+  </div>
+</div></header>
+
+<section class="wrap" aria-label="3D model">
+  <div class="explorer">
+    <div>
+      <div class="stage" id="stage">
+        <svg class="leaders off" id="leaders" aria-hidden="true"></svg>
+        <div class="labels off" id="labels"></div>
+        <div class="oops" id="oops"><p>This browser could not draw the 3D model. The parts and prices below still work.</p></div>
+        <div class="tools">
+          <label class="slide" id="slideBox"><span>Closed</span><input type="range" id="open" min="0" max="100" value="0" aria-label="How far the device is opened"><span>Open</span></label>
+          <button class="round" onclick="zoomBy(1.2)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+          <button class="round" onclick="zoomBy(1/1.2)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+          <button class="round" onclick="resetView()" aria-label="Reset the view"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 7L4 10"/></svg></button>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Parts"></div>
+    </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+  <p class="note">Concept model of the version 2.0 design. The parts are the real parts list. Where they sit inside the case is illustrative, because the layout was not recorded.</p>
+</section>
+
+<section class="block wrap" id="cost">
+  <div class="cost">
+    <div>
+      <h2>What one device costs to build</h2>
+      <p class="big">₱__TOTAL__</p>
+      <p class="secondary">Parts only. Labour and assembly are not included. Pick a row to see that part on the model.</p>
+    </div>
+    <ol class="bars" id="bars" aria-label="Cost of each part in pesos, highest first"></ol>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2>Good to know</h2>
+  <div class="know">
+    <div><h3>The study used an earlier build</h3><p>The results in the paper came from an earlier field build. It had a different microphone, on a MAX4466 amplifier board, and used Bluetooth. Version 2.0 has not been through that evaluation.</p></div>
+    <div><h3>The model is not to exact size</h3><p>The design is 173 × 80 × 70 mm. This 3D model measures about 160 × 100 × 60 mm, so use it to explain the parts and not to take measurements.</p></div>
+    <div><h3>Resondi does not diagnose</h3><p>The app suggests a sound pattern, and a practitioner confirms every result. Recordings do not upload by themselves yet. A phone has to carry them from the device to the app.</p></div>
+  </div>
+</section>
+</main>
+
+<script>
+var PRICES = __PRICES__;
+// name, what it does, specification
+var PARTS = {
+  sensor:{n:'Chest piece and cable',d:'Rests on the skin and collects the sound. The cable carries the signal to the case.',s:'Acoustic stethoscope set, 22 AWG wires'},
+  mic:{n:'Microphone',d:'Turns the sound into digital data, so the device needs no separate amplifier.',s:'INMP441, digital MEMS, I²S'},
+  lcd:{n:'Screen',d:'Shows which chest site to record next and what the device is doing.',s:'20 × 4 characters, I²C'},
+  buttons:{n:'Heart and lungs buttons',d:'One button is for heart sounds and the other is for lung sounds.',s:'2 push buttons'},
+  leds:{n:'Status lights',d:'Show that the device is on and when it is recording.',s:'Two 5 mm LEDs, 220 Ω resistors'},
+  esp:{n:'ESP32 board',d:'The small computer that runs the device. It records the sound, saves it, and makes the device’s own <span class="nb">Wi-Fi</span>.',s:'Dual-core, 240 MHz, Wi-Fi'},
+  sd:{n:'MicroSD card',d:'Keeps the recordings on the device, so recording works with no internet.',s:'32 GB card and reader'},
+  boost:{n:'Boost converter',d:'Raises the battery’s voltage to the level the electronics need.',s:'LM2577, DC-DC'},
+  board:{n:'Circuit board',d:'Holds the ESP32 and the smaller parts and connects them.',s:'FR4, 7 × 9 cm'},
+  battery:{n:'Battery',d:'Powers the device away from a wall socket. How many hours it lasts has not been measured.',s:'10,000 mAh Li-ion'},
+  rocker:{n:'Power switch',d:'Turns the device on and off.',s:'Rocker switch'},
+  'case':{n:'3D-printed case',d:'Protects the parts. PLA can soften in a hot vehicle, so the paper recommends a tougher plastic for field use.',s:'PLA plastic'},
+  screws:{n:'Bolts and inserts',d:'Hold the cover on the case.',s:'M3 bolts, brass inserts'}
+};
+var ORDER = Object.keys(PARTS);
+var STEPS = [
+  {n:'Choose heart or lungs',d:'The health worker presses one of the two buttons. Resondi covers seven lung sites and five heart sites.',on:['buttons','lcd']},
+  {n:'Place the chest piece',d:'The chest piece goes on bare skin, because clothing weakens the sound and adds rubbing noise.',on:['sensor']},
+  {n:'Sound becomes data',d:'The microphone turns the sound into digital data, and the cable carries it to the case.',on:['mic','wire','connector']},
+  {n:'The device records',d:'The ESP32 takes 16,000 samples every second for 15 seconds.',on:['esp','leds']},
+  {n:'Saved on the card',d:'Each recording is about 480 kB and stays on the device. No internet is needed.',on:['sd','esp']},
+  {n:'A phone collects it',d:'The phone joins the device’s own <span class="nb">Wi-Fi</span>, called RESONDI_WIFI, and downloads the recording. Once back online, it uploads the file to the app.',on:['esp']},
+  {n:'A practitioner confirms',d:'The app suggests a sound pattern. It is not a diagnosis, and a practitioner confirms the result.',on:null}
+];
+var state = {mode:'parts',sel:null,step:0};
+var view = null;                       // set by the 3D script
+function peso(v){return '₱' + v.toLocaleString('en-PH');}
+function el(id){return document.getElementById(id);}
+
+function renderPanel(){
+  var p = el('panel'), h = '';
+  if (state.mode === 'parts'){
+    var i = ORDER.indexOf(state.sel), q = PARTS[state.sel];
+    if (q){
+      h = '<p class="count">Part '+(i+1)+' of '+ORDER.length+'</p><h2>'+q.n+'</h2><p>'+q.d+'</p><dl class="facts"><div><dt>Type</dt><dd>'+q.s+'</dd></div><div><dt>Cost</dt><dd>'+peso(PRICES[state.sel])+'</dd></div></dl>';
+    } else {
+      h = '<p class="count">'+ORDER.length+' parts</p><h2>Pick a part</h2><p>Choose a label, or select a part on the model. The rest turns see-through so you can find it.</p><p class="secondary" style="margin-top:12px">Drag the model to turn it. The slider opens and closes it.</p>';
+    }
+    h += '<div class="nav"><button class="btn" onclick="move(-1)">Back</button><button class="btn main" onclick="move(1)">'+(q?'Next part':'Start')+'</button></div>';
+  } else {
+    var s = STEPS[state.step];
+    h = '<p class="count">Step '+(state.step+1)+' of '+STEPS.length+'</p><h2>'+s.n+'</h2><p>'+s.d+'</p><ol class="steps">';
+    STEPS.forEach(function(t,k){h += '<li><button onclick="setStep('+k+')"'+(k===state.step?' aria-current="step"':'')+'><span>'+(k+1)+'</span>'+t.n+'</button></li>';});
+    h += '</ol><div class="nav"><button class="btn" onclick="move(-1)"'+(state.step===0?' disabled style="opacity:.45"':'')+'>Back</button><button class="btn main" onclick="move(1)">'+(state.step===STEPS.length-1?'Start again':'Next step')+'</button></div>';
+  }
+  p.innerHTML = h;
+  document.querySelectorAll('[data-part]').forEach(function(b){
+    b.setAttribute('aria-pressed', String(state.mode === 'parts' && b.dataset.part === state.sel));
+  });
+}
+function select(k, scroll){
+  if (state.mode !== 'parts') setMode('parts');
+  state.sel = state.sel === k && !scroll ? null : k;
+  renderPanel(); if (view) view.refresh();
+  if (scroll) el('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+  var c = document.querySelector('#chips [aria-pressed=true]');
+  if (c && !scroll) c.parentNode.scrollTo({left:c.offsetLeft-c.parentNode.offsetLeft-60,behavior:'smooth'});
+}
+function setStep(k){state.step = k; renderPanel(); if (view) view.refresh();}
+function move(d){
+  if (state.mode === 'rec') return setStep((state.step + d + STEPS.length) % STEPS.length);
+  var i = ORDER.indexOf(state.sel);
+  i = i < 0 ? (d > 0 ? 0 : ORDER.length-1) : (i + d + ORDER.length) % ORDER.length;
+  state.sel = ORDER[i]; renderPanel(); if (view) view.refresh();
+}
+function setMode(m){
+  state.mode = m;
+  el('mParts').setAttribute('aria-pressed', String(m === 'parts'));
+  el('mRec').setAttribute('aria-pressed', String(m === 'rec'));
+  el('slideBox').style.display = m === 'parts' ? '' : 'none';
+  el('chips').classList.toggle('off', m !== 'parts');
+  if (m === 'rec') state.step = 0;
+  renderPanel();
+  if (view){ view.openTo(m === 'parts' ? 1 : 0); view.refresh(); }
+}
+function zoomBy(f){if (view) view.zoom(f);}
+function resetView(){if (view) view.reset();}
+
+// menu and theme (from the visualize skeleton)
+function toggleMenu(force){
+  var d = el('vizMenuDropdown'), on = d.classList.toggle('open', force);
+  el('menuBtn').setAttribute('aria-expanded', String(on));
+}
+document.addEventListener('click', function(e){if (!e.target.closest('.viz-menu')) toggleMenu(false);});
+document.addEventListener('keydown', function(e){if (e.key === 'Escape') toggleMenu(false);});
+var currentTheme = 'light';
+try { currentTheme = localStorage.getItem('viz-theme') || 'light'; } catch(e) {}
+function applyTheme(t){
+  currentTheme = t;
+  document.documentElement.className = 'theme-' + t;
+  el('themeLabel').textContent = t === 'dark' ? 'Light background' : 'Dark background';
+  try { localStorage.setItem('viz-theme', t); } catch(e) {}
+  if (view) view.refresh();
+}
+function cycleTheme(){applyTheme(currentTheme === 'dark' ? 'light' : 'dark');}
+function downloadImage(){toggleMenu(false); if (view) view.save();}
+
+(function build(){
+  var max = Math.max.apply(null, ORDER.map(function(k){return PRICES[k];}));
+  ORDER.forEach(function(k){
+    var b = document.createElement('button'); b.dataset.part = k; b.className = 'lab'; b.textContent = PARTS[k].n;
+    b.onclick = function(){select(k);}; el('labels').appendChild(b);
+    var c = document.createElement('button'); c.dataset.part = k; c.textContent = PARTS[k].n;
+    c.onclick = function(){select(k);}; el('chips').appendChild(c);
+  });
+  ORDER.slice().sort(function(a,b){return PRICES[b]-PRICES[a];}).forEach(function(k){
+    var li = document.createElement('li');
+    li.innerHTML = '<button data-part="'+k+'" title="'+PARTS[k].s+', '+peso(PRICES[k])+'"><span>'+PARTS[k].n+'</span><i style="width:'+(PRICES[k]/max*100)+'%"></i><b>'+peso(PRICES[k])+'</b></button>';
+    li.firstChild.onclick = function(){select(k, true);};
+    el('bars').appendChild(li);
+  });
+  applyTheme(currentTheme); renderPanel();
+})();
+</script>
+
+<script type="application/octet-stream" id="glb">__GLB__</script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'orbit';
+import {GLTFLoader} from 'gltf';
+import {RoomEnvironment} from 'room';
+
+const stage = el('stage'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// model millimetres (x right, y back, z up) to scene
+const V = (x, y, z) => new T.Vector3(x, z, -y);
+// group -> [part on the page, height when closed, height when open], in millimetres
+const G = {
+  body:['case',0,0], connector:['sensor',0,0], wire:['sensor',0,0], sensor:['sensor',0,0], rocker:['rocker',0,0],
+  mic:['mic',-12,34], battery:['battery',0,42], board:['board',0,80], res:['leds',0,80], sd:['sd',0,80], esp:['esp',0,96],
+  boost:['boost',0,94], cover:['case',0,162], leds:['leds',0,166], buttons:['buttons',0,193], lcd:['lcd',0,204], screws:['screws',0,252]
+};
+// where each label's line touches the part, and the group it moves with
+const PIN = {
+  sensor:[V(-62,-118,11),'sensor'], mic:[V(-74,-114,19),'mic'], lcd:[V(-28,14,54),'lcd'], buttons:[V(52,-23,61),'buttons'],
+  leds:[V(23.8,-1.3,52),'leds'], esp:[V(-6,12,34),'esp'], sd:[V(5,-39,29),'sd'], boost:[V(-12,-9,39),'boost'],
+  board:[V(22,10,26.6),'board'], battery:[V(40,-20,18),'battery'], rocker:[V(82,25,30),'rocker'], case:[V(60,-49,26),'body'],
+  screws:[V(74,44,51),'screws']
+};
+
+let R;
+try { R = new T.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); }
+catch (e) { el('oops').style.display = 'grid'; throw e; }
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.toneMapping = T.NoToneMapping;
+R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+stage.prepend(R.domElement);
+R.domElement.tabIndex = 0;
+R.domElement.setAttribute('role', 'img');
+R.domElement.setAttribute('aria-label', '3D model of the Resondi device. Use the arrow keys to turn it.');
+
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 10, 6000);
+scene.environment = new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .43;
+const key = new T.DirectionalLight(0xffffff, 1.05);
+key.position.set(-120, 700, 190); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -.0006; key.shadow.normalBias = .6;
+Object.assign(key.shadow.camera, {left:-260, right:260, top:330, bottom:-260, near:50, far:1500});
+scene.add(key, key.target);
+const floor = new T.Mesh(new T.PlaneGeometry(1600, 1600), new T.ShadowMaterial({opacity:.16}));
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+
+const raw = atob(el('glb').textContent), buf = new Uint8Array(raw.length);
+for (let i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
+const gltf = await new GLTFLoader().parseAsync(buf.buffer, '');
+const root = new T.Group(); root.scale.setScalar(1000); scene.add(root); root.add(gltf.scene);
+
+const groups = {}, mats = [];
+for (const [g, [part, a, b]] of Object.entries(G)) {
+  const o = gltf.scene.getObjectByName('g_' + g);
+  const cache = new Map();
+  o.traverse(m => {
+    if (!m.isMesh) return;
+    m.castShadow = m.receiveShadow = true; m.userData.part = part;
+    const key = m.material.uuid;
+    if (!cache.has(key)) { const c = m.material.clone(); c.userData.a = 1; cache.set(key, c); mats.push([c, part, g]); }
+    m.material = cache.get(key);
+  });
+  groups[g] = {o, part, a, b, y:a, press:0, box:null};
+}
+root.updateMatrixWorld(true);
+for (const k in groups) groups[k].box = new T.Box3().setFromObject(groups[k].o);
+floor.position.y = Math.min(...Object.values(groups).map(q => q.box.min.y)) - .5;
+
+// cable centre line: clamped cubic B-spline through the model's own control points
+const CP = [[86.4,.9,30],[100.8,-5.5,26],[112.9,-39.9,14],[108.9,-90.4,6],[70.4,-130.9,4],[10,-138.9,4],[-30.3,-126.9,5]].map(p => V(...p));
+function bspline(P, u) {
+  const n = P.length, d = 3, K = [0,0,0]; for (let i = 0; i <= n - d; i++) K.push(i); K.push(n-d, n-d, n-d);
+  const x = Math.min(u * (n - d), n - d - 1e-6); let s = d; while (x >= K[s+1]) s++;
+  const q = []; for (let j = 0; j <= d; j++) q.push(P[j+s-d].clone());
+  for (let r = 1; r <= d; r++) for (let j = d; j >= r; j--) { const i = j+s-d, a = (x-K[i])/(K[i+d-r+1]-K[i]); q[j].lerpVectors(q[j-1], q[j], a); }
+  return q[d];
+}
+const cable = []; for (let i = 0; i <= 24; i++) cable.push(bspline(CP, 1 - i/24));
+const ESP = V(-43,23,38);
+const curve = pts => new T.CatmullRomCurve3(pts, false, 'centripetal');
+const PATH = {
+  2: curve([V(-74,-114,6), V(-52,-119,5), ...cable, V(80,0,31)]),
+  3: curve([V(80,0,31), V(40,4,38), V(0,20,40), ESP]),
+  4: curve([ESP, V(-20,0,42), V(0,-25,34), V(5,-39,28)])
+};
+const pinkM = new T.MeshBasicMaterial({color:0xE91E76, transparent:true, depthTest:false, toneMapped:false});
+const dots = [...Array(5)].map(() => { const m = new T.Mesh(new T.SphereGeometry(3.4, 20, 14), pinkM); m.renderOrder = 10; m.visible = false; scene.add(m); return m; });
+const rings = [...Array(3)].map(() => { const m = new T.Mesh(new T.TorusGeometry(1, .014, 8, 96), pinkM.clone()); m.rotation.x = Math.PI/2; m.renderOrder = 10; m.visible = false; scene.add(m); return m; });
+
+const ctl = new OrbitControls(cam, R.domElement);
+ctl.enableZoom = false; ctl.enablePan = false; ctl.enableDamping = !still; ctl.dampingFactor = .09; ctl.rotateSpeed = .7;
+ctl.minPolarAngle = .25; ctl.maxPolarAngle = 1.62;
+R.domElement.style.touchAction = 'pan-y';
+
+let open = 0, goal = 0, zoom = 1, zoomGoal = 1, W = 1, H = 1, dirty = 3, fit = {d:900, y:30};
+const HOME = new T.Vector3(Math.sin(.6)*Math.cos(.5), Math.sin(.5), Math.cos(.6)*Math.cos(.5));
+const wide = () => innerWidth > 940;
+
+function measure() {
+  // distance that keeps the whole device in frame from the home angle, leaving room for the labels and the controls
+  const bb = new T.Box3();
+  for (const k in groups) { const q = groups[k], dy = q.a + (q.b-q.a)*open; bb.union(q.box.clone().translate(new T.Vector3(0, dy, 0))); }
+  const c = bb.getCenter(new T.Vector3()); c.x = (bb.min.x + bb.max.x)/2;
+  const padX = wide() && state.mode === 'parts' ? (innerWidth > 1180 ? 178 : 146) * open + 30 * (1-open) : 18, padT = 20, padB = 72;
+  const tV = Math.tan(cam.fov*Math.PI/360), fx = Math.max(.2, (W - 2*padX)/W), fy = Math.max(.3, (H - padT - padB)/H);
+  const f = HOME.clone().negate(), r = new T.Vector3().crossVectors(f, new T.Vector3(0,1,0)).normalize(), u = new T.Vector3().crossVectors(r, f);
+  let d = 0;
+  for (const k in groups) { const q = groups[k], b = q.box, dy = q.a + (q.b-q.a)*open;
+    for (let i = 0; i < 8; i++) {
+      const p = new T.Vector3(i&1?b.max.x:b.min.x, (i&2?b.max.y:b.min.y)+dy, i&4?b.max.z:b.min.z).sub(c), z = p.dot(f);
+      d = Math.max(d, Math.abs(p.dot(r))/(tV*cam.aspect*fx) - z, Math.abs(p.dot(u))/(tV*fy) - z);
+    } }
+  fit = {d:d*1.01, c, shift:(padB-padT)/2};
+}
+function size() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  R.setSize(W, H, false); cam.aspect = W/H;
+  el('leaders').setAttribute('viewBox', `0 0 ${W} ${H}`); dirty = 3;
+}
+
+// labels with leader lines, kept in two columns and sorted by height so the lines do not cross
+const NS = 'http://www.w3.org/2000/svg', lab = {};
+for (const b of el('labels').children) {
+  const k = b.dataset.part, p = document.createElementNS(NS,'path'), c = document.createElementNS(NS,'circle');
+  c.setAttribute('r', 4); el('leaders').append(p, c);
+  lab[k] = {b, p, c, side:null, y:null};
+}
+function pinAt(k) { const [p, g] = PIN[k]; return p.clone().setY(p.y + groups[g].y).project(cam); }
+function layout(snap) {
+  const on = wide() && state.mode === 'parts' && open > .72;
+  el('labels').classList.toggle('off', !on); el('leaders').classList.toggle('off', !on);
+  if (!on) return false;
+  const L = [];
+  for (const k in lab) { const q = pinAt(k), a = lab[k]; a.x = (q.x+1)/2*W; a.ty = (1-q.y)/2*H;
+    if (!a.side || (a.side === 'l' && a.x > W/2 + 46) || (a.side === 'r' && a.x < W/2 - 46)) { a.side = a.x < W/2 ? 'l' : 'r'; a.y = null; }
+    L.push(a); }
+  for (const [s, o, sg] of [['l','r',-1],['r','l',1]]) {
+    const col = L.filter(a => a.side === s).sort((a, b) => sg*(a.x - b.x));
+    while (col.length > 7) { const a = col.shift(); a.side = o; a.y = null; }
+  }
+  let moving = false;
+  for (const s of ['l','r']) {
+    const col = L.filter(a => a.side === s).sort((a, b) => a.ty - b.ty), gap = Math.min(54, (H - 110)/Math.max(col.length, 1));
+    const ys = col.map(a => a.ty);
+    for (let n = 0; n < 60; n++) {
+      for (let i = 1; i < ys.length; i++) { const o = gap - (ys[i] - ys[i-1]); if (o > 0) { ys[i-1] -= o/2; ys[i] += o/2; } }
+      for (let i = 0; i < ys.length; i++) ys[i] = Math.min(Math.max(ys[i], 30 + i*gap), H - 84 - (ys.length-1-i)*gap);
+    }
+    col.forEach((a, i) => {
+      a.y = a.y == null || snap ? ys[i] : a.y + (ys[i]-a.y)*.22;
+      if (Math.abs(ys[i]-a.y) > .4) moving = true;
+      a.b.className = 'lab ' + s;
+      a.b.style.transform = `translateY(${a.y.toFixed(1)}px) translateY(-50%)`;
+      const w = innerWidth > 1180 ? 188 : 156, x0 = s === 'l' ? w : W - w, x1 = x0 + (s === 'l' ? 14 : -14), sel = state.sel;
+      const cls = a.b.dataset.part === sel ? 'on' : '';
+      a.p.setAttribute('d', `M${x0} ${a.y}H${x1}L${a.x} ${a.ty}`); a.p.setAttribute('class', cls);
+      a.c.setAttribute('cx', a.x); a.c.setAttribute('cy', a.ty); a.c.setAttribute('class', cls);
+    });
+  }
+  return moving;
+}
+
+function focus() {
+  if (state.mode === 'rec') { const s = STEPS[state.step].on; return s && {set:s, rest:.13}; }
+  return state.sel && {set:[state.sel], rest:.2};
+}
+function materials(snap) {
+  const f = focus(); let moving = false;
+  for (const [m, part, grp] of mats) {
+    const g = !f || f.set.includes(part) || f.set.includes(grp) ? 1 : f.rest, a = m.userData.a, n = snap || Math.abs(g-a) < .01 ? g : a + (g-a)*.16;
+    if (n !== a) moving = true;
+    m.userData.a = n; m.opacity = n;
+    const t = n < .99; if (m.transparent !== t) { m.transparent = t; m.depthWrite = !t; m.needsUpdate = true; }
+  }
+  for (const k in groups) groups[k].o.traverse(m => { if (m.isMesh) m.castShadow = m.material.userData.a > .5; });
+  return moving;
+}
+
+function effects(now) {
+  const rec = state.mode === 'rec', s = state.step, t = now/1000;
+  const path = rec && PATH[s], wave = rec && (s === 1 || s === 5);
+  dots.forEach((d, i) => { d.visible = !!path; if (path) { const u = still ? (i+.5)/5 : (t*(s === 2 ? .22 : .42) + i/5) % 1; d.position.copy(path.getPointAt(u)); d.scale.setScalar(Math.min(1, 6*u, 6*(1-u))); } });
+  rings.forEach((r, i) => { r.visible = !!wave; if (!wave) return;
+    const u = still ? (i+1)/4 : (t*.4 + i/3) % 1;
+    if (s === 5) { r.position.copy(ESP).add(new T.Vector3(0, 26, 0)); r.scale.setScalar(14 + 78*u); r.material.opacity = (1-u)*.9; }
+    else { r.position.copy(V(-74,-114,1)); r.scale.setScalar(56 - 37*u); r.material.opacity = u*.9; } });
+  const press = rec && s === 0 && !still;
+  const bt = groups.buttons; bt.o.children.forEach(m => { if (!/Button\d_(Cap|Ring)/.test(m.name)) return;
+    const k = /Button1/.test(m.name) ? 0 : .5, u = (t*.45 + k) % 1; m.position.y = press && u < .22 ? -.0022*Math.sin(u/.22*Math.PI) : 0; });
+  return !still && (path || wave || press);
+}
+
+let last = 0, introDone = false, spin = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(50, now - last); last = now;
+  let busy = false;
+  if (open !== goal) { open = still || Math.abs(goal-open) < .002 ? goal : open + (goal-open)*(1 - Math.exp(-dt/260)); busy = true; el('open').value = Math.round(open*100); }
+  if (zoom !== zoomGoal) { zoom = still || Math.abs(zoom-zoomGoal) < .002 ? zoomGoal : zoom + (zoomGoal-zoom)*.18; busy = true; }
+  if (ctl.update()) busy = true;
+  if (effects(now)) busy = true;
+  if (materials(still)) busy = true;
+  if (!busy && dirty <= 0) return;
+  dirty--;
+  floor.material.opacity = .15 - .1*open;
+  for (const k in groups) { const q = groups[k]; q.y = q.a + (q.b-q.a)*open; q.o.position.y = q.y/1000; }
+  measure();
+  const dir = cam.position.clone().sub(ctl.target).normalize();
+  ctl.target.copy(fit.c); cam.position.copy(fit.c).addScaledVector(dir, fit.d/zoom);
+  cam.setViewOffset(W, H, 0, fit.shift, W, H);
+  cam.lookAt(ctl.target); cam.updateMatrixWorld();
+  if (layout(still)) dirty = Math.max(dirty, 2);
+  R.render(scene, cam);
+}
+
+// select by clicking the model, without catching a drag
+const ray = new T.Raycaster(); let down = null;
+R.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+R.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 6 || state.mode !== 'parts') return;
+  const b = R.domElement.getBoundingClientRect();
+  ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1, 1-(e.clientY-b.top)/b.height*2), cam);
+  const hits = ray.intersectObject(root, true), hit = hits.find(h => h.object.material.userData.a > .5) || hits[0];
+  if (hit) select(hit.object.userData.part); else if (state.sel) select(state.sel);
+});
+function turn(a, b) { const s = new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)); s.theta += a; s.phi = Math.min(1.62, Math.max(.25, s.phi + b)); cam.position.setFromSpherical(s).add(ctl.target); dirty = 3; }
+R.domElement.addEventListener('keydown', e => {
+  const k = {ArrowLeft:[-.15,0], ArrowRight:[.15,0], ArrowUp:[0,-.1], ArrowDown:[0,.1]}[e.key];
+  if (k) { e.preventDefault(); turn(...k); }
+});
+el('open').addEventListener('input', e => { goal = open = e.target.value/100; dirty = 3; });
+new ResizeObserver(size).observe(stage);
+
+view = window.view = {
+  refresh() { dirty = 3; },
+  openTo(v) { goal = v; },
+  zoom(f) { zoomGoal = Math.min(2.6, Math.max(.7, zoomGoal*f)); },
+  reset() { cam.position.copy(ctl.target).addScaledVector(HOME, 900); zoomGoal = 1; if (state.sel) { state.sel = null; renderPanel(); } if (state.mode === 'parts') goal = 1; dirty = 3; },
+  save() { R.setPixelRatio(3); size(); R.render(scene, cam); const u = R.domElement.toDataURL('image/png'); R.setPixelRatio(Math.min(devicePixelRatio, 2)); size();
+    const a = document.createElement('a'); a.href = u; a.download = 'resondi-prototype-3d.png'; a.click(); },
+  get open() { return open; }, pinAt, dots, PATH
+};
+size(); measure();
+ctl.target.copy(fit.c); cam.position.copy(fit.c).addScaledVector(HOME, fit.d); ctl.update();
+requestAnimationFrame(frame);
+setTimeout(() => { if (state.mode === 'parts') goal = 1; }, still ? 0 : 900);
+document.documentElement.dataset.ready = '1';
+</script>
+</body>
+</html>
