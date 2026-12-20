@@ -72,6 +72,12 @@ Keep it current: any Claude Code session that changes the project's state update
 
 **5 Dec, app safety gating (PUBLISHED 14:24 PHT, checkpoint `6b13adbf9fbff20da433c84c`; then 15:21 PHT, checkpoint `6b13bab4df591e6add680b15`, the live version; restore point `6b0f3dcecbe47abde5451301`):** after the clinical reviewer's finding (user: "for the app safety, change the app"), patients see AI results and exercise plans only after a practitioner reviews the recording; a flagged murmur gets no automatic activity plan; practitioners can "Mark as reviewed". A recording whose latest review asks for further review stays hidden from the patient, with the practitioner's note shown (user: "keep needs review hidden"). The heart same-site comparison now shows heart rate and the murmur flag ("Result after review" before review). Tested by AI agents as the test patient and test practitioner (the user signed in each time): patient side, murmur no-plan, Mark as reviewed (on live; it fails on the preview, which calls the published functions) and patient release all PASS. Test data: ICBHI 149_1b1_Al and CirCor 49627_AV on the test patient. Open: "Severity · Normal" label on lung results; Trends "Improving" wording; held page's top card and comparison card; "Approved" badge after Mark as reviewed; old "AUSCULTA" example file name on the transfer page; AI observations worded too strongly. `app-changes/safety-gating-2026-12-05.md`.
 
+**20 Dec, modern web pass on the app (SAVED, NOT PUBLISHED, checkpoint `6b27c64056e81a43b1b40f2b`):** Google Chrome's
+`modern-web-guidance` skill applied: contrast, text size, page titles, labels, keyboard use, faster History screen, one font.
+It includes the unpublished 19 Dec motion work, so one "publish" sends both. Accessibility check on 35 page views: 238 flagged
+spots before, 43 after, all white on the brand pink (the user decides whether to darken it to `#DC1A6E`). Never say the app
+"meets WCAG": only an automated check was run. Details: `app-changes/modern-web-pass-2026-12-20.md`.
+
 **20 Dec, interactive 3D page of the version 2.0 prototype:** `interactive/Resondi-Prototype-3D.html`, one offline file
 made with the `visualize` skill. It opens the device into 13 parts (what each does, and its cost from `bom_v2.py`, total
 ₱2,775) and follows a recording in seven steps. The page says that version 2.0 was not the build evaluated in the study

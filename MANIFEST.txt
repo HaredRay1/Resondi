@@ -33,6 +33,7 @@ app-changes/fusion-model-v2-and-device-transfer.md
 app-changes/heart-models-v1.md
 app-changes/HeartAnalysisCard.jsx
 app-changes/model-4-class-labels.md
+app-changes/modern-web-pass-2026-12-20.md
 app-changes/patient-redesign-2026-12-01.md
 app-changes/review-fixes-2026-12-19.md
 app-changes/safety-gating-2026-12-05.md
@@ -111,6 +112,11 @@ assess/Resondi_Concept_Note_PSC_XI_Assessment.docx
 build/accept/build_guide.py
 build/ai_disclosure/build_ai_disclosure.py
 build/app_ui/make_ui_figures.py
+build/app_ui/local_test/audit.py
+build/app_ui/local_test/behave.py
+build/app_ui/local_test/README.md
+build/app_ui/local_test/report.py
+build/app_ui/local_test/unpack.py
 build/business_plan/build_business_plan.py
 build/chapters-dec/build.py
 build/chapters-dec/c1.py
